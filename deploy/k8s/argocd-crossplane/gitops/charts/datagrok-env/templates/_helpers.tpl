@@ -86,6 +86,9 @@ ingress:
   tls:
     enabled: false
 spawner:
+  clusterAdmin:
+    enabled: true
+    clusterScope: true
   mode: kubernetes
 registry:
   type: none
