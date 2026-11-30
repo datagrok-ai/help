@@ -21,7 +21,7 @@ keywords:
 |------|-------|------------|---------------|-------|
 |[Power Pack](https://github.com/datagrok-ai/public/tree/master/packages/PowerPack)| Platform | Recommended| Commonly used platform enhancements| Stable|
 | [Tutorials](https://github.com/datagrok-ai/public/tree/master/packages/Tutorials)| Resources |Recommended| App for learning Datagrok with interactive tutorials, Demo app| Stable |
-<!--|[Grokky](https://github.com/datagrok-ai/public/tree/master/packages/Grokky)| AI | Recommended| AI assistant for Datagrok with support for OpenAI, Anthropic, and Amazon Bedrock| Stable| -->    
+|[Grokky](https://github.com/datagrok-ai/public/tree/master/packages/Grokky)| AI | Recommended| AI assistant with support for OpenAI, Anthropic, OpenRouter, Amazon Bedrock, Databricks, and custom endpoints| Stable|
 
 ## Access
 
@@ -57,6 +57,7 @@ keywords:
 |------|-------|------------|----------------------|---|
 |[Compute](https://github.com/datagrok-ai/public/tree/master/packages/Compute)| General |Required|Provides analytical and UI blocks for scientific computing|Stable|
 |[Diff Studio](https://github.com/datagrok-ai/public/tree/master/packages/DiffStudio)| ODE Solver |Fit-for-purpose|An app for solving ordinary differential equations (ODE)|Stable|
+|[Flow](https://github.com/datagrok-ai/public/tree/master/packages/Flow)| Pipelines |Optional|Visual editor for building and running data pipelines from functions, queries, files, and viewers|Stable|
 
 ## Scripting
 
@@ -121,6 +122,7 @@ keywords:
 | [Admetica](https://github.com/datagrok-ai/public/tree/master/packages/Admetica) | ADMET | Optional | App that lets you evaluate ADMET properties | Stable |
 | [Docking](https://github.com/datagrok-ai/public/tree/master/packages/Docking) | Docking | Optional | Integration with [Autodock GPU](https://catalog.ngc.nvidia.com/orgs/hpc/containers/autodock) that lets you run docking and analyze the results in Datagrok| Stable |
 | [BioNeMo](https://github.com/datagrok-ai/public/tree/master/packages/BioNeMo) | Protein structure prediction, docking | Fit-for-purpose | Integrates advanced models for protein structure prediction and molecular docking| Beta |
+| [HMM](https://github.com/datagrok-ai/public/tree/master/packages/HMM) | Antibodies, sequence search | Fit-for-purpose | Profile hidden Markov models in the browser: ANARCI antibody and TCR numbering, germlines, profile HMM search, domain annotation, alignment | Stable |
 
 ### NLP
 
