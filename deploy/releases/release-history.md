@@ -48,7 +48,7 @@ The Datagrok 1.28.0 release introduces a new AI assistant, a visual pipeline edi
 * The developer key is deprecated in favor of keypair authentication (`grok login`) and will be removed in 1.29.0. Update `datagrok-tools` to the latest version: older versions do not work with 1.28.0. Scripts and CI jobs that call `/users/login/dev/{key}` or `/packages/dev/{key}/...` must send the key in the `Authorization` header instead. For details, see [Keypair authentication](../../govern/access-control/keypair-authentication.md)
 * Creating or retargeting a query requires the connection's Query permission
 * The all-languages JKG image was retired; the JS kernel moved to Node 22 (ijavascript was dropped)
-* The Python scripting environment was upgraded from Python 3.8 to 3.11, with newer versions of pandas (1.5 → 3.x), NumPy (1.23 → 1.26) and SciPy. Scripts that use APIs removed in these versions need to be updated. Scripts that declare their own #environment are affected only through the newer Python versions
+* The Python scripting environment was upgraded from Python 3.8 to 3.11, with newer versions of pandas (from 1.5 to 3.x), NumPy (from 1.23 to 1.26) and SciPy. Scripts that use APIs removed in these versions need to be updated. Scripts that declare their own #environment are affected only through the newer Python versions
 
 ### Main updates
 
@@ -352,38 +352,50 @@ The Datagrok 1.28.0 release introduces a new AI assistant, a visual pipeline edi
 
 * Atomic-level conversion, Molecules to HELM and MSA now use the Crux engine
 * Extended RNA support: non-canonical and complex RNA, duplexes and multi-linkers
-* Introduced Immunum antibody numbering, a sequence scroller and a sequence difference function
+* Introduced a sequence scroller and a sequence difference function
 * Introduced a Sequence column input with region cutting
+* To Atomic Level: a row with an unknown monomer or an ambiguity fails alone instead of the whole column
+* Molecular Structure panel: the limit is raised from 35 to 120 monomers, and the panel explains why a structure could not be generated
+* Manage Monomers: redesigned monomer editor with R groups chosen from common cap groups
+* Monomer Collections: redesigned view
+* Introduced Immunum antibody numbering
+* Large Macromolecule columns open and render faster
 
 #### [Charts](https://github.com/datagrok-ai/public/tree/master/packages/Charts/CHANGELOG.md)
 
 * [#3677](https://github.com/datagrok-ai/public/issues/3677): Radar now has a legend and absolute normalization with min/max per axis
-* [#4548](https://github.com/datagrok-ai/public/issues/4548): Limited the Sankey viewer to small datasets so large tables no longer freeze the platform
+* [#4548](https://github.com/datagrok-ai/public/issues/4548): Optimized the Sankey viewer so large tables no longer freeze the platform
 
 #### [Chem](https://github.com/datagrok-ai/public/tree/master/packages/Chem/CHANGELOG.md)
 
+* Chemical engine:
+  * Crux is now the default chemical engine; you can switch back to RDKit in the **Chemical Engine** setting
+  * Crux runs substructure search (including stereo-agnostic search), InChI, partial charges, MCES, activity cliffs and reactions; in Crux mode, Curate, Mutate, Generate Conformers, Butina Cluster, logP, Murcko Scaffolds and Filter by Catalogs run in the browser instead of on the server
+* Sketcher:
+  * Crux is now the default molecule sketcher; a sketcher you have already chosen in your settings is kept
+  * Introduced the **Sketcher** app (**Apps** > **Chem** > **Sketcher**) with export to SVG, PNG, CDXML, MOL, SDF and SMILES
+  * Introduced **Search As You Sketch** in the Similarity Search viewer: results update while you draw the target molecule in the sketcher
+  * [#3958](https://github.com/datagrok-ai/public/issues/3958): Introduced the **Filter as you draw** option for the substructure filter: turn it off to filter only after you confirm the structure in the sketcher
+* Reactions:
+  * Introduced the **Reaction Sketcher** app for drawing, editing and exporting reactions and multi-step routes
+  * Introduced a chemical reaction detector and a multi-step reaction renderer; reaction columns support routes, SMARTS templates, RXN and CDXML, and the **Reaction** panel maps atoms automatically
+  * Reaction Enumerator: redesigned with step-by-step setup and per-step subsets of reactions and building blocks; **Repeat until it stops** re-applies a reaction to its own products
 * MPO
   * [#4403](https://github.com/datagrok-ai/public/issues/4403): Introduced a Coverage Score option
   * [#4291](https://github.com/datagrok-ai/public/issues/4291): Desirability profiles now support qualified numbers, log scale, inverted scoring, weights taken from a column, histograms and typing values in the plot
   * Profiles are stored on the server with versioning and in-place editing
+* SAR Matrix: Introduced SAR Matrix with a **Summary** tab that shows which R-group and core swaps matter most; matrices can also be built from existing core and R-group columns
+* Calculate: Introduced **Toxicity Alerts** (Brenk and NIH alerts)
 * [#3811](https://github.com/datagrok-ai/public/issues/3811): Introduced copying and exporting molecule cells as images, including SVG
 * [#3877](https://github.com/datagrok-ai/public/issues/3877): MMP now runs on filtered data
-* [#3700](https://github.com/datagrok-ai/public/issues/3700): Improved Scaffold Tree: you can now reorder nodes, filtering takes superstructures into account, and the tree loads faster
+* [#3700](https://github.com/datagrok-ai/public/issues/3700): Improved Scaffold Tree: you can now reorder nodes, filtering takes superstructures into account, the tree loads faster, and **Generate** now works on large tables
 * [#3708](https://github.com/datagrok-ai/public/issues/3708): Chemical Space now adds tags to the embedding columns it creates
-* Made the Chem properties menus consistent and removed the duplicated Biochemical Properties item
 * A running R-group analysis can now be cancelled
-* Introduced **Search As You Sketch** in the Similarity Search viewer: results update while you draw the target molecule in the sketcher
-* [#3958](https://github.com/datagrok-ai/public/issues/3958): Introduced the **Filter as you draw** option for the substructure filter: turn it off to filter only after you confirm the structure in the sketcher
-* Introduced stereo-agnostic substructure search
-* Introduced the Crux chemistry engine (substructure search, InChI, partial charges, MCES, activity cliffs) and the Crux sketcher with reaction support
-* Crux is now the default molecule sketcher; a sketcher you have already chosen in your settings is kept
-* Redesigned the Reaction Enumerator with step-by-step setup and per-step subsets of reactions and building blocks
-* Introduced a chemical reaction detector (including RXN files) and a multi-step reaction renderer
-* Introduced SAR Matrix, Pharmacophore feature highlighting, a PROTAC dataset generator and a similarity matrix function
+* Introduced Pharmacophore feature highlighting, a PROTAC dataset generator and a similarity matrix function
 * Removed the OCL renderer option, so structures always appear in viewer labels
 * Fixed:
+  * [#2628](https://github.com/datagrok-ai/public/issues/2628): Substructure filter: **Use as filter** applies the current query after the table is re-filtered
   * [#4288](https://github.com/datagrok-ai/public/issues/4288): Similarity Search viewer follows the Row Source setting
-  * Highlighting of the sketched scaffold in scaffold alignment can be turned off
 
 #### [Curves](https://github.com/datagrok-ai/public/tree/master/packages/Curves/CHANGELOG.md)
 
@@ -398,12 +410,6 @@ The Datagrok 1.28.0 release introduces a new AI assistant, a visual pipeline edi
 #### [Docking](https://github.com/datagrok-ai/public/tree/master/packages/Docking/CHANGELOG.md)
 
 * Docking results now include ProLIF interactions, and the docking viewer can be saved in layouts
-
-#### [EDA](https://github.com/datagrok-ai/public/tree/master/packages/EDA/CHANGELOG.md)
-
-* Introduced group comparison tests: t-test, Welch's ANOVA and comparisons with a control
-* Introduced the SVM method; updated XGBoost to 3.3, with faster training and prediction
-* PLS now shows the importance of each variable; multivariate analysis now shows the model formula
 
 #### [Flow](https://github.com/datagrok-ai/public/tree/master/packages/Flow/CHANGELOG.md)
 
@@ -432,8 +438,17 @@ The Datagrok 1.28.0 release introduces a new AI assistant, a visual pipeline edi
 #### [HitTriage](https://github.com/datagrok-ai/public/tree/master/packages/HitTriage/CHANGELOG.md)
 
 * Introduced the PepTriage app; enabled re-running and auto-merging on campaign open
-* Fixed:
-  * [#4303](https://github.com/datagrok-ai/public/issues/4303): Hit Design keeps `.choices` tags and calculated columns after a campaign is saved and reopened
+* Edit Permissions: manage view and edit access for users and groups in one list with **Can View** and **Can Edit** checkboxes
+* The AI assistant can now list, open, create and delete campaigns and templates
+* Hit Design, PeptiHit: redesigned the new campaign form, the template editor and the Submit, Merge, Progress Tracker and Modify Stages dialogs
+
+#### [HMM](https://github.com/datagrok-ai/public/tree/master/packages/HMM/CHANGELOG.md)
+
+* Introduced the HMM package: profile hidden Markov models (HMMER 3.4 and ANARCI) that run entirely in the browser, so sequences never leave it
+* Antibody and TCR numbering: the ANARCI engine in **Apply Numbering Scheme** supports the IMGT, Kabat, Chothia, Martin, AHo and Wolfguy schemes; **Germlines and Species (ANARCI)** assigns the chain type, species and closest V and J germline genes
+* Find Domains: annotates protein domains from the built-in Pfam library, any Pfam accession or a custom HMM file
+* Search: introduced **Profile HMM Search** and **Homology Search**
+* MSA: the new Profile HMM engine aligns sequences to a Pfam family, an antibody germline or an HMM file; **Build Profile HMM** creates a profile from an aligned column, and **Profile HMM Logo** shows it in WebLogo
 
 #### [Peptides](https://github.com/datagrok-ai/public/tree/master/packages/Peptides/CHANGELOG.md)
 
@@ -460,6 +475,7 @@ The Datagrok 1.28.0 release introduces a new AI assistant, a visual pipeline edi
 * Redesigned the Markush enumerator: copy R-group lists, remove duplicates, name the result table and set defaults in package settings
 * Introduced a new oligo renderer with overhangs, Watson-Crick pairs and duplex auto-alignment
 * Introduced a HELM editor in the Oligo Translator and chemical enumeration in PolyTool
+* The AI assistant can now operate the HELM Enumerator and Markush Enumerator
 
 #### [Tutorials](https://github.com/datagrok-ai/public/tree/master/packages/Tutorials/CHANGELOG.md)
 
