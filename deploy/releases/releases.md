@@ -34,7 +34,6 @@ Community: [Plugin releases](https://community.datagrok.ai/t/plugin-releases/775
 | **Formula lines and annotation regions** are now available in bar chart, histogram, density plot and box plot | ![formula-lines-new-viewers](img/1.28-formula-lines-new-viewers.gif) |
 | **Formula lines**: Refer to the axis columns as `X` and `Y`, for example `Y = X + 25`, so the line stays when you switch the axis columns | ![formula-lines-follow-axes](img/1.28-formula-lines-follow-axes.gif) |
 | **Formula lines**: Define a formula line once for a group of similar columns; it stays when the axis switches between them | ![formula-lines-column-groups](img/1.28-formula-lines-column-groups.gif) |
-| **Formula lines**: Show lines and regions above or below the markers with **Arrange** | ![formula-lines-arrange](img/1.28-formula-lines-arrange.gif) |
 | **Viewers**: **Show Selected Rows** is now available in line chart, box plot, PC plot, 3D scatter plot, network diagram, tree map and tile viewer. Clear it to keep the regular color coding for selected rows | ![show-selected-rows](img/1.28-show-selected-rows.gif) |
 | **Scatterplot, Line chart**: Add **moving average** lines to see the trend through noisy data, with an optional deviation band and a line per category. See [Moving average](../../visualize/viewers/scatter-plot.md#moving-average) | ![moving-average](img/1.28-scatter-plot-moving-average.gif) |
 | **Line chart**: Add **regression lines**, split by category, also in multi-axis mode. See [Trend lines](../../visualize/viewers/line-chart.md#trend-lines) | ![line-chart-regression](img/1.28-line-chart-regression-line.gif) |
@@ -56,10 +55,10 @@ Community: [Plugin releases](https://community.datagrok.ai/t/plugin-releases/775
 | **Filter panel**: Saved filter presets are stored on the server, work for any table and can be named, shared and renamed | ![filter-presets](img/1.28-filters-save-preset.gif) |
 | **Filter panel**: Search values in multi-value filters | ![multi-value-search](img/1.28-multi-value-filter-search.gif) |
 | **Filtering**: Reset the filter from the status bar: click the filtered rows count and select **Reset Filter** | ![reset-filter](img/1.28-filter-reset-from-status-bar.gif) |
-| **Substructure filter**: Turn off **Filter as you draw** to filter only after you confirm the structure in the sketcher | ![filter-as-you-draw](img/1.28-filter-as-you-draw.gif) |
-| **MPO**: Score qualified numbers such as `<0.01` or `>30`; **Score as** decides which value a bound counts as. See [Multiparameter optimization](../../datagrok/solutions/domains/chem/mpo.md) | ![mpo-qnum](img/1.28-mpo-qnum-score-as.gif) |
 | **Top Menu**: The right end shows the current object, such as a molecule or a viewer. Click it to open a dropdown with the object's **Context Panel** sections without opening the panel. See [Current object in the Top Menu](../../datagrok/navigation/navigation.md#current-object-in-the-top-menu) | ![current-object](img/1.28-current-object-dropdown.gif) |
 | **Top Menu**: Right-click it to hide or restore menus and icon panels. See [Show and hide Top Menu sections](../../datagrok/navigation/navigation.md#show-and-hide-top-menu-sections) | ![top-menu](../../datagrok/navigation/img/ribbon-sections.gif) |
+| **Substructure filter** (Chem package): Turn off **Filter as you draw** to filter only after you confirm the structure in the sketcher | ![filter-as-you-draw](img/1.28-filter-as-you-draw.gif) |
+| **MPO** (Chem package): Score qualified numbers such as `<0.01` or `>30`; **Score as** decides which value a bound counts as. See [Multiparameter optimization](../../datagrok/solutions/domains/chem/mpo.md) | ![mpo-qnum](img/1.28-mpo-qnum-score-as.gif) |
 
 ### Developer updates
 

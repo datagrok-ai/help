@@ -64,17 +64,17 @@ The Datagrok 1.28.0 release introduces a new AI assistant, a visual pipeline edi
 * Projects
   * You can now select a space directly in the **Save project** dialog to save your project there
   * [#3543](https://github.com/datagrok-ai/public/issues/3543): Introduced URL aliases: administrators can create stable, readable links and redirect them to newer dashboard versions. For details, see [URL aliases](../../develop/advanced/url-parameters.md#url-aliases)
-  * Spaces: you can now save function runs to spaces, where each run gets a unique number and a shareable link
+  * **Spaces**: you can now save function runs to spaces, where each run gets a unique number and a shareable link
   * Projects now save and restore view docking layouts, allowing you to arrange different views, not just viewers, side by side or as floating panels
   * Improved opening: you can now open projects despite non-critical errors and locate and edit the failing line in the creation script
   * Introduced confirmation dialog: closing a view with unsaved changes can now show what is unsaved and offer to save the project first. The confirmation is off by default; turn on **Ask To Save On Close** in **Settings** > **General**
-  * Creation script: you can now open a project's creation script as a Flow diagram, not only as text
-  * Data sync: projects can now use scripts and functions that return several outputs
+  * **Creation script**: you can now open a project's creation script as a Flow diagram, not only as text
+  * **Data sync**: projects can now use scripts and functions that return several outputs
 * Functions
   * [#3944](https://github.com/datagrok-ai/public/issues/3944): Introduced running functions by URL: you can open a function or script by a URL with its arguments, and it runs right away (`?run=true`)
-  * Function view: now keeps a run history, lets you compare runs, and has ribbon commands to save results to a space or as a project, export to Excel and run analyses
+  * **Function view**: now keeps a run history, lets you compare runs, and has ribbon commands to save results to a space or as a project, export to Excel and run analyses
   * Enabled functions to return several outputs
-  * Function inputs: you can now validate input values with a regular expression
+  * **Function inputs**: you can now validate input values with a regular expression
 * Calculated columns and formulas
   * Calculated columns now compute common formulas for the whole column at once, so large layouts apply much faster
   * Introduced [error handling for calculated columns](../../transform/add-new-column.md#rows-that-fail): you can choose what happens when the formula fails on a row, leave the cell empty (default) or fill it with a value, and optionally add a column with each row's error message
@@ -85,8 +85,8 @@ The Datagrok 1.28.0 release introduces a new AI assistant, a visual pipeline edi
   * Improved [Change type](../../transform/change-column-type.md): you can now change the types of multiple columns at once and undo the conversion
   * [Undo and redo](../../datagrok/navigation/undo.md) now work for more actions, including adding and removing rows and columns, editing cells, Find and Replace and Normalize
   * **Context Panel**: tables now have a **Rows** section with quick links to all, selected, filtered and excluded rows
-  * CSV import: large files are now read as a stream and use less memory
-  * Progress bar: You can now cancel file loading, for example, when loading large XLSX files
+  * **CSV import**: large files are now read as a stream and use less memory
+  * **Progress bar**: You can now cancel file loading, for example, when loading large XLSX files
 * Usability/UI
   * [#2084](https://github.com/datagrok-ai/public/issues/2084): Improved layouts: you can now name and tag them, search them in the gallery and download them from the context menu
   * The **Browse** tree keeps its place when you come back to it after opening a table from a database catalog
@@ -96,10 +96,10 @@ The Datagrok 1.28.0 release introduces a new AI assistant, a visual pipeline edi
   * **Queries** view: you can now sort queries by creation date
 * Scripting
   * Each scripting language now runs in its own container that starts on demand, replacing the single large shared scripting image
-  * Python scripts: start faster thanks to pre-warmed kernels with common libraries already loaded
+  * **Python scripts**: start faster thanks to pre-warmed kernels with common libraries already loaded
   * Node.js scripts can now use the Datagrok JS API and accept file inputs, and report errors clearly
-  * Package Docker containers: now use the package credentials of the user who calls them
-  * Code editor: now supports line-editing shortcuts, in-editor search, 2-space indentation and improved JavaScript syntax highlighting
+  * **Package Docker containers**: now use the package credentials of the user who calls them
+  * **Code editor**: now supports line-editing shortcuts, in-editor search, 2-space indentation and improved JavaScript syntax highlighting
 * Monitoring and administration
   * Introduced the **Health** center under **Browse** > **Platform** for administrators. For details, see [Problems and alerts](../../govern/audit/problems-and-alerts.md)
     * The overview shows the platform status, services, active problems and alerts, with health checks of instances, disks and NPM
@@ -115,10 +115,10 @@ The Datagrok 1.28.0 release introduces a new AI assistant, a visual pipeline edi
     * Error reports now include the current object, viewer and view and an optional screenshot, and a report can be opened from its `.json` file
   * Settings and administration
     * Introduced managed settings: administrators define default settings for a group or for everyone and can lock them. For details, see [Managed settings](../../govern/access-control/managed-settings.md)
-    * Settings: server, email and authentication settings are read-only when managed centrally, with a link to the admin console
+    * **Settings**: server, email and authentication settings are read-only when managed centrally, with a link to the admin console
     * Introduced cluster administration for Docker containers: view workloads, nodes and resources, and restart a container
 * grok CLI
-  * Sync entities between instances: `grok s pull`, `diff`, `push` and `migrate` move dashboards, spaces, queries, connections and other content between instances as a bundle you can review and commit to Git, with a run history that shows what each sync changed. For details, see [Move content between instances](../../develop/server-management.md#move-content-between-instances) and [Promote content between instances](../../govern/promote-content.md)
+  * **Sync entities between instances**: `grok s pull`, `diff`, `push` and `migrate` move dashboards, spaces, queries, connections and other content between instances as a bundle you can review and commit to Git, with a run history that shows what each sync changed. For details, see [Move content between instances](../../develop/server-management.md#move-content-between-instances) and [Promote content between instances](../../govern/promote-content.md)
   * Implemented `grok s` server management: users and groups, files, tables, functions, shares, batch commands, status, healthcheck and observe
   * Introduced `grok s packages` to install, update, uninstall and share server plugins
   * Introduced `grok s users invite` to create a login link without sending an email
@@ -129,8 +129,8 @@ The Datagrok 1.28.0 release introduces a new AI assistant, a visual pipeline edi
   * Hid entity context-menu commands and disabled user and group creation buttons when the user lacks the required permissions
   * Introduced a bulk **Share...** action for several selected entities
   * **Share** dialog: you can now configure whether **Send notifications** is checked by default (**Settings** > **General**)
-  * Membership requests: you can now approve or decline them directly, and users get email notifications about updates
-  * Groups: deleting a group removes its memberships and permissions, and a new group gets its creator as a member
+  * **Membership requests**: you can now approve or decline them directly, and users get email notifications about updates
+  * **Groups**: deleting a group removes its memberships and permissions, and a new group gets its creator as a member
   * Improved offboarding of departed users: **Disable...** can transfer the user's entities to another user
 * Authentication
   * Introduced keypair authentication for the CLI and CI, replacing the developer key. For details, see [Keypair authentication](../../govern/access-control/keypair-authentication.md)
@@ -143,7 +143,7 @@ The Datagrok 1.28.0 release introduces a new AI assistant, a visual pipeline edi
   * Improved security by addressing SSRF and SQL injection vulnerabilities and fixing critical and high-severity vulnerabilities in service images
 * Infrastructure
   * Moved the platform to Dart 3.13, with performance on par with or better than before
-  * File storage: server files can now be stored on any S3-compatible storage with a custom endpoint, not only AWS S3
+  * **File storage**: server files can now be stored on any S3-compatible storage with a custom endpoint, not only AWS S3
   * Updated the scripting images to Python 3.11 and Node 22 with known vulnerabilities fixed, about 6.5 GB smaller
   * Introduced `includePackages` / `excludePackages` URL parameters to choose which packages load at startup
 * Fixed:
@@ -151,25 +151,25 @@ The Datagrok 1.28.0 release introduces a new AI assistant, a visual pipeline edi
   * [#4068](https://github.com/datagrok-ai/public/issues/4068): Append tables keeps the formulas of calculated columns
   * [#3570](https://github.com/datagrok-ai/public/issues/3570): Calculated columns with text values are created without the "String has to be casted to string" error
   * [#3792](https://github.com/datagrok-ai/public/issues/3792): **Add New Column**: a column with JSON content no longer breaks adding further columns
-  * [#3286](https://github.com/datagrok-ai/public/issues/3286): CSV import: doubled quotes inside a quoted field are parsed correctly
+  * [#3286](https://github.com/datagrok-ai/public/issues/3286): **CSV import**: doubled quotes inside a quoted field are parsed correctly
   * [#3683](https://github.com/datagrok-ai/public/issues/3683): Download CSV saves the file only once
   * [#3819](https://github.com/datagrok-ai/public/issues/3819): The query parameter search box accepts spaces and arrow keys
   * [#3172](https://github.com/datagrok-ai/public/issues/3172): The **Help** panel renders formatting correctly, including line breaks, tabs and embedded components
-  * Projects: dependent tables keep working after a table is renamed and the project is saved again
-  * Projects: a local file joined into a project table is kept after saving and reopening
+  * **Projects**: dependent tables keep working after a table is renamed and the project is saved again
+  * **Projects**: a local file joined into a project table is kept after saving and reopening
   * Refreshing a project's data keeps calculated columns in its viewers
   * Debug-publishing a package no longer breaks dashboards that use its entities
   * **Download** > **As XLSX** and **As Presentation** work when viewers are docked on top of each other
-  * Scheduled runs: a failed run shows its error and stack trace
+  * **Scheduled runs**: a failed run shows its error and stack trace
   * **Context Panel** widgets use the full panel width instead of being limited to 800 px
   * The drag-and-drop overlay closes on Esc
 
 #### Data Access
 
-* Writable databases: You can create tables using **New Table...** on a connection or schema, modify or drop existing tables from their context menu, and upload open tables using **File** > **Upload to Database...**. Write access is controlled by connection privileges
-* Files: `grok connect-folder` adds a local folder as a Files connection
-* Databricks: connections now have an optional Schema field, and sign-in uses federated identity tokens
-* ADBC connectors: Apache Arrow connectors load large query results faster, starting with ClickHouse
+* **Writable databases**: You can create tables using **New Table...** on a connection or schema, modify or drop existing tables from their context menu, and upload open tables using **File** > **Upload to Database...**. Write access is controlled by connection privileges
+* **Files**: `grok connect-folder` adds a local folder as a Files connection
+* **Databricks**: connections now have an optional Schema field, and sign-in uses federated identity tokens
+* **ADBC connectors**: Apache Arrow connectors load large query results faster, starting with ClickHouse
 * The connections tree shows an error state when a schema fails to load
 * Fixed:
   * Dependent choice parameters work in the **Source** pane
@@ -177,7 +177,7 @@ The Datagrok 1.28.0 release introduces a new AI assistant, a visual pipeline edi
 #### Browse
 
 * Improved Favorites: favorites are now pinned to the top of their section in the **Browse** tree, and you can now add database catalogs, groups and roles to favorites. For details, see [Add to favorites](../../datagrok/navigation/basic-tasks/basic-tasks.md#add-to-favorites)
-* Default sorting: you can now set the default sorting for spaces and entity lists globally, for specific users or groups, or for each space
+* **Default sorting**: you can now set the default sorting for spaces and entity lists globally, for specific users or groups, or for each space
 
 ### [JS API](https://datagrok.ai/help/develop/packages/js-api)
 
@@ -228,31 +228,32 @@ The Datagrok 1.28.0 release introduces a new AI assistant, a visual pipeline edi
 ### Viewers
 
 * [#3924](https://github.com/datagrok-ai/public/issues/3924): Introduced custom category order in viewers: you can order categories (for example, by value) without changing the column's own order
-* [#3460](https://github.com/datagrok-ai/public/issues/3460): Viewers: you can now set a formula instead of a column in viewer properties, such as Axes, Size or Color. For details, see [Column selectors](../../visualize/viewers/column-selectors.md#using-a-formula-instead-of-a-column)
+* [#3460](https://github.com/datagrok-ai/public/issues/3460): **Viewers**: you can now set a formula instead of a column in viewer properties, such as Axes, Size or Color. For details, see [Column selectors](../../visualize/viewers/column-selectors.md#using-a-formula-instead-of-a-column)
 * [#3177](https://github.com/datagrok-ai/public/issues/3177): Formula lines can refer to the axis columns as `X` and `Y`, for example `Y = X`
 * [#3670](https://github.com/datagrok-ai/public/issues/3670): Formula lines and annotation regions can now be set for a column group, so they stay when the axis switches between similar columns
 * Formula lines, bands and annotation regions are now available in bar chart, histogram, box plot and density plot
+* Annotation regions can now be shown above or below the markers with **Arrange**
 * Annotation, formula line and regression settings are grouped in the **Annotations** and **SPC** sections of viewer properties
 * [#3711](https://github.com/datagrok-ai/public/issues/3711): The **Show Selected Rows** option is now available across the main viewers, allowing you to toggle selection highlighting and better see the underlying color coding
 * [#3751](https://github.com/datagrok-ai/public/issues/3751): Viewer tooltips look the same across viewers: left-aligned, more compact and color-coded
 * [#3666](https://github.com/datagrok-ai/public/issues/3666): Axes adjust the density of tick marks to the available space
 * [#3781](https://github.com/datagrok-ai/public/issues/3781): [Form](../../visualize/viewers/form.md): introduced a font size setting
-* Layouts: viewers docked on top of each other as tabs reopen with the same tab active
+* **Layouts**: viewers docked on top of each other as tabs reopen with the same tab active
 * Introduced viewer minimization: a minimized viewer stays on the ribbon, and hovering it shows an interactive preview. For details, see [Minimized viewers](../../visualize/table-view-1.md#minimized-viewers)
 * The color legend of a numerical color column now shows only the range of the filtered rows, in scatter plot, 3D scatter plot, box plot and PC plot
-* Color picker: you can now adjust color transparency
+* **Color picker**: you can now adjust color transparency
 * Viewer settings that do not apply are grayed out, both in the context menu and in the **Context Panel**: for example, marker size when markers are sized by a column
 * [3D scatter plot](../../visualize/viewers/3d-scatter-plot.md): removed the 200k row limit; introduced axis and color selectors, axis font settings and the standard legend
 * [Pie chart](../../visualize/viewers/pie-chart.md): introduced donut mode (**Mode** > **Donut**) with a label in the center (**Center Label**), which shows the category column name by default
 * Fixed:
-  * [#3444](https://github.com/datagrok-ai/public/issues/3444): Font settings: a font size picked from the dropdown is applied on the first click
+  * [#3444](https://github.com/datagrok-ai/public/issues/3444): **Font settings**: a font size picked from the dropdown is applied on the first click
   * [#3212](https://github.com/datagrok-ai/public/issues/3212): [PC plot](../../visualize/viewers/pc-plot.md): resetting filters no longer resets the selection when the PC plot has a transformation
 
 #### [Grid](../../visualize/viewers/grid.md)
 
 * [#3811](https://github.com/datagrok-ai/public/issues/3811): Introduced Ctrl+Shift+C to copy a cell, such as a rendered structure, as an image
-* Heat map: introduced the **Columns** property to choose which columns are shown
-* Color coding: introduced **Text background** as a target, alongside text and background
+* **Heat map**: introduced the **Columns** property to choose which columns are shown
+* **Color coding**: introduced **Text background** as a target, alongside text and background
 * Improved automatic column widths for tables with long headers and short values
 * **Order or Hide Columns** dialog: the grid follows the column as you reorder it
 * Introduced horizontal scrolling with Shift+Mouse Wheel
@@ -267,6 +268,7 @@ The Datagrok 1.28.0 release introduces a new AI assistant, a visual pipeline edi
 * [#3481](https://github.com/datagrok-ai/public/issues/3481): Improved saved filter presets: you can now name, rename, and share them with other users
 * Multi-value filter now has a search box
 * Single-value categorical filters are now shown as compact rows
+* **Status bar**: click the filtered rows count and select **Reset Filter** to reset the filters
 * Fixed:
   * [#3771](https://github.com/datagrok-ai/public/issues/3771): Text column filters always offer free-text search, and filters can be added in query debug mode
   * [#3907](https://github.com/datagrok-ai/public/issues/3907): Showing a column group keeps hidden columns hidden
@@ -277,7 +279,7 @@ The Datagrok 1.28.0 release introduces a new AI assistant, a visual pipeline edi
 * [#3844](https://github.com/datagrok-ai/public/issues/3844): Introduced moving average lines, with an optional standard deviation band. For details, see [Moving average](../../visualize/viewers/scatter-plot.md#moving-average)
 * Introduced **Zero Intercept** to force the regression line through the origin. For details, see [Regression line](../../visualize/viewers/scatter-plot.md#regression-line)
 * [#3843](https://github.com/datagrok-ai/public/issues/3843): Rows with an empty Size value are shown with the default marker size instead of being hidden when **Show Markers With Empty Size** is enabled (disabled by default)
-* [#3465](https://github.com/datagrok-ai/public/issues/3465): Whiskers: columns are recognized by name and filled in automatically
+* [#3465](https://github.com/datagrok-ai/public/issues/3465): **Whiskers**: columns are recognized by name and filled in automatically
 * Fixed:
   * [#3169](https://github.com/datagrok-ai/public/issues/3169): Labels are drawn above formula and regression lines
   * [#3695](https://github.com/datagrok-ai/public/issues/3695): **Regression per category** is disabled, with an explanation, when the color legend has more than 20 categories
@@ -315,10 +317,11 @@ The Datagrok 1.28.0 release introduces a new AI assistant, a visual pipeline edi
 * Introduced Ctrl+Click to select or filter by several trellis cells at once
 * Introduced **Reset View**, which clears the trellis scrolling and sliders
 * Inner scatter plots and line charts now support annotation regions, formula lines and regression lines
-* Multi-curve viewer: introduced the **Use in Trellis** option
+* **Multi-curve viewer**: introduced the **Use in Trellis** option
 * Fixed:
   * [#3617](https://github.com/datagrok-ai/public/issues/3617): **Include Nulls** works for inner bar charts
   * [#3616](https://github.com/datagrok-ai/public/issues/3616): **Show Empty Bars** works correctly for inner bar charts
+  * Inner scatter plots show their labels: with **Label Columns** set, the rows you select are labeled
 
 #### [Box plot](../../visualize/viewers/box-plot.md)
 
@@ -350,16 +353,17 @@ The Datagrok 1.28.0 release introduces a new AI assistant, a visual pipeline edi
 
 #### [Bio](https://github.com/datagrok-ai/public/tree/master/packages/Bio/CHANGELOG.md)
 
-* Atomic-level conversion, Molecules to HELM and MSA now use the Crux engine
-* Extended RNA support: non-canonical and complex RNA, duplexes and multi-linkers
-* Introduced a sequence scroller and a sequence difference function
+* **Crux engine**: atomic-level conversion, Molecules to HELM and MSA now use the Crux engine
+* **RNA support**: extended to non-canonical and complex RNA structures, including duplexes and multi-linkers
+* **Sequence analysis**: introduced a sequence scroller and a sequence difference function
 * Introduced a Sequence column input with region cutting
-* To Atomic Level: a row with an unknown monomer or an ambiguity fails alone instead of the whole column
-* Molecular Structure panel: the limit is raised from 35 to 120 monomers, and the panel explains why a structure could not be generated
-* Manage Monomers: redesigned monomer editor with R groups chosen from common cap groups
-* Monomer Collections: redesigned view
-* Introduced Immunum antibody numbering
-* Large Macromolecule columns open and render faster
+* **To Atomic Level**: unknown monomers and ambiguities now affect only the corresponding row instead of failing the conversion of the entire column
+* **Molecular Structure** panel: increased the monomer limit from 35 to 120 and added explanations when a structure cannot be generated
+* **Manage Monomers**: redesigned the monomer editor; R groups are chosen from common cap groups
+* **Monomer Collections**: redesigned the view. Users with Edit permission on the share that stores the collections can now edit and delete any collection, not only their own
+* **WebLogo**: introduced the **Profile** property for sequence profiles from other packages, such as HMM logos
+* **Antibody numbering**: introduced Immunum antibody numbering. With the HMM package installed, its ANARCI engine becomes the default in **Apply Numbering Scheme**
+* **Performance**: large Macromolecule columns, WebLogo and **Apply Numbering Scheme** open and render faster
 
 #### [Charts](https://github.com/datagrok-ai/public/tree/master/packages/Charts/CHANGELOG.md)
 
@@ -370,31 +374,32 @@ The Datagrok 1.28.0 release introduces a new AI assistant, a visual pipeline edi
 
 * Chemical engine:
   * Crux is now the default chemical engine; you can switch back to RDKit in the **Chemical Engine** setting
-  * Crux runs substructure search (including stereo-agnostic search), InChI, partial charges, MCES, activity cliffs and reactions; in Crux mode, Curate, Mutate, Generate Conformers, Butina Cluster, logP, Murcko Scaffolds and Filter by Catalogs run in the browser instead of on the server
+  * Crux runs substructure search (including stereo-agnostic search), InChI, partial charges, MCES, activity cliffs and reactions
+  * In Crux mode, Curate, Mutate, Generate Conformers, Butina Cluster, logP, Murcko Scaffolds and Filter by Catalogs run in the browser instead of on the server
 * Sketcher:
+  * [#3958](https://github.com/datagrok-ai/public/issues/3958): **Substructure filter**: introduced the **Filter as you draw** option. Turn it off to filter only after you confirm the structure in the sketcher
   * Crux is now the default molecule sketcher; a sketcher you have already chosen in your settings is kept
   * Introduced the **Sketcher** app (**Apps** > **Chem** > **Sketcher**) with export to SVG, PNG, CDXML, MOL, SDF and SMILES
-  * Introduced **Search As You Sketch** in the Similarity Search viewer: results update while you draw the target molecule in the sketcher
-  * [#3958](https://github.com/datagrok-ai/public/issues/3958): Introduced the **Filter as you draw** option for the substructure filter: turn it off to filter only after you confirm the structure in the sketcher
+  * **Similarity Search** viewer: introduced **Search As You Sketch**, which updates the results while you draw the target molecule in the sketcher
 * Reactions:
   * Introduced the **Reaction Sketcher** app for drawing, editing and exporting reactions and multi-step routes
   * Introduced a chemical reaction detector and a multi-step reaction renderer; reaction columns support routes, SMARTS templates, RXN and CDXML, and the **Reaction** panel maps atoms automatically
-  * Reaction Enumerator: redesigned with step-by-step setup and per-step subsets of reactions and building blocks; **Repeat until it stops** re-applies a reaction to its own products
+  * **Reaction Enumerator**: redesigned with step-by-step setup and per-step subsets of reactions and building blocks; **Repeat until it stops** re-applies a reaction to its own products
 * MPO
   * [#4403](https://github.com/datagrok-ai/public/issues/4403): Introduced a Coverage Score option
   * [#4291](https://github.com/datagrok-ai/public/issues/4291): Desirability profiles now support qualified numbers, log scale, inverted scoring, weights taken from a column, histograms and typing values in the plot
   * Profiles are stored on the server with versioning and in-place editing
-* SAR Matrix: Introduced SAR Matrix with a **Summary** tab that shows which R-group and core swaps matter most; matrices can also be built from existing core and R-group columns
-* Calculate: Introduced **Toxicity Alerts** (Brenk and NIH alerts)
+* **SAR Matrix**: Introduced SAR Matrix with a **Summary** tab that shows which R-group and core swaps matter most; matrices can also be built from existing core and R-group columns
+* **Calculate**: Introduced **Toxicity Alerts** (Brenk and NIH alerts)
 * [#3811](https://github.com/datagrok-ai/public/issues/3811): Introduced copying and exporting molecule cells as images, including SVG
 * [#3877](https://github.com/datagrok-ai/public/issues/3877): MMP now runs on filtered data
-* [#3700](https://github.com/datagrok-ai/public/issues/3700): Improved Scaffold Tree: you can now reorder nodes, filtering takes superstructures into account, the tree loads faster, and **Generate** now works on large tables
+* [#3700](https://github.com/datagrok-ai/public/issues/3700): **Scaffold Tree**: you can now reorder nodes, filtering takes superstructures into account, the tree loads faster, and **Generate** now works on large tables
 * [#3708](https://github.com/datagrok-ai/public/issues/3708): Chemical Space now adds tags to the embedding columns it creates
 * A running R-group analysis can now be cancelled
 * Introduced Pharmacophore feature highlighting, a PROTAC dataset generator and a similarity matrix function
 * Removed the OCL renderer option, so structures always appear in viewer labels
 * Fixed:
-  * [#2628](https://github.com/datagrok-ai/public/issues/2628): Substructure filter: **Use as filter** applies the current query after the table is re-filtered
+  * [#2628](https://github.com/datagrok-ai/public/issues/2628): **Substructure filter**: **Use as filter** applies the current query after the table is re-filtered
   * [#4288](https://github.com/datagrok-ai/public/issues/4288): Similarity Search viewer follows the Row Source setting
 
 #### [Curves](https://github.com/datagrok-ai/public/tree/master/packages/Curves/CHANGELOG.md)
@@ -427,7 +432,7 @@ The Datagrok 1.28.0 release introduces a new AI assistant, a visual pipeline edi
 * The assistant is context-aware: it works with the current view and viewers and suggests next actions
 * Grounded answers in the help docs, the knowledge graph and installed packages
 * Introduced image and file attachments and drag-and-drop of entities into the chat; answers show entities as cards
-* Custom agents: you can create your own agents and scripts, stored in **My Files**
+* **Custom agents**: you can create your own agents and scripts, stored in **My Files**
 * Introduced on-device AI with Gemma, running on Chrome's built-in AI
 * Introduced admin controls: per-group quotas, per-turn cost limits and logging of prompts, tokens and cost
 
@@ -438,17 +443,17 @@ The Datagrok 1.28.0 release introduces a new AI assistant, a visual pipeline edi
 #### [HitTriage](https://github.com/datagrok-ai/public/tree/master/packages/HitTriage/CHANGELOG.md)
 
 * Introduced the PepTriage app; enabled re-running and auto-merging on campaign open
-* Edit Permissions: manage view and edit access for users and groups in one list with **Can View** and **Can Edit** checkboxes
+* **Edit Permissions**: manage view and edit access for users and groups in one list with **Can View** and **Can Edit** checkboxes
 * The AI assistant can now list, open, create and delete campaigns and templates
-* Hit Design, PeptiHit: redesigned the new campaign form, the template editor and the Submit, Merge, Progress Tracker and Modify Stages dialogs
+* **Hit Design, PeptiHit**: redesigned the new campaign form, the template editor and the Submit, Merge, Progress Tracker and Modify Stages dialogs
 
 #### [HMM](https://github.com/datagrok-ai/public/tree/master/packages/HMM/CHANGELOG.md)
 
 * Introduced the HMM package: profile hidden Markov models (HMMER 3.4 and ANARCI) that run entirely in the browser, so sequences never leave it
-* Antibody and TCR numbering: the ANARCI engine in **Apply Numbering Scheme** supports the IMGT, Kabat, Chothia, Martin, AHo and Wolfguy schemes; **Germlines and Species (ANARCI)** assigns the chain type, species and closest V and J germline genes
-* Find Domains: annotates protein domains from the built-in Pfam library, any Pfam accession or a custom HMM file
-* Search: introduced **Profile HMM Search** and **Homology Search**
-* MSA: the new Profile HMM engine aligns sequences to a Pfam family, an antibody germline or an HMM file; **Build Profile HMM** creates a profile from an aligned column, and **Profile HMM Logo** shows it in WebLogo
+* **Antibody and TCR numbering**: the ANARCI engine in **Apply Numbering Scheme** supports the IMGT, Kabat, Chothia, Martin, AHo and Wolfguy schemes; **Germlines and Species (ANARCI)** assigns the chain type, species and closest V and J germline genes
+* **Find Domains**: annotates protein domains from the built-in Pfam library, any Pfam accession or a custom HMM file
+* **Search**: introduced **Profile HMM Search** and **Homology Search**
+* **MSA**: the new Profile HMM engine aligns sequences to a Pfam family, an antibody germline or an HMM file; **Build Profile HMM** creates a profile from an aligned column, and **Profile HMM Logo** shows it in WebLogo
 
 #### [Peptides](https://github.com/datagrok-ai/public/tree/master/packages/Peptides/CHANGELOG.md)
 
