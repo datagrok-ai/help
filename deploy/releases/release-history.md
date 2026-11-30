@@ -61,7 +61,7 @@ The Datagrok 1.28.0 release introduces a new AI assistant, a visual pipeline edi
 
 ### Platform
 
-* Projects
+* **Projects**
   * You can now select a space directly in the **Save project** dialog to save your project there
   * [#3543](https://github.com/datagrok-ai/public/issues/3543): Introduced URL aliases: administrators can create stable, readable links and redirect them to newer dashboard versions. For details, see [URL aliases](../../develop/advanced/url-parameters.md#url-aliases)
   * **Spaces**: you can now save function runs to spaces, where each run gets a unique number and a shareable link
@@ -70,15 +70,15 @@ The Datagrok 1.28.0 release introduces a new AI assistant, a visual pipeline edi
   * Introduced confirmation dialog: closing a view with unsaved changes can now show what is unsaved and offer to save the project first. The confirmation is off by default; turn on **Ask To Save On Close** in **Settings** > **General**
   * **Creation script**: you can now open a project's creation script as a Flow diagram, not only as text
   * **Data sync**: projects can now use scripts and functions that return several outputs
-* Functions
+* **Functions**
   * [#3944](https://github.com/datagrok-ai/public/issues/3944): Introduced running functions by URL: you can open a function or script by a URL with its arguments, and it runs right away (`?run=true`)
   * **Function view**: now keeps a run history, lets you compare runs, and has ribbon commands to save results to a space or as a project, export to Excel and run analyses
   * Enabled functions to return several outputs
   * **Function inputs**: you can now validate input values with a regular expression
-* Calculated columns and formulas
+* **Calculated columns and formulas**
   * Calculated columns now compute common formulas for the whole column at once, so large layouts apply much faster
   * Introduced [error handling for calculated columns](../../transform/add-new-column.md#rows-that-fail): you can choose what happens when the formula fails on a row, leave the cell empty (default) or fill it with a value, and optionally add a column with each row's error message
-* Data
+* **Data**
   * [#4287](https://github.com/datagrok-ai/public/issues/4287): [Find and Replace](../../transform/find-and-replace.md) now lets you select columns by name or condition and shows how many values were replaced
   * [Batch Edit](../../transform/batch-edit.md) now offers a dropdown of allowed values for columns with predefined choices
   * [#3838](https://github.com/datagrok-ai/public/issues/3838): [Join tables](../../transform/join-tables.md) now supports 1-to-N joins when the right table has duplicate keys
@@ -87,44 +87,44 @@ The Datagrok 1.28.0 release introduces a new AI assistant, a visual pipeline edi
   * **Context Panel**: tables now have a **Rows** section with quick links to all, selected, filtered and excluded rows
   * **CSV import**: large files are now read as a stream and use less memory
   * **Progress bar**: You can now cancel file loading, for example, when loading large XLSX files
-* Usability/UI
+* **Usability/UI**
   * [#2084](https://github.com/datagrok-ai/public/issues/2084): Improved layouts: you can now name and tag them, search them in the gallery and download them from the context menu
   * The **Browse** tree keeps its place when you come back to it after opening a table from a database catalog
   * **Top Menu**: click the current object at its right end to open a dropdown with the object's **Context Panel** sections, without opening the panel. For details, see [Current object in the Top Menu](../../datagrok/navigation/navigation.md#current-object-in-the-top-menu)
   * **Top Menu**: right-click it to hide or restore its menus and icon panels; administrators can set the defaults for a group. For details, see [Show and hide Top Menu sections](../../datagrok/navigation/navigation.md#show-and-hide-top-menu-sections)
   * Improved chats: you can now mention people, reply to messages and refer to other entities
   * **Queries** view: you can now sort queries by creation date
-* Scripting
+* **Scripting**
   * Each scripting language now runs in its own container that starts on demand, replacing the single large shared scripting image
   * **Python scripts**: start faster thanks to pre-warmed kernels with common libraries already loaded
   * Node.js scripts can now use the Datagrok JS API and accept file inputs, and report errors clearly
   * **Package Docker containers**: now use the package credentials of the user who calls them
   * **Code editor**: now supports line-editing shortcuts, in-editor search, 2-space indentation and improved JavaScript syntax highlighting
-* Monitoring and administration
+* **Monitoring and administration**
   * Introduced the **Health** center under **Browse** > **Platform** for administrators. For details, see [Problems and alerts](../../govern/audit/problems-and-alerts.md)
     * The overview shows the platform status, services, active problems and alerts, with health checks of instances, disks and NPM
     * **Alerts**: Datagrok detects problems and sends alerts with escalation to owners; when a dependency is down, you get one alert instead of a storm. **Rules** define what raises a problem
     * **Metrics**: request statistics for every server endpoint, latency, errors, the database, the queue, storage and data growth
     * **Logs**: platform events and service logs, stored and live
     * **Log settings**: you can export Health metrics to OTLP, CloudWatch, Google Cloud Logging or a WebHook
-  * Logging
+  * **Logging**
     * Introduced log groups with triggers and per-group log levels, an audit group, ClickHouse and WebHook destinations, and collection of service and container output
     * [#3764](https://github.com/datagrok-ai/public/issues/3764): Logging now lets you get detailed logs for a single request, temporarily change a group's log level without a restart, and write logs as JSON
-  * Audit and error reports
+  * **Audit and error reports**
     * Introduced a system activity audit trail (logins, admin actions, settings changes) with a **System Activity** tab in **Usage Analysis**
     * Error reports now include the current object, viewer and view and an optional screenshot, and a report can be opened from its `.json` file
-  * Settings and administration
+  * **Settings and administration**
     * Introduced managed settings: administrators define default settings for a group or for everyone and can lock them. For details, see [Managed settings](../../govern/access-control/managed-settings.md)
     * **Settings**: server, email and authentication settings are read-only when managed centrally, with a link to the admin console
     * Introduced cluster administration for Docker containers: view workloads, nodes and resources, and restart a container
-* grok CLI
+* **grok CLI**
   * **Sync entities between instances**: `grok s pull`, `diff`, `push` and `migrate` move dashboards, spaces, queries, connections and other content between instances as a bundle you can review and commit to Git, with a run history that shows what each sync changed. For details, see [Move content between instances](../../develop/server-management.md#move-content-between-instances) and [Promote content between instances](../../govern/promote-content.md)
   * Implemented `grok s` server management: users and groups, files, tables, functions, shares, batch commands, status, healthcheck and observe
   * Introduced `grok s packages` to install, update, uninstall and share server plugins
   * Introduced `grok s users invite` to create a login link without sending an email
   * Introduced `grok run` and `grok src`
   * Extended `grok api` with JSDoc for `package-api.ts` and typed transaction helpers
-* Access control
+* **Access control**
   * Gated admin features on specific global permissions, and hardened authorization of entity writes
   * Hid entity context-menu commands and disabled user and group creation buttons when the user lacks the required permissions
   * Introduced a bulk **Share...** action for several selected entities
@@ -132,16 +132,16 @@ The Datagrok 1.28.0 release introduces a new AI assistant, a visual pipeline edi
   * **Membership requests**: you can now approve or decline them directly, and users get email notifications about updates
   * **Groups**: deleting a group removes its memberships and permissions, and a new group gets its creator as a member
   * Improved offboarding of departed users: **Disable...** can transfer the user's entities to another user
-* Authentication
+* **Authentication**
   * Introduced keypair authentication for the CLI and CI, replacing the developer key. For details, see [Keypair authentication](../../govern/access-control/keypair-authentication.md)
   * Improved sign-in security: accounts are locked after repeated failed attempts, including SAML logins, and administrators are notified. Passwords are now hashed using PBKDF2, and login audit records include the client IP
   * Improved session security by storing session tokens in HttpOnly cookies, applying session revocations immediately, and introducing scoped tokens
   * Improved single sign-on (SSO): added Google login via OpenID, support for OpenID access tokens as Bearer credentials, and `private_key_jwt` client authentication for Keycloak
   * Improved identity provider group synchronization with scheduled runs and regex filters. Existing memberships are now preserved when they are not reported by the provider
-* Security
+* **Security**
   * Administrators can now rotate server keys and service tokens, and store keys securely in AWS Secrets Manager or GCP Secret Manager. For details, see [Server keys](../../govern/access-control/server-keys.md)
   * Improved security by addressing SSRF and SQL injection vulnerabilities and fixing critical and high-severity vulnerabilities in service images
-* Infrastructure
+* **Infrastructure**
   * Moved the platform to Dart 3.13, with performance on par with or better than before
   * **File storage**: server files can now be stored on any S3-compatible storage with a custom endpoint, not only AWS S3
   * Updated the scripting images to Python 3.11 and Node 22 with known vulnerabilities fixed, about 6.5 GB smaller
@@ -181,7 +181,7 @@ The Datagrok 1.28.0 release introduces a new AI assistant, a visual pipeline edi
 
 ### [JS API](https://datagrok.ai/help/develop/packages/js-api)
 
-* Views and UI
+* **Views and UI**
   * [#3222](https://github.com/datagrok-ai/public/issues/3222): Ribbon buttons and filters now act on the active view inside a multi-view (`DG.MultiView`)
   * Exposed `JsView` with `afterPersist`, `ObjectHandler.renderPreview()`, and moved `isPinned` / `pin()` to `ViewBase`
   * Exposed `ScriptView.tabs` and `DataQueryView.tabs`
@@ -196,12 +196,12 @@ The Datagrok 1.28.0 release introduces a new AI assistant, a visual pipeline edi
   * Exposed `GridColumn.setWidthType()` and `Grid.setColumnsWidthType()`
   * Enabled sending emails with attachments and inline images from JS
   * Introduced `grok.dapi.chats` and `DG.ChatWidget`
-* Inputs
+* **Inputs**
   * Introduced a folder path input and exposed the input type and caption of inputs to JS
   * Introduced `DG.MultiChoiceInput` items, `InputBase.validity` and the `skipLogic` option of `InputForm.forFuncCall`
   * Extended the molecule sketcher: `DG.chem.ISketcherOptions`, `Sketcher.onSketcherReady`, `SketcherBase.onRendered`; explicit hydrogens in the substructure filter sketcher
   * Introduced the `numerical_no_datetime` column type filter
-* Data
+* **Data**
   * Extended `ColumnList.addNewQnum` to build a qualified-number column from qualifier and value columns
   * Exposed `DataFrame.resetFilter()` and `DG.BitArray`
   * Enabled registering JS functions with multiple outputs through the signature (`({int x, int y}) foo(string bar)`)
@@ -210,14 +210,14 @@ The Datagrok 1.28.0 release introduces a new AI assistant, a visual pipeline edi
   * Introduced `grok.dapi.impersonationToken` and `grok.userSettings.flush()`
   * Introduced `getCurrentUserGroups` to list the current user's groups and a call to request group membership
   * Extended the public REST API with d42 binary table upload, a batch endpoint, results of multi-output functions, and DELETE for files
-* Other
+* **Other**
   * Introduced `grok.shell.autostartsCompleted`
   * Introduced the cancelable `d4-ai-before-user-prompt` / `d4-ai-after-user-prompt` events and `grok.ai.processPrompt()`
   * Events such as `onColumnsRemoved` now pass typed arguments that describe what changed
   * Introduced `onActiveChanged`, so JS filters can react when they are turned off in the filter panel
   * Exposed the `datagrok-api/datagrok` package subpath
   * With the move to Dart 3, the platform checks arguments more strictly: passing `null` or `undefined` to a required JS API parameter may now raise an error instead of being silently ignored
-* Changed and removed
+* **Changed and removed**
   * Removed `Viewer.wordCloud()` and `TableView.wordCloud()` (use `addViewer('Word cloud')`), the empty `DG.x` namespace and the `GRID_COLUMN_TAGS` enum
   * `HttpDataSource` verbs (`filter`, `order`, `by`, `page`, `nextPage`, `include`, `allPackageVersions`) now return a new data source instead of modifying the current one
   * Renamed `grok.dapi.docker.dockerImages.rebuild()` to `revalidate()`
@@ -372,20 +372,20 @@ The Datagrok 1.28.0 release introduces a new AI assistant, a visual pipeline edi
 
 #### [Chem](https://github.com/datagrok-ai/public/tree/master/packages/Chem/CHANGELOG.md)
 
-* Chemical engine:
+* **Chemical engine**:
   * Crux is now the default chemical engine; you can switch back to RDKit in the **Chemical Engine** setting
   * Crux runs substructure search (including stereo-agnostic search), InChI, partial charges, MCES, activity cliffs and reactions
   * In Crux mode, Curate, Mutate, Generate Conformers, Butina Cluster, logP, Murcko Scaffolds and Filter by Catalogs run in the browser instead of on the server
-* Sketcher:
+* **Sketcher**:
   * [#3958](https://github.com/datagrok-ai/public/issues/3958): **Substructure filter**: introduced the **Filter as you draw** option. Turn it off to filter only after you confirm the structure in the sketcher
   * Crux is now the default molecule sketcher; a sketcher you have already chosen in your settings is kept
   * Introduced the **Sketcher** app (**Apps** > **Chem** > **Sketcher**) with export to SVG, PNG, CDXML, MOL, SDF and SMILES
   * **Similarity Search** viewer: introduced **Search As You Sketch**, which updates the results while you draw the target molecule in the sketcher
-* Reactions:
+* **Reactions**:
   * Introduced the **Reaction Sketcher** app for drawing, editing and exporting reactions and multi-step routes
   * Introduced a chemical reaction detector and a multi-step reaction renderer; reaction columns support routes, SMARTS templates, RXN and CDXML, and the **Reaction** panel maps atoms automatically
   * **Reaction Enumerator**: redesigned with step-by-step setup and per-step subsets of reactions and building blocks; **Repeat until it stops** re-applies a reaction to its own products
-* MPO
+* **MPO**
   * [#4403](https://github.com/datagrok-ai/public/issues/4403): Introduced a Coverage Score option
   * [#4291](https://github.com/datagrok-ai/public/issues/4291): Desirability profiles now support qualified numbers, log scale, inverted scoring, weights taken from a column, histograms and typing values in the plot
   * Profiles are stored on the server with versioning and in-place editing
