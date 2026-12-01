@@ -29,26 +29,28 @@ or come up with your own solution.
 
 We expose some commonly used functions via [JS API](../../packages/js-api.md). To invoke the methods, use `grok.chem`. 
 Most of the methods are asynchronous. Behind the scenes they either use a
-server-side assist, or a browser's separate Web Worker to call [RDKit JS](https://github.com/rdkit/rdkit/blob/master/Code/MinimalLib/minilib.h) functions.
+server-side assist, or the browser's separate Web Workers running the Chem package's chemical engine: Crux (the
+default), a Rust port of RDKit compiled to WebAssembly, or [RDKit JS](https://github.com/rdkit/rdkit/blob/master/Code/MinimalLib/minilib.h)
+when the package's **Chemical Engine** setting is **RDKit**. Crux answers RDKit JS's calls with the same names, arguments and return shapes.
 
 ```
-searchSubstructure(column, pattern, settings = { substructLibrary: true });
+searchSubstructure(column, pattern, settings = { molBlockFailover: ... });
 getSimilarities(column, molecule, settings = { /* reserved */ })
 findSimilar(column, molecule, settings = { limit: ..., cutoff: ... })
-diversitySearch(column, metric = METRIC_TANIMOTO, limit = 10);
+diversitySearch(column, settings = { limit: ... });
 rGroup(table, column, core);
-mcs(column);
+mcs(table, column, returnSmarts = false, exactAtomSearch = true, exactBondSearch = true);
 descriptors(table, column, descriptors);
 ```
 
 `searchSubstructure`, `getSimilarities` and `findSimilar` are client-based functions and
-use [RDKit JS](https://github.com/rdkit/rdkit/blob/master/Code/MinimalLib/minilib.h). We plan to support both server-side and browser-side modes. The API remains the same.
+use the chemical engine (Crux, or [RDKit JS](https://github.com/rdkit/rdkit/blob/master/Code/MinimalLib/minilib.h)). We plan to support both server-side and browser-side modes. The API remains the same.
 
 ### Substructure search
 
-`searchSubstructure(column, pattern = null, settings = { substructLibrary: true })`
+`searchSubstructure(column, pattern = '', settings = {})`
 
-This function performs substructure search using RDKit JS. It returns a [BitSet](../../packages/js-api.md#bitset).
+This function performs substructure search using the chemical engine (Crux, or RDKit JS). It returns a [BitSet](../../packages/js-api.md#bitset).
 If the i-th element in the input `column` has the pattern's substructure, the i-th bit is set to 1; otherwise, it is set to 0.
 
 `column` stands for [column](https://datagrok.ai/api/js/dg/classes/Column) that contains molecules in any
@@ -56,11 +58,13 @@ notation [supported by RDKit JS](https://github.com/rdkit/rdkit/blob/master/Code
 
 The `settings` object allows passing the following parameters:
 
-* `molBlockFailover`: smarts which used as a substructure if `pattern` is invalid
+* `molBlockFailover`: a MolBlock used as the substructure if `pattern` cannot be read as a query
 
-To optimize the substructure search we uses a cache of pre-computed [Pattern fingerprints](https://www.rdkit.org/docs/RDKit_Book.html#additional-information-about-the-fingerprints) and specific RDKit *Mol objects*. Fingerprints are used for preliminary filtration while *Mol objects* are used for graph-based search method [`get_substruct_match`](https://www.rdkit.org/docs/source/rdkit.Chem.rdchem.html). Fingerprints are calculated for each molecule in `column` and *Mol objects* are created only for defined number of first molecules. It allows to decrease memory consumption and speed up the search. When the substructure search function encounters a new `column`, it creates a cache of fingerprints and *Mol objects* for the molecules in it. Substructure search uses this cache when the function is called for the same column.
+With Crux, the column is indexed once, in segments over the Web Workers, and later searches of the same column use
+the index; a changed column re-indexes only the segments whose molecules changed. With RDKit JS, to optimize the
+substructure search we uses a cache of pre-computed [Pattern fingerprints](https://www.rdkit.org/docs/RDKit_Book.html#additional-information-about-the-fingerprints) and specific RDKit *Mol objects*. Fingerprints are used for preliminary filtration while *Mol objects* are used for graph-based search method [`get_substruct_match`](https://www.rdkit.org/docs/source/rdkit.Chem.rdchem.html). Fingerprints are calculated for each molecule in `column` and *Mol objects* are created only for defined number of first molecules. It allows to decrease memory consumption and speed up the search. When the substructure search function encounters a new `column`, it creates a cache of fingerprints and *Mol objects* for the molecules in it. Substructure search uses this cache when the function is called for the same column.
 
-Molecule strings may be invalid or not supported by RDKit JS. During indexing we skip these inputs. The corresponding bit in the bitset remains 0.. Thus, the bitset is *always* of the input `column`'s length.
+Molecule strings may be invalid or not supported by the engine. During indexing we skip these inputs. The corresponding bit in the bitset remains 0.. Thus, the bitset is *always* of the input `column`'s length.
 
 ### Similarity scoring
 
@@ -90,7 +94,7 @@ columns ([code sample](https://public.datagrok.ai/js/samples/domains/chem/simila
 
 #### Scoring each molecule against a given molecule
 
-`getSimilarities(column, molecule = null, settings = { sorted: false });`
+`getSimilarities(column, molecule = '', settings = {});`
 
 Produces a Datagrok [`DataFrame`](https://datagrok.ai/api/js/dg/classes/DataFrame) with a
 single [`Column`](https://datagrok.ai/api/js/dg/classes/Column), where the i-th element contains a similarity score for
@@ -103,7 +107,7 @@ pre-computed fingerprints. If `findSimilar` or `getSimilarities` function encoun
 To only build (aka prime) this cache without performing an actual search, e.g. in case of pre-computing the fingerprints
 in the UI, call the function passing `molecule` as an empty string `''`.
 
-If molecules are not supported by RDKit JS, we skip them during indexing. Null is returned instead of a fingerprint. Thus, the output Column (or DataFrame) is *always* of the input `column`'s length.
+If molecules are not supported by the engine, we skip them during indexing. Null is returned instead of a fingerprint. Thus, the output Column (or DataFrame) is *always* of the input `column`'s length.
 
 Examples (see on [GitHub](https://github.com/datagrok-ai/public/tree/master/packages/ApiSamples/scripts/domains/chem))
 
@@ -127,7 +131,8 @@ ui.dialog()
 
 #### Rendering to canvas with RdKit and scaffolds
 
-To render a molecule, aligned to bonds, use `grok.chem.canvasMol`. This method uses RDKit library.
+To render a molecule, aligned to bonds, use `grok.chem.canvasMol`. This method uses the chemical engine: Crux, whose
+drawing is ported from RDKit's, or the RDKit library.
 To highlight a scaffold specify it as [SMARTS](https://en.wikipedia.org/wiki/SMILES_arbitrary_target_specification).
 You can specify the molecule string in any format supported by RdKit. Here is a complete example:
 
@@ -176,7 +181,8 @@ Recently, Greg Landrum, the author of RDKit, has introduced
 [a way to compile its C++ code to WebAssembly](https://rdkit.blogspot.com/2019/11/introducing-new-rdkit-javascript.html)
 , thus allowing to combine the performance and efficiency of the carefully crafted C++ codebase with the ability to run
 it in the browser. This approach fits perfectly with Datagrok's philosophy of performing as much computations on the
-client as possible, so naturally we've jumped on that opportunity!
+client as possible, so naturally we've jumped on that opportunity! The Chem package runs RDKit JS when its
+**Chemical Engine** setting is **RDKit**; its default engine is Crux, a Rust port of RDKit compiled to WebAssembly.
 
 See also:
 

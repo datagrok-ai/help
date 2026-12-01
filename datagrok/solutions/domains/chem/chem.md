@@ -48,7 +48,7 @@ design.
   * Support for SMILES, SMARTS, InChI, InChiKey, SDF, PDB, MOL2, [and more](../../../../access/files/supported-formats.md#cheminformatics)
   * [Integration with compound registration systems](#compound-registration-systems)
 * **Interactive exploration and analysis**
-  * Highly customized 2D (RDKit or OpenChemLib) and 3D (NGL) rendering of molecules, rendering of chemical mixtures
+  * Highly customized 2D (Crux, RDKit or OpenChemLib) and 3D (NGL) rendering of molecules, rendering of chemical mixtures
   * Powerful chemically-aware [spreadsheet](#chemically-aware-spreadsheet) and [viewers](#chemically-aware-viewers)
   * [Chemical space](#chemical-space) and interactive [structure search](#structure-search)
   * Comprehensive [ML toolkit](../../../solutions/domains/data-science.md) for
@@ -532,7 +532,8 @@ like GDB exports, internal registries, or assay results.
 
 R-group analysis decomposes a set of molecules into a core and R-groups (ligands at certain attachment positions), and visualizes the results. The query molecule
 consists of the scaffold and ligand attachment points represented by R-groups.
-R-group analysis runs in browser using RDKit JS library.
+R-group analysis runs in browser on the Chem package's chemical engine: Crux by default, or the RDKit JS library when
+the package's **Chemical Engine** setting is **RDKit**.
 
 ![R-Group Analysis](img/new-r-groups-analysis.gif)
 

@@ -18,7 +18,7 @@ automatically in the **Context Panel** when you select a molecule or mixture in 
 
 | Panel <div style={{ width:130 }}></div> | Description <div style={{ width:700 }}></div> |
 |-----|-----------|
-| Gasteiger partial charges | [RDKit-based script](https://dev.datagrok.ai/script/7acf813d-4f65-51f2-bc3f-503cde26c460) |  
+| Gasteiger partial charges | Computed in the browser by Crux, the Chem package's default chemical engine; with its **Chemical Engine** setting **RDKit**, by an [RDKit-based script](https://dev.datagrok.ai/script/7acf813d-4f65-51f2-bc3f-503cde26c460) |  
 |Descriptors |The following descriptors are shown by default: FractionCSP3, HeavyAtomCount, NHOHCount.<br/> To calculate other descriptors, click the **SELECT** button and choose from the list. The info pane updates accordingly|
 | Properties | Shows molecular properties, such as formula, molecular weight, LogP, and others |
 | Retrosynthesis | Shows the most efficient synthetic pathways and commercially available starting materials for your target molecules (based on [AiZynthFinder](https://github.com/MolecularAI/aizynthfinder)) |

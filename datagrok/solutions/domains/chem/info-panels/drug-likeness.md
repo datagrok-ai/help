@@ -38,6 +38,9 @@ respective property value. Inversion point and slope of the curve are determined
 contributions reflecting the four types of toxicity risks. The ti values used are 1.0, 0.8 and 0.6 for no risk, medium
 risk and high risk , respectively.
 
-Calculated by [openchemlib](https://github.com/Actelion/openchemlib).
+Calculated by [openchemlib](https://github.com/Actelion/openchemlib) when the Chem package's **Chemical Engine**
+setting is **RDKit**. With **Crux**, the default, the **Drug Likeness** pane shows QED instead, the quantitative
+estimate of drug-likeness from 0 to 1 (Bickerton et al., Nature Chem. 2012), calculated by Crux from eight
+properties.
 
 ![Drug likeness](../../../../../uploads/chem/drug-likeness-panel.png "Toxicity")

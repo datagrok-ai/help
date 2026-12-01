@@ -426,8 +426,8 @@ Unlike in Excel, table columns in Datagrok are strongly-typed. In addition to th
 type associated with it. Semantic type identifies the meaning of the data. For instance, a column could be of the data
 type "string", but the semantic type would be "country".
 
-Semantic types are used in several ways. For example, OpenChemLib or RDKit are used for rendering string columns of a
-semantic type `'Molecule'`. Some viewers, such as Map, use the semantic type to determine whether a viewer can be
+Semantic types are used in several ways. For example, Crux (the default), RDKit or OpenChemLib are used for rendering
+string columns of a semantic type `'Molecule'`. Some viewers, such as Map, use the semantic type to determine whether a viewer can be
 visualized against specific datasets. Function parameters could be annotated with the semantic type. This is used for
 automatic suggestions of applicable functions.
 

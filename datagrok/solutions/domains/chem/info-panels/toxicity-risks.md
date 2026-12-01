@@ -29,7 +29,10 @@ drugs.
 
 Toxicity risks are predicted from precompiled fragment lists using a previously published algorithm.
 
-Calculated by [openchemlib](https://github.com/Actelion/openchemlib).
+Calculated by [openchemlib](https://github.com/Actelion/openchemlib). The **Toxicity** pane shows these risks when the
+Chem package's **Chemical Engine** setting is **RDKit**; with **Crux**, the default, it shows RDKit's FilterCatalog
+Brenk and NIH alerts instead, found by Crux. **Chem** > **Calculate** > **Toxicity Risks...** calculates these risks
+with either setting.
 
 ![Toxicity](../../../../../uploads/chem/toxicity-panel.png "Toxicity")
 
