@@ -29,7 +29,7 @@ export function useAsSubstructureFilter(mol: string): void {
     type: FILTER_TYPE.SUBSTRUCTURE,
     column: molCol.name,
     columnName: molCol.name,
-    molBlock: molToMolblock(mol, getRdKitModule())
+    molBlock: grok.chem.convert(mol, DG.chem.Notation.Unknown, DG.chem.Notation.MolBlock)
   });
 }
 ```
