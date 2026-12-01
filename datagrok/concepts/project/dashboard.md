@@ -188,6 +188,16 @@ example to save a copy or personal customizations.
 
 ![Save project dialog](img/dashboard-save-modes.gif)
 
+### Closing with unsaved changes
+
+By default, Datagrok closes views without asking you to save changes. To enable a save confirmation, turn on **Settings** > **General** > **Ask To Save On Close**.
+
+When enabled, Datagrok asks you to save the project before closing a view with unsaved changes or the last view of a saved project. The confirmation dialog lists the changes. Click **CLOSE** to discard them and close the view, or **CANCEL** to keep the view open. The same confirmation applies to script and query editors with unsaved text changes.
+
+To reopen a view closed by mistake, press <kbd>Ctrl+Z</kbd> or click **Undo** in the status bar. See [Undo and redo](../../navigation/undo.md).
+
+Datagrok also warns you before closing a table that other open tables depend on, regardless of the **Ask To Save On Close** setting. The warning lists the affected tables and describes the impact of closing the table, such as formula columns displaying empty values.
+
 ## Data sync
 
 Tables created from queries, scripts, or files on a file share have a
@@ -211,9 +221,16 @@ does not need access to the source when opened (a static dashboard).
 
 :::note
 
-The only table that can't be saved with Data sync is one opened from a local
-file on your computer: Datagrok has no way to open that file again on its
-own. To sync such data, put the file on a file share and open it from there.
+Two kinds of tables can't be saved with Data sync:
+
+* A table opened from a local file on your computer: Datagrok has no way to open
+  that file again on its own. To sync such data, put the file on a file share and
+  open it from there. To keep the file on your computer, [connect its folder](../../../access/files/shares/local-folder.md)
+  as a file share. The dashboard then opens only while that computer is online.
+* A table made from another table that the project doesn't save, for example an
+  aggregation whose source table you closed. The **Save project** dialog turns
+  **Data sync** off for it and saves it as it is now. Hover over the switch to see
+  which source table is missing.
 
 :::
 
