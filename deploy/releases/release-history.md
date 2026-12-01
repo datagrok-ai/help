@@ -91,7 +91,7 @@ The Datagrok 1.28.0 release introduces a new AI assistant, a visual pipeline edi
   * [#2084](https://github.com/datagrok-ai/public/issues/2084): Improved layouts: you can now name and tag them, search them in the gallery and download them from the context menu
   * The **Browse** tree keeps its place when you come back to it after opening a table from a database catalog
   * **Top Menu**: click the current object at its right end to open a dropdown with the object's **Context Panel** sections, without opening the panel. For details, see [Current object in the Top Menu](../../datagrok/navigation/navigation.md#current-object-in-the-top-menu)
-  * **Top Menu**: right-click it to hide or restore its menus and icon panels; administrators can set the defaults for a group. For details, see [Show and hide Top Menu sections](../../datagrok/navigation/navigation.md#show-and-hide-top-menu-sections)
+  * **Top Menu**: right-click it to hide or restore whole menus and icon panels, or single menu items inside them, such as **Aggregate Rows...** in the **Data** menu; administrators can set the defaults for a group. For details, see [Show and hide Top Menu sections](../../datagrok/navigation/navigation.md#show-and-hide-top-menu-sections)
   * Improved chats: you can now mention people, reply to messages and refer to other entities
   * **Queries** view: you can now sort queries by creation date
 * Scripting
