@@ -212,7 +212,7 @@ Parameters:
       Datagrok JWT authentication.
     Type: String
   GpuAMI:
-    Default: /aws/service/ecs/optimized-ami/amazon-linux-2/gpu/amzn2-ami-ecs-gpu-hvm-2.0.20241017-x86_64-ebs/image_id
+    Default: /aws/service/ecs/optimized-ami/amazon-linux-2/gpu/recommended/image_id
     Description: The AMI ID for the GPU instance. Check https://docs.aws.amazon.com/AmazonECS/latest/developerguide/retrieve-ecs-optimized_AMI.html
       for options
     Type: AWS::SSM::Parameter::Value<AWS::EC2::Image::Id>
