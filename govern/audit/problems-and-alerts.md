@@ -26,7 +26,7 @@ monitoring system as a log record, once, and stays open until the problem ends o
 
 Services that fail their health checks, errors that hit many users or keep recurring, errors users keep making,
 slow or failing requests, data connections and scheduled jobs that fail, containers that don't start, storage,
-identity providers and Log sync destinations that keep failing, problem reports, the database, storage or disks
+identity providers and log endpoints that keep failing, problem reports, the database, storage or disks
 growing too much ([metric alerts](metric-alerts.md)), tables that no vacuum reached for long (`vacuum`: 10K rows or
 more, 20% of them dead, not vacuumed for 7 days), and the conditions of your own
 [problem rules](problem-rules.md), such as the default `login-failures`. When each one opens and ends, who acts
@@ -143,12 +143,16 @@ The **Diagnose** section links to where to look next: the rule or the detector t
 logs of its service, the errors of the last day, or the request and database metrics. Hover a column header
 to read what the column means.
 
+To keep a problem at one severity whatever its detector reports, pin it with
+`POST /api/alerts/problems/{id}/severity` and `{"severity": "critical"}` (or `warning`, `info`). Send `null` to
+unpin it. The change is recorded as `problem-severity-changed`.
+
 ## Where alerts go
 
 Alerts are log records, all of one alert with the same alert id, plus a heartbeat every 5 minutes while the
 instance is alive ([the records and when they arrive](operator-guide.md#what-arrives-and-when)). Send them to your
-monitoring system with an OpenTelemetry destination in [Log sync](audit.md#export-logs) (its **Alerts** option is
-on by default) and page from them:
+monitoring system with an OpenTelemetry endpoint and a log group of kind **Alerts** that sends to it
+([Export logs](audit.md#export-logs)), and page from them:
 
 | Your stack | Rule |
 |---|---|

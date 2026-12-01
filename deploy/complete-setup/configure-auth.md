@@ -119,6 +119,11 @@ Datagrok will request `offline_access` scope and keep encrypted external token i
 If users sign in through an identity-aware proxy and you need OpenID only for the OAuth flows of data connectors,
 turn off `Use For Login`.
 
+To let scripts and services call the Datagrok API with an access token from your OpenID provider, list the
+token's audiences (`aud` claim) in `Bearer Token Audiences`, separated by commas. A request with
+`Authorization: Bearer <token>` then runs as the token's user, who is created on first use. `Client Id` is not
+accepted as an audience. It needs `Use For Login` on. Leave the field empty to accept no such tokens.
+
 ### Keep Token
 
 Default authentication token expiration is 1 hour for OpenID, and it only can be used for validating user identity.
@@ -180,9 +185,10 @@ provider side are removed. Groups created by the sync are owned by the **Adminis
 deleted when their last synced member leaves. Groups and memberships that an administrator created by
 hand are never removed, and roles such as **Administrators** are never matched.
 
-Synchronization runs:
+Group sync needs OpenID login with **Keep Token** on. Until **OpenID**, **Use For Login**, and **Keep Token**
+are all on, **Sync Groups** can't be turned on. Synchronization runs:
 
-* When a user logs in, for that user.
+* When a user logs in, and each time their token is refreshed, for that user.
 * On a schedule, for every active user, so a user removed from a group loses it without logging in.
 * When an administrator clicks **Sync now**, for every active user.
 
@@ -195,7 +201,7 @@ Group sync settings are in **Settings** > **Users and Sessions** > **Group Sync*
 
 | Setting                      | Shown when                | Description                                                                                                                 |
 |------------------------------|---------------------------|-----------------------------------------------------------------------------------------------------------------------------|
-| Sync Groups                  | Always                    | Turns group synchronization on or off                                                                                       |
+| Sync Groups                  | Always. Can be turned on only with OpenID login and **Keep Token** | Turns group synchronization on or off                                                                                       |
 | Provider                     | **Sync Groups** is on     | **Azure Entra** (Microsoft Entra ID through OpenID) or **Google** (Google Workspace)                                        |
 | Group Filter                 | **Sync Groups** is on     | A regular expression, matched case-insensitively against group names. Only matching groups are synced. Empty syncs all groups |
 | Sync Interval                | **Sync Groups** is on     | How often, in minutes, every user's groups are re-read. `0` syncs on login only. The default is `60`                       |
@@ -226,8 +232,9 @@ with the app's own token. To set it up:
    generic OpenID providers: only the token claim is read at login, and scheduled sync skips users.
 3. Append `GroupMember.Read.All` to the OpenID **Scopes**, for example
    `openid profile email GroupMember.Read.All`.
-4. Set **Login Claim** to `preferred_username`. Entra ID tokens carry no `udn` claim.
-5. In **Group Sync**, turn on **Sync Groups** and set **Provider** to **Azure Entra**.
+4. Turn on **Keep Token** in the OpenID settings.
+5. Set **Login Claim** to `preferred_username`. Entra ID tokens carry no `udn` claim.
+6. In **Group Sync**, turn on **Sync Groups** and set **Provider** to **Azure Entra**.
 
 Group display names must be unique in the tenant for matching to work. Use **Group Filter** to keep
 unrelated groups out of Datagrok, for example `^datagrok-`.
@@ -237,7 +244,8 @@ For the full walkthrough, see [Set up Microsoft Entra ID](configure-entra.md).
 ### Google Workspace
 
 Google tokens never carry group membership, so Datagrok reads it through the Cloud Identity API using
-a service account. This works with Google OpenID login and with [IAP](#iap-authentication).
+a service account. This works with Google OpenID login with **Keep Token** on. It doesn't work with
+[IAP](#iap-authentication).
 
 1. Create a service account, enable domain-wide delegation for the scope
    `https://www.googleapis.com/auth/cloud-identity.groups.readonly`, and download its key JSON.

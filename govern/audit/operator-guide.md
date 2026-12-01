@@ -18,10 +18,11 @@ is what you need to page on it.
 
 ## The endpoint
 
-One setting: in **Settings** > **Logger** > **Log sync**, add an **OpenTelemetry (OTLP)** destination with your
+In **Browse** > **Platform** > **Health** > **Log settings**, add an **OpenTelemetry (OTLP)** endpoint with your
 collector's OTLP/HTTP logs **Endpoint** (for example `https://otel.example.com:4318/v1/logs`) and **Auth**
-`bearer`. Its **Alerts** option is on by default, so alert records and heartbeats are sent whatever **Levels**
-you select. Add the `audit` and `error` levels to receive those too. All settings: [Export logs](audit.md#export-logs).
+`bearer`. Then add a log group of kind **Alerts** and tick the endpoint in its **Save to**: the group sends alert
+records and, with **heartbeat** ticked (the default), the heartbeat. To receive audit events and errors too, tick the
+endpoint in the **Audit export** and **Errors and warnings** groups. All settings: [Export logs](audit.md#export-logs).
 
 Every record carries the resource attribute `service.instance.id`, the same on every server of the deployment,
 so a deployment is one series however many servers it runs.
@@ -57,13 +58,15 @@ take. The defaults:
 | Service down (`health:<check>@<server>`) | 2 failed [health checks](../../develop/server-management.md#server-health) in a row on that server, for example `health:NPM@<server>` when an npm package registry does not answer | 3 passing checks in a row | platform |
 | Error incident (`error-incident:<signature>`) | one error signature hits 3 users or 20 occurrences in 15 minutes, or occurs in 4 hours of the last day however rarely; critical at 10 times the users or occurrences | 60 minutes without it | platform |
 | User error (`user-error:<signature>`) | one error the caller made (answered 4xx) occurs in 12 hours of the last day, or for 10 users | 6 hours without it | platform |
-| Slow requests (`degraded:latency`), failing requests (`degraded:errors`, critical) | at least 20 requests in 5 minutes with p95 of 10 s or more, or 25% of them failing | 15 clean checks in a row, one a minute | platform |
+| Slow requests (`degraded:latency`), failing requests (`degraded:errors`), both critical | at least 20 requests in 5 minutes with p95 of 10 s or more, or 25% of them failing | 15 clean checks in a row, one a minute | platform |
 | Connection down (`connection:<connection id>`) | 2 failed checks in a row; 200 connections are checked every 5 minutes, those checked longest ago first | a passing check | the connection's author |
 | Container failing (`container:<image>`) | a container of the image fails to start | 5 minutes with no failing container of it | platform |
 | Scheduled job failing (`job:<function id>`) | 1 failed run since the last successful one, over the last 24 hours of runs | a successful run | the function's author |
 | Storage failing (`storage:<storage>`) | an S3 storage is still throttled after every retry | it answers again, or 15 minutes without a failure | platform |
+| Dashboard failing (`dashboard:<project id>`) | a step of opening the dashboard (data sync, data, layout) fails for 1 user, or once, within 24 hours; critical at 10 users | 2 opens without a failure, or 24 hours without one | the dashboard's author |
+| Dependency down (`dependency:<host:port>`) | 3 connections to one database endpoint fail to reach it in a connection sweep; their own problems wait for it | it answers again | platform |
 | Identity provider failing (`identity-provider:<provider>`) | an OpenID provider refuses the token exchange twice within an hour | a login through it works again, or 60 minutes without a failure | platform |
-| Log sync failing (`export:<destination>`) | a [Log sync](audit.md#export-logs) destination drops records, or 3 batches in a row fail | it delivers again, or 15 minutes without a failure | platform |
+| Endpoint failing (`export:<destination>`) | a log [endpoint](audit.md#export-logs) drops records, or 3 batches in a row fail | it delivers again, or 15 minutes without a failure | platform |
 | User report (`report:<report id>`) | a user files a problem report | the report is resolved | platform |
 | Failed logins (`rule-login-failures:<login>`) | 5 failed logins for one login in 15 minutes (the default [problem rule](problem-rules.md) `login-failures`) | `clearAfter` (5 minutes) after the condition stops holding | platform |
 | Your rules (`rule-<name>:<group>`) | the rule's condition holds ([problem rules](problem-rules.md)) | `clearAfter` (5 minutes by default) after it stops holding | the rule's `owners`, unless it says `platform` |
@@ -79,7 +82,7 @@ In **Browse** > **Platform** > **Health** > **Alerts** > **Rules** an administra
 and scheduled job thresholds, the failed health checks that open a service-down problem, the number of
 connections checked per run, and the problem rules, including `login-failures`. The rest is fixed: the 3 passing
 checks that end a service-down problem, the vacuum thresholds, the 2 failed checks that open a connection-down problem, and the
-container, storage, identity provider, Log sync and report conditions.
+container, storage, identity provider, endpoint and report conditions.
 
 Silence is caught on your side: no heartbeat for 15 minutes means the instance is down, hung, or cut off.
 
