@@ -22,6 +22,7 @@ keywords:
 |[Power Pack](https://github.com/datagrok-ai/public/tree/master/packages/PowerPack)| Platform | Recommended| Commonly used platform enhancements| Stable|
 | [Tutorials](https://github.com/datagrok-ai/public/tree/master/packages/Tutorials)| Resources |Recommended| App for learning Datagrok with interactive tutorials, Demo app| Stable |
 |[Grokky](https://github.com/datagrok-ai/public/tree/master/packages/Grokky)| AI | Recommended| AI assistant with support for OpenAI, Anthropic, OpenRouter, Amazon Bedrock, Databricks, and custom endpoints| Stable|
+|[Flow](https://github.com/datagrok-ai/public/tree/master/packages/Flow)| Pipelines |Optional|Visual editor for building and running data pipelines from functions, queries, files, and viewers|Stable|
 
 ## Access
 
@@ -57,7 +58,6 @@ keywords:
 |------|-------|------------|----------------------|---|
 |[Compute](https://github.com/datagrok-ai/public/tree/master/packages/Compute)| General |Required|Provides analytical and UI blocks for scientific computing|Stable|
 |[Diff Studio](https://github.com/datagrok-ai/public/tree/master/packages/DiffStudio)| ODE Solver |Fit-for-purpose|An app for solving ordinary differential equations (ODE)|Stable|
-|[Flow](https://github.com/datagrok-ai/public/tree/master/packages/Flow)| Pipelines |Optional|Visual editor for building and running data pipelines from functions, queries, files, and viewers|Stable|
 
 ## Scripting
 
@@ -88,7 +88,7 @@ keywords:
 |Plugin <div style={{ width:140 }}></div> |Area <div style={{ width:130 }}></div>|  Tag <div style={{ width:110 }}></div> |Description <div style={{ width:315 }}></div> | Release|
 |------|-------|-------------------|---------------|---|
 |[Chem](https://github.com/datagrok-ai/public/tree/master/packages/Chem) | General | Required| Cheminformatics support ([wiki](solutions/domains/chem/chem.md)).<br/>Uses Crux as the default chemical engine and sketcher (since Chem 2.0.0) | Stable|
-|[Ketcher Sketcher](https://github.com/datagrok-ai/public/tree/master/packages/KetcherSketcher) | Sketchers | Recommended| Integration with [Ketcher](https://lifescience.opensource.epam.com/ketcher/index.html) (Apache license, version 2.0) | Stable|
+|[Ketcher Sketcher](https://github.com/datagrok-ai/public/tree/master/packages/KetcherSketcher) | Sketchers | Optional| Integration with [Ketcher](https://lifescience.opensource.epam.com/ketcher/index.html) (Apache license, version 2.0) | Stable|
 |[Marvin](https://github.com/datagrok-ai/labs/tree/master/packages/Marvin) | Sketchers | Optional| Integration with Marvin JS (commercial 3rd party license) | Stable|
 |[Chem Draw Sketcher](https://github.com/datagrok-ai/labs/tree/master/packages/ChemDraw) | Sketchers | Optional| Integration with ChemDraw (commercial 3rd party license) | Stable|
 |[ChEMBL](https://github.com/datagrok-ai/public/tree/master/packages/Chembl) | Database search | Recommended| ChEMBL database for on-premise deployment | Stable|
