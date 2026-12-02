@@ -21,8 +21,7 @@ Community: [Plugin releases](https://community.datagrok.ai/t/plugin-releases/775
 * **Flow** app: build and run data pipelines by connecting functions, queries, files and viewers on a canvas. See [Flow](https://github.com/datagrok-ai/public/tree/master/packages/Flow#readme)
 * **Crux chemistry engine** powers substructure and similarity search, rendering and reactions, and provides the new default sketcher
 * **Health center**: alerts, metrics and logs for administrators under **Browse** > **Platform** > **Health**. See [Problems and alerts](../../govern/audit/problems-and-alerts.md)
-* **Domains** (Beta): store and manage structured business data, such as plates, studies and compounds, directly in Datagrok. See [Domains](../../govern/catalog/domains.md)
-* **Writable databases**: create and change tables and upload data to external databases from the database browser
+* **Domains**: store and manage structured business data, such as plates, studies and compounds, directly in Datagrok. See [Domains](../../govern/catalog/domains.md)
 
 ### Visualization and analysis
 
@@ -34,29 +33,18 @@ Community: [Plugin releases](https://community.datagrok.ai/t/plugin-releases/775
 | **Formula lines and annotation regions** are now available in bar chart, histogram, density plot and box plot | ![formula-lines-new-viewers](img/1.28-formula-lines-new-viewers.gif) |
 | **Formula lines**: Refer to the axis columns as `X` and `Y`, for example `Y = X + 25`, so the line stays when you switch the axis columns | ![formula-lines-follow-axes](img/1.28-formula-lines-follow-axes.gif) |
 | **Formula lines**: Define a formula line once for a group of similar columns; it stays when the axis switches between them | ![formula-lines-column-groups](img/1.28-formula-lines-column-groups.gif) |
-| **Viewers**: **Show Selected Rows** is now available in line chart, box plot, PC plot, 3D scatter plot, network diagram, tree map and tile viewer. Clear it to keep the regular color coding for selected rows | ![show-selected-rows](img/1.28-show-selected-rows.gif) |
 | **Scatterplot, Line chart**: Add **moving average** lines to see the trend through noisy data, with an optional deviation band and a line per category. See [Moving average](../../visualize/viewers/scatter-plot.md#moving-average) | ![moving-average](img/1.28-scatter-plot-moving-average.gif) |
 | **Line chart**: Add **regression lines**, split by category, also in multi-axis mode. See [Trend lines](../../visualize/viewers/line-chart.md#trend-lines) | ![line-chart-regression](img/1.28-line-chart-regression-line.gif) |
-| **Scatterplot, Line chart**: Force the regression line through the origin with **Zero Intercept** | ![zero-intercept](img/1.28-regression-zero-intercept.gif) |
-| **Line chart**: Size markers by a column with the new **Size** setting | ![line-chart-size](img/1.28-line-chart-size-coding.gif) |
 | **Scatterplot**: Show rows with an empty **Size** value as small hollow circles with **Show Markers With Empty Size** | ![empty-size](img/1.28-scatter-plot-empty-size.gif) |
-| **Scatterplot**: In a trellis plot, scatter plots with **Label Columns** label the rows you select | ![trellis-labels](img/1.28-scatter-plot-trellis-labels.gif) |
-| **Histogram**: Use logarithmic X and Y axes, and set the Y-axis range to compare several histograms on one scale | ![histogram-log](img/1.28-histogram-log-axes-y-range.gif) |
 | **Bar chart**: Show each stack segment's share or value with **Show Stack Value**, formatted with **Stack Value Format** | ![stack-values](img/1.28-bar-chart-stack-values.gif) |
 | **Bar chart**: Add error bars (±StDev, ±StError) around aggregated values with **Whiskers Type** | ![bar-chart-whiskers](img/1.28-bar-chart-whiskers.gif) |
-| **Pie chart**: Draw the chart as a ring with **Mode** > **Donut**; **Center Label** puts text in the hole | ![donut](img/1.28-pie-chart-donut.gif) |
 | **Box plot**: Compare groups with t-tests, ANOVA and comparisons with a control, with normality and variance checks. See [Group comparison](../../explore/group-comparison.md) | ![group-comparison](../../explore/anova.gif) |
-| **Trellis plot**: Ctrl+Click several cells to select or filter by all of them | ![trellis-ctrl-click](img/1.28-trellis-ctrl-click-filter.gif) |
-| **Tile viewer**: Hide lanes that have no tiles by clearing **Show Empty Lanes** | ![empty-lanes](img/1.28-tile-viewer-empty-lanes.gif) |
 | **Forms**: Pin a row to keep a record visible while you scroll. See [Pinning rows](../../visualize/viewers/forms.md#pinning-rows) | ![forms-pin-rows](../../visualize/viewers/img/forms-pin-rows.gif) |
-| **Grid**: Scroll horizontally with Shift+Mouse Wheel | ![shift-wheel](img/1.28-grid-shift-wheel-scroll.gif) |
-| **Grid**: Color coding has a third target, **Text background**, alongside background and text | ![text-background](img/1.28-grid-color-coding-text-background.gif) |
-| **Grid**: The grid follows the column as you reorder it in the **Order or Hide Columns** dialog | ![reorder-columns](img/1.28-column-manager-reorder.gif) |
 | **Filter panel**: Saved filter presets are stored on the server, work for any table and can be named, shared and renamed | ![filter-presets](img/1.28-filters-save-preset.gif) |
-| **Filter panel**: Search values in multi-value filters | ![multi-value-search](img/1.28-multi-value-filter-search.gif) |
-| **Filtering**: Reset the filter from the status bar: click the filtered rows count and select **Reset Filter** | ![reset-filter](img/1.28-filter-reset-from-status-bar.gif) |
 | **Top Menu**: The right end shows the current object, such as a molecule or a viewer. Click it to open a dropdown with the object's **Context Panel** sections without opening the panel. See [Current object in the Top Menu](../../datagrok/navigation/navigation.md#current-object-in-the-top-menu) | ![current-object](img/1.28-current-object-dropdown.gif) |
 | **Top Menu**: Hide the menus and menu items you don't use. Right-click the **Top Menu** to hide or restore whole menus and icon panels, or single menu items inside them, such as **Aggregate Rows...** in the **Data** menu. See [Show and hide Top Menu sections](../../datagrok/navigation/navigation.md#show-and-hide-top-menu-sections) | ![top-menu](img/1.28-top-menu-hide-sections.gif) |
+| **Context panes as viewers**: Drag an info pane, such as the molecule pane, from the **Context Panel** into a view to turn it into a viewer. It updates automatically when you select different values of the corresponding type. You can float or dock it in a table view, and it is saved with the layout and project. See [Context Panel](../../datagrok/navigation/panels/panels.md#context-panel) for details | ![context-pane-viewer](img/1.28-context-pane-viewer.gif) |
+| **Multiple monitors**: Open a table view in a second browser window and move it to another monitor: in the view menu (**≡**), select **Clone to New Window**. Selection, filters, the current row and mouse-over highlighting stay in sync between the windows | ![multiple-monitors](img/1.28-multiple-monitors.gif) |
 | **Substructure filter** (Chem package): Turn off **Filter as you draw** to filter only after you confirm the structure in the sketcher | ![filter-as-you-draw](img/1.28-filter-as-you-draw.gif) |
 | **MPO** (Chem package): Score qualified numbers such as `<0.01` or `>30`; **Score as** decides which value a bound counts as. See [Multiparameter optimization](../../datagrok/solutions/domains/chem/mpo.md) | ![mpo-qnum](img/1.28-mpo-qnum-score-as.gif) |
 

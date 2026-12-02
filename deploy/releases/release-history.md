@@ -39,7 +39,7 @@ See also:
 
 ## 2026-11-27 Datagrok 1.28.0–1.28.1 release
 
-The Datagrok 1.28.0 release introduces a new AI assistant, a visual pipeline editor, Domains for managing business data, writable databases, and enhanced security, observability, and access control. It also brings significant updates to visualization, statistics, and cheminformatics, along with usability improvements across the platform and packages.
+The Datagrok 1.28.0 release introduces a new AI assistant, a visual pipeline editor, Domains for managing business data, and enhanced security, observability, and access control. It also brings significant updates to visualization, statistics, and cheminformatics, along with usability improvements across the platform and packages.
 
 ### Breaking changes
 
@@ -55,8 +55,7 @@ The Datagrok 1.28.0 release introduces a new AI assistant, a visual pipeline edi
 * **Grokky AI assistant** understands your current view and works with your choice of model provider: Anthropic, OpenAI, OpenRouter, Azure, AWS Bedrock, Databricks, or a custom endpoint. For details, see [Grokky](../../explore/ai/grokky.md)
 * Introducing the **Flow** app, a new visual editor for building and running data pipelines by connecting platform functions, queries, files, and viewers on a canvas (**Browse** > **Apps** > **Flow**). For details, see [Flow](https://github.com/datagrok-ai/public/tree/master/packages/Flow#readme)
 * **Crux chemistry engine** powers substructure and similarity search, molecule rendering, and chemical reactions across Chem, Bio, and MolTrack. It also provides the new default molecule sketcher.
-* **Domains** (Beta) let you store and manage structured business data, such as plates, studies, compounds, and inventory, directly in Datagrok without a separate database. Browse, search, filter, edit, and share domain data with fine-grained permissions, track changes, and audit activity. For details, see [Domains](../../govern/catalog/domains.md) and, for developers, [Domain schemas](../../develop/how-to/db/domain-schemas.md). To try it, turn on **Enable Domain Databases** in **Settings** > **Beta**.
-* **Writable databases** let you create tables, modify schemas, and load data into external databases directly from the database browser, with access controlled by fine-grained connection privileges.
+* **Domains** let you store and manage structured business data, such as plates, studies, compounds, and inventory, directly in Datagrok without a separate database. Browse, search, filter, edit, and share domain data with fine-grained permissions, track changes, and audit activity. For details, see [Domains](../../govern/catalog/domains.md) and, for developers, [Domain schemas](../../develop/how-to/db/domain-schemas.md).
 * **Observability and Health center** (**Browse** > **Platform** > **Health**) help administrators monitor platform health with alerts, problem detection, metrics, logs, and an audit trail of system activity. For details, see [Problems and alerts](../../govern/audit/problems-and-alerts.md) and [Monitor the platform](../../govern/manage-enterprise.md#monitor-the-platform).
 
 ### Platform
@@ -166,7 +165,6 @@ The Datagrok 1.28.0 release introduces a new AI assistant, a visual pipeline edi
 
 #### Data Access
 
-* **Writable databases**: You can create tables using **New Table...** on a connection or schema, modify or drop existing tables from their context menu, and upload open tables using **File** > **Upload to Database...**. Write access is controlled by connection privileges
 * **Files**: `grok connect-folder` adds a local folder as a Files connection
 * **Databricks**: connections now have an optional Schema field, and sign-in uses federated identity tokens
 * **ADBC connectors**: Apache Arrow connectors load large query results faster, starting with ClickHouse
