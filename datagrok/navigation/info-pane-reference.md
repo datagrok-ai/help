@@ -94,7 +94,7 @@ packages, which we recommend for installation.
 
 | Info pane <div style={{ width:500 }}></div> |Semantic type <div style={{ width:120 }}></div>|Required plugin <div style={{ width:120 }}></div>|
 |-----|-----------|---|
-| <h5>Gasteiger Partial Charges</h5> <br/>[RDKit-based script](https://dev.datagrok.ai/script/7acf813d-4f65-51f2-bc3f-503cde26c460) |`Molecule`| [Chem](https://github.com/datagrok-ai/public/blob/master/packages/Chem/README.md)| 
+| <h5>Gasteiger Partial Charges</h5> |`Molecule`| [Chem](https://github.com/datagrok-ai/public/blob/master/packages/Chem/README.md)| 
 |<h5>Descriptors</h5> <br/>The following descriptors are shown by default: FractionCSP3, HeavyAtomCount, NHOHCount. To calculate other descriptors, click the **SELECT** button and choose from the list|`Molecule`|[Chem](https://github.com/datagrok-ai/public/blob/master/packages/Chem/README.md)|
 | <h5>Properties</h5> <br/>Molecular properties (formula, weight, LogP, etc.) |`Molecule`|[Chem](https://github.com/datagrok-ai/public/blob/master/packages/Chem/README.md) |
 | <h5>Identifiers</h5> <br/>Identifiers (SMILES, InChi, ChEMBL ID, etc.) |`Molecule`|[Chem](https://github.com/datagrok-ai/public/blob/master/packages/Chem/README.md) |

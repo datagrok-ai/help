@@ -73,6 +73,25 @@ design.
 To get started, install the required [packages](../../../plugins.md#chem) 
 (see [instructions](../../../../deploy/complete-setup/install-packages.md)).
 
+## Chemical engine
+
+Chem works with molecules through Crux, Datagrok's own chemistry engine, built for fast cheminformatics on large
+datasets. Crux runs in the browser as WebAssembly and splits the work on a column between parallel workers. It indexes a
+column once, and then searches it many times faster than RDKit. Crux handles aromaticity, stereochemistry, valence,
+and SMARTS the same way RDKit does, so searches return the same hits. The engine is set in Chem's settings
+(**Browse** > **Platform** > **Plugins** > **Chem** > **Settings** > **Chemical engine**).
+
+:::note RDKit engine
+
+Support for the RDKit engine is being phased out and will be removed in a future version. Until then, you can set
+Chem's **Chemical Engine** to **RDKit**. Most functions then work the same way, with these exceptions:
+
+* The **Checks** and **Reaction** info panes and [toxicity alerts](#toxicity-alerts) are available only with Crux.
+* The **Drug Likeness** and **Toxicity** info panes show OpenChemLib results (see [Drug likeness](info-panels/drug-likeness.md) and [Toxicity risks](info-panels/toxicity-risks.md)).
+* The Crux sketcher, the **Reaction Sketcher**, and the Bio package's **To Atomic Level** use Crux with either setting.
+
+:::
+
 ## Data access
 
 Datagrok provides a single, unified access point for organizations. You can connect to any of the [30+ supported data sources](../../../../access/databases/connectors/connectors.md), retrieve data, and securely share data with others.
@@ -215,8 +234,20 @@ When you open a dataset, Datagrok automatically detects molecules and makes avai
 * Default column filter is now a sketcher-driven substructure search.
 * A top menu item labeled **Chem** appears.
 * When you click a molecule, the **Context Panel** on the right shows molecule-specific [info panes](../../../../datagrok/navigation/panels/info-panels.md), such as **Toxicity** or **Drug Likeness** ([see the full list](info-panels/info-panels.md)).
+* Molecules drawn in info panes and viewers have a menu: right-click a molecule or click its **More** (⋮) icon. To see the molecule drawn to fill most of the window, select **Enlarge**.
+
+<Tabs>
+<TabItem value="dataset-exploration" label="Dataset exploration" default>
 
 ![Chem dataset exploration](img/chem-exploration.png)
+
+</TabItem>
+<TabItem value="enlarge-a-molecule" label="Enlarge a molecule">
+
+![Enlarge a molecule](img/enlarge-a-molecule.gif)
+
+</TabItem>
+</Tabs>
 
 The following info panes are shown by default for the current molecular column:
 
@@ -401,14 +432,20 @@ where d.chembl_id = @id
 
 From the **Hamburger** (☰) menu, you can access the following features:
 
-* Copy a molecule as SMILES or MOLBLOCK.
+* Copy a molecule as SMILES, CXSMILES, or MOLBLOCK.
 * View recently sketched structures.
 * View/add to favorites.
-* Switch between available sketchers. Datagrok remembers your preferred sketcher type, so you don't have to select it every time you use it.
+* Switch between available sketchers: Crux (the default), OpenChemLib, Ketcher, and, with a license, Marvin and ChemDraw. Datagrok remembers your preferred sketcher type, so you don't have to select it every time you use it.
 
 ![Sketcher features](img/sketcher-menu-0.png)
 
 Sketchers are synchronized with the **Context Panel**. As you draw or edit a molecule, the info panes on the right dynamically update with the information about the sketched compound.
+
+### Full-view sketching
+
+To draw a molecule in a full view, open the **Sketcher** app (**Browse** > **Apps** > **Chem** > **Sketcher**). The app shows the Crux sketcher, whatever sketcher you use elsewhere, with the **Context Panel** for the drawing. As you draw, the page address becomes a link to the molecule that you can share. To save the molecule as an image, a molfile, or a line notation, or to copy it, click **Export...**.
+
+![Full-view sketching](img/full-view-sketching.gif)
 
 ## Structure search
 
@@ -481,6 +518,8 @@ To explore the dataset further, use the similarity and diversity viewers (**Top 
 <summary>How to use</summary>
 
 To configure a similarity or diversity viewer, click the **Gear** icon at the viewer's top. The **Context Panel** updates with available controls. You can change parameters like the similarity threshold, fingerprint type<!--we only have Morgan?-->, or the distance measure.
+
+To choose which rows the viewer searches, use the **Row Source** control: **All**, **Filtered** (the default), **Selected**, or **FilteredSelected** (the selected rows that pass the filter).
 
 By default, a reference molecule follows the current row. If you click a different molecule, the similarity viewer updates accordingly. To lock in a specific reference molecule, clear the **Follow Current Row** control. To sketch a custom reference molecule, click the **Edit** icon on the reference molecule card.
 
@@ -615,7 +654,6 @@ Each node represents a scaffold. Nodes form a hierarchy where:
 **Generate automatically**:
  1. Go to **Top Menu** > **Chem** > **Analyze** > **Scaffold Tree**. This adds the scaffold tree viewer to your dataset. 
  1. On the viewer, click **Generate** to build the tree. Generation may take several minutes for large datasets.
-
 **Load from your computer**:
 * **To download**, click the **Download** icon at the top of the viewer.
 * **To upload**, click the **Open** icon at the top of the viewer and select your file.
@@ -1349,6 +1387,12 @@ Datagrok supports the calculation of different sets of descriptors and fingerpri
 
 For individual molecules, descriptors are calculated in real-time and presented in the **Descriptors** info pane (**Context Panel** > **Chemistry** > **Descriptors**), which dynamically updates as you interact with a chemical structure (e.g., upon clicking, modifying, or sketching a molecule.) You can also calculate descriptors or fingerprints for the entire column by choosing the corresponding option from the **Chem** > **Calculate** menu.
 
+#### Toxicity alerts
+
+To flag substructures associated with toxicity or assay interference, use **Chem** > **Calculate** > **Toxicity Alerts...**. For each selected alert set, Brenk and NIH, it adds a column with the number of alerts each molecule matches (**Brenk alerts**, **NIH alerts**). To see which alerts a molecule matches, click it and expand the **Toxicity** info pane.
+
+Toxicity alerts are available only with the Crux [chemical engine](#chemical-engine).
+
 #### Molecule identifier conversions
 
 Datagrok supports the conversion of various molecule identifiers, including proprietary identifiers, allowing you to work with multiple data sources and tools. For example, you can convert a SMILES string to an InChI and vice versa.
@@ -1371,6 +1415,8 @@ Datagrok supports the conversion of various molecule identifiers, including prop
 </details>
 
 For individual molecules, the conversion happens automatically as you interact with molecules, and the **Context Panel** shows all available identifiers in the **Identifiers** info pane (**Context Panel** > **Structure** > **Identifiers**). You can also convert the entire column by choosing the corresponding option from the **Chem** > **Calculate** menu.
+
+To add a column with the IUPAC name of each molecule, use **Chem** > **Calculate** > **IUPAC Name**. The names are generated by openclatura following the IUPAC 2013 recommendations (Blue Book). A molecule that can't be named gets an empty cell.
 
 :::note developers
 
@@ -1409,6 +1455,12 @@ To perform chemical structure mutation:
 
 </details>
 
+### Flattening
+
+To remove stereochemistry from molecules, use **Chem** > **Transform** > **Flatten Molecules...**. It removes the configuration of stereocenters and adds a column with flat SMILES. Double bonds keep their E/Z (cis/trans) configuration unless you select **Flatten E/Z**. Isotopes are kept. To replace the original molecules instead of adding a column, select **Overwrite**.
+
+![Flatten Molecules](img/flatten-stereocenters-and-e-z.gif)
+
 ### Reactions
 
 The **Reaction Sketcher** app draws, edits, and exports chemical reactions and multi-step routes. To open it, go to **Browse** > **Apps** > **Chem** > **Reactions** > **Reaction Sketcher**. For a column of reactions, click a cell to see the reaction drawn in the **Reaction** pane of the **Context Panel**.
@@ -1424,6 +1476,7 @@ To draw a reaction:
 1. Draw the reactants, the arrow, and the products in the sketcher. The **Text** box under the sketcher holds the same reaction as reaction SMILES or SMARTS. When you edit one, the other follows.
 1. The drawing on the right colors the reaction center from the atom mapping: green for a bond made, red for a bond broken, and blue for a bond whose order changed. To show the map numbers, turn on **Map numbers** above that drawing.
 1. To export the scheme for a document, click **Export...** in the **Menu Ribbon**. Select a style (**ACS Document 1996** or **Screen**), a width (a single or double journal column, or free), and a format (SVG, PNG, or CDXML), then click **Save**.
+1. To put the reaction into a table, click **Add to table** in the **Menu Ribbon**. The reaction is added as a row to the open table that has a reaction column. If there is no such table, a new **Reactions** table opens with the reaction and its title.
 
 The app keeps your reaction in the browser and opens on it next time. **Reset to example** brings back the example route.
 

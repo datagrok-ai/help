@@ -806,18 +806,10 @@ Datagrok enables you to generate atomic-level structures for macromolecule seque
 * Visualize 3D conformations
 * Study molecular interactions
 
-You have two options for generating atomic structures:
+The molecules are built by Crux, the Chem package's chemistry engine. They come with 2D coordinates in one of two layouts:
 
-**Option 1: Optimized 3D structures**
-* Converts non-linear, cyclic, and branched sequences
-* Generates optimized 3D conformations using RDKit
-* Suitable for structure-based analysis and visualization
-* Handles complex topologies including rings and branches
-
-**Option 2: Linear representation**
-* Reproduces the linear form of sequences
-* Useful for visual inspection and comparison
-* Depicts molecules (DNA/RNA/peptides) in a more user-friendly way, without optimizing for 3D conformation
+* **Non-linear**: every molecule is drawn as a 2D depiction. Suitable for cyclic and branched sequences.
+* **Linear**: plain chains are drawn as a straight line, which makes DNA, RNA, and peptides easy to inspect and compare. Sequences with cycles or branches are drawn as a 2D depiction.
 
 The conversion uses monomers defined in active [monomer libraries](#manage-monomer-libraries). After conversion, hovering over monomers in the sequence highlights the corresponding part of the atomic structure in the molecule, enabling easy structure verification.
 
@@ -826,7 +818,7 @@ The conversion uses monomers defined in active [monomer libraries](#manage-monom
 <TabItem value="display-for-non-linear" label="Non-linear sequences" default>
 ```
 
-Non-linear sequences, represented in HELM or BILN notations, can be converted to atomic-level structures. The conversion process involves generating the molecular structure based on the sequence and optimizing it using RDKit.
+Non-linear sequences, represented in HELM or BILN notations, can be converted to atomic-level structures. The molecule is laid out as a 2D depiction that shows its rings and branches.
 
 ![Non Linear HELM/BILN](img/helm-mol-highlight.png)
 
@@ -849,8 +841,9 @@ Linear sequences, represented in any notation (HELM, FASTA, BILN, Separator), ca
 
 1. In the **Top Menu**, select **Bio** > **Transform** > **To Atomic Level...**. A dialog opens.
 2. In the dialog, configure:
-   * **Sequence column**: Select the column containing sequences
-   * **Non-Linear**: Choose between optimized structures or linear representation
+   * **Sequence**: Select the column containing sequences
+   * **Non-linear**: Clear the checkbox to draw plain chains as a straight line
+   * **Highlight monomers**: Color each molecule's atoms by the monomer they come from, using the monomer's color in the library
 3. Click **OK** to execute. A new column containing atomic structures is added to the table. A **Chem** menu appears in the **Top Menu**, providing access to cheminformatics tools applicable to generated molecules.
 
 When you click on the atomic-level structures, the **Context Panel** displays chemistry-related information and actions.
