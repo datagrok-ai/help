@@ -173,6 +173,7 @@ The Datagrok 1.28.0 release introduces a new AI assistant, a visual pipeline edi
 
 * **Files**: `grok connect-folder` adds a local folder as a Files connection
 * **Databricks**: connections now have an optional Schema field, and sign-in uses federated identity tokens
+* **ADBC connectors**: Apache Arrow connectors load large query results faster, starting with ClickHouse
 * The connections tree shows an error state when a schema fails to load
 * Fixed:
   * Dependent choice parameters work in the **Source** pane
