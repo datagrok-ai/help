@@ -56,7 +56,12 @@ The Datagrok 1.28.0 release introduces a new AI assistant, a visual pipeline edi
 * Introducing the **Flow** app, a new visual editor for building and running data pipelines by connecting platform functions, queries, files, and viewers on a canvas (**Browse** > **Apps** > **Flow**). For details, see [Flow](https://github.com/datagrok-ai/public/tree/master/packages/Flow#readme)
 * **Crux chemistry engine** powers substructure and similarity search, molecule rendering, and chemical reactions across Chem, Bio, and MolTrack. It also provides the new default molecule sketcher.
 * **Domains** let you store and manage structured business data, such as plates, studies, compounds, and inventory, directly in Datagrok without a separate database. Browse, search, filter, edit, and share domain data with fine-grained permissions, track changes, and audit activity. For details, see [Domains](../../govern/catalog/domains.md) and, for developers, [Domain schemas](../../develop/how-to/db/domain-schemas.md).
+* **Custom category order in viewers**: order categories by another column with an aggregation, by a chemical property such as molecular weight, or manually, without changing the column's own order. For details, see [Category order](../../visualize/table-view-1.md#category-order)
 * **Observability and Health center** (**Browse** > **Platform** > **Health**) help administrators monitor platform health with alerts, problem detection, metrics, logs, and an audit trail of system activity. For details, see [Problems and alerts](../../govern/audit/problems-and-alerts.md) and [Monitor the platform](../../govern/manage-enterprise.md#monitor-the-platform).
+* **Performance and stability**: Improved performance and reliability across the platform, with significant speedups in data access, calculations, visualization, and server operations.
+  * **Data access and calculations**: Database query results stream up to 5x faster, and common formula calculations on large datasets are up to 480x faster (219 formula columns on 50,000 rows calculated in 1.2 s instead of 580 s).
+  * **Visualization**: viewers respond many times faster. For example, on 1M-row tables: up to 150x for a bar chart click, 13x for property changes in a trellis plot, and 10x for a line chart with selected rows. The 3D scatter plot uses 59x less memory (5 MB instead of 297 MB on 200,000 rows)
+  * **Server performance**: Project list query time reduced from 10.2 s to 3.6 ms, and token check time from 41 ms to 1.9 ms.
 
 ### Platform
 
@@ -168,7 +173,6 @@ The Datagrok 1.28.0 release introduces a new AI assistant, a visual pipeline edi
 
 * **Files**: `grok connect-folder` adds a local folder as a Files connection
 * **Databricks**: connections now have an optional Schema field, and sign-in uses federated identity tokens
-* **ADBC connectors**: Apache Arrow connectors load large query results faster, starting with ClickHouse
 * The connections tree shows an error state when a schema fails to load
 * Fixed:
   * Dependent choice parameters work in the **Source** pane
