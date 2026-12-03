@@ -135,9 +135,9 @@ Distribution lines help visualize and compare the distribution patterns across d
 | **Misc** | | |
 | Show Distribution Lines | boolean | Shows distribution lines for each stack or spline category in the histogram (see also **Split** and **Split Stack**). |
 | **Style** | | |
-| Auto Layout | boolean | style |
-| X Axis Height | number |  |
-| Y Axis Width | number |  |
+| Auto Layout | boolean | Sizes the axes automatically and hides the axes and controls that do not fit a small viewer. |
+| X Axis Height | number | Requires *Auto Layout* to be turned off. |
+| Y Axis Width | number | Requires *Auto Layout* to be turned off. |
 | Filter Height | number |  |
 | Row Indicator Size | number |  |
 | Back Color | number |  |

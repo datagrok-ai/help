@@ -130,6 +130,29 @@ To customize fonts, access the viewer's **Context Panel** and look for font prop
 
 ![](viewers/img/viewers-font.gif)
 
+#### Category order
+
+By default, viewers display categories in the column's own order, which is alphabetical unless a custom order is set.
+
+To change the category order on an axis:
+
+1. Right-click the axis and select **Order...**. In a bar chart, right-click the chart and select **Order** > **Custom Order...**. In a pie chart, set **Pie Sort Type** to **custom**, then click **Category Order** in the **Context Panel**.
+2. In **Order by**, select a sorting method:
+   - **Default**: Use the column's own order.
+   - **Alphabetical**: Sort by category name.
+   - **Row count**: Sort by the number of rows in each category.
+   - **Aggregated value**: Sort by an aggregated value of another column, such as the average `AGE`. For molecule columns, select a chemical **Property**, such as **MW** or **LogP** (requires the [Chem](../datagrok/solutions/domains/chem/chem.md) package).
+   - **Manual**: Drag categories into the desired order.
+3. Optionally, change the **Direction**. The viewer updates automatically as you change the settings.
+
+The order applies only to the current viewer and is saved with its layout. You can find it under **Category Order**, **X Category Order**, or **Y Category Order** in the **Context Panel**.
+
+To make it the column's own order, click **APPLY TO ALL VIEWERS**. This updates the order in the grid, filters, and all viewers of the table. To restore the column's default order, click **Reset** in the dialog.
+
+To set a column's order directly, right-click its header in the grid and select **Sort** > **Custom...**, then drag the categories into the desired order.
+
+![Ordering the categories of a scatter plot axis by an aggregated value, a chemical property, and by hand](img/viewer-category-order.gif)
+
 ### Minimized viewers
 
 To get a viewer out of the way without closing it, click the minimize icon

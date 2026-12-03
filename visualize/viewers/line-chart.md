@@ -185,12 +185,10 @@ Toggle each component on/off independently in the **Context Panel** to focus on 
 | Markers Map | string | Marker category time unit map function (applicable to dates only). |
 | Marker Type | string |  |
 | Marker Size | number |  |
-| Marker Opacity | number |  |
 | Show Markers | visibilitymode | A boolean column that determines whether to show markers. |
 | Markers Visibility Column Name | string |  |
 | **Lines** | | |
 | Line Width | number |  |
-| Line Transparency | number |  |
 | Line Coloring Type | string |  |
 | Interpolation | lineinterpolationmode |  |
 | Spline Tension | number |  |
@@ -233,9 +231,7 @@ Toggle each component on/off independently in the **Context Panel** to focus on 
 | Statistical Process Area Color | number |  |
 | Statistical Process Rule Color | number |  |
 | Regression Line Color | number |  |
-| Regression Line Transparency | number |  |
 | Moving Average Line Color | number |  |
-| Moving Average Line Transparency | number |  |
 | Annotation Font | string |  |
 | Formula Font | string |  |
 | Controls Font | string | Viewer controls elements font. |

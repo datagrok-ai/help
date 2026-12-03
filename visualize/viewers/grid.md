@@ -57,7 +57,7 @@ and built to support interactive exploration of vast amounts of scientific data.
 | Add a row (requires `Allow Edit` set to `true`) | Enter or click the **plus** **(+)** icon in the bottom row |
 | [Undo](../../datagrok/navigation/undo.md)  | Ctrl+Z                      |
 | [Redo](../../datagrok/navigation/undo.md)  | Ctrl+Shift+Z, Ctrl+Y        |
-| Delete selected rows and/or columns    | Shift+Del                       |
+| Delete selected rows and/or columns (requires `Allow Edit` set to `true`) | Shift+Del |
 |<h4>**Resize and reorder**</h4>||
 | Reorder columns   | Drag the column header.<br/>Selected columns are repositioned simultaneously next to each other   |
 | Resize columns                 | Drag the right border of the column header.<br/>Selected columns are resized simultaneously      |
@@ -665,7 +665,7 @@ To add a new column:
 
 You can pin rows and columns from the context menu. Pinned rows can be saved in
 projects and as layouts, using the column's name and cell
-value (for unique rows only).
+value (for unique rows only). You can pin up to 10 rows.
 
 To pin:
 
@@ -764,7 +764,7 @@ or press Alt+C.
 | Vert Col Labels Height | number | Height of the column labels when the orientation is vertical, and *Col Header Height* is not specified. |
 | Horz Col Labels Height | number | Height of the column labels when the orientation is horizontal, and *Col Header Height* is not specified. |
 | Frozen Columns | number |  |
-| Max Heatmap Columns | number |  |
+| Max Heatmap Columns | number | Heat map only: the number of columns shown, numerical first, then categorical, in table order. Hidden columns don't count. |
 | **General** | | |
 | Show Friendly Name | boolean | When checked, friendly name gets shown underneath the column name. |
 | Top Level Default Menu | boolean | When set to false, default menu appears under the 'Grid' submenu. |

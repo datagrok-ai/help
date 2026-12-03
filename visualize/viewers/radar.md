@@ -56,11 +56,14 @@ For example, you can:
 - Toggle value labels on or off with the **Show values** checkbox.
 - Configure the color for the current row using the **Current Row Color** setting, as well as **Mouse Over Row Color** for highlighting rows under the cursor.
 - Control the visibility of key elements with the **Show Current Row**, **Show Mouse Over Row**, and **Show Mouse Over Row Group** options.
+- Scale the axes with **Normalization**: **Column** scales each axis to its own range, **Global** uses one
+  scale across all columns.
+- Set the minimum and maximum of each axis next to its column in **Values**. By default, an axis spans its
+  column's range.
 
 ## Interaction with other viewers
 
-A radar viewer responds to current row selection but does not respond to data
-filters.
+A radar viewer responds to the current row and to data filters: it shows only the filtered rows.
 
 ![Radar viewer](img/radar-viewer.gif)
 
