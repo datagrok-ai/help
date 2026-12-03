@@ -732,16 +732,6 @@ Resources:
       VpcId:
         Ref: DatagrokVPC
     Type: AWS::EC2::SecurityGroup
-  DatagrokAdminDevKey:
-    Properties:
-      Description: Datagrok Admin user developer key
-      GenerateSecretString:
-        ExcludePunctuation: true
-        GenerateStringKey: password
-        PasswordLength: 24
-        RequireEachIncludedType: true
-        SecretStringTemplate: '{"user": "admin"}'
-    Type: AWS::SecretsManager::Secret
   DatagrokAdminPassword:
     Properties:
       Description: Datagrok Admin user first-login password
@@ -1649,21 +1639,16 @@ Resources:
               "dbLogin": "${dbLogin}", "dbPassword": "${dbPassword}", "dbAdminLogin":
               "${dbAdminLogin}", "dbAdminPassword": "${dbAdminPassword}", "dbSsl":
               true, "deployDemo": false, "deployTestDemo": false, "adminPassword":
-              "${adminPassword}", "adminDevKey": "${adminDevKey}", "queueSettings":{
-              "amqpHost":"${amqpHost}", "amqpPort": 5672, "amqpUser":"guest", "amqpPassword":"${amqpPassword}",
-              "pipeHost":"${pipeHost}", "pipeKey":"${grokPipeApiKey}" }, "dockerSettings":{
-              "grokSpawnerApiKey":"test-x-api-key", "grokSpawnerHost":"${grokSpawnerHost}",
-              "grokSpawnerPort":8000, "proxyRequestTimeout":300000, "registryProxyHost":"${registryProxyHost}",
-              "registryProxyPort":5000 }, "connectorsSettings":{ "dataframeParsingMode":"New
-              Process", "externalDataFrameCompress":true, "grokConnectHost":"${grokConnectHost}",
-              "grokConnectPort":1234, "localFileSystemAccess":false, "sambaSpaceEscape":"none",
-              "sambaVersion":"3.0", "windowsSharesProxy":"" } }'
-            - adminDevKey:
-                Fn::Sub:
-                - '{{resolve:secretsmanager:${secret}:SecretString:password}}'
-                - secret:
-                    Ref: DatagrokAdminDevKey
-              adminPassword:
+              "${adminPassword}", "queueSettings":{ "amqpHost":"${amqpHost}", "amqpPort":
+              5672, "amqpUser":"guest", "amqpPassword":"${amqpPassword}", "pipeHost":"${pipeHost}",
+              "pipeKey":"${grokPipeApiKey}" }, "dockerSettings":{ "grokSpawnerApiKey":"test-x-api-key",
+              "grokSpawnerHost":"${grokSpawnerHost}", "grokSpawnerPort":8000, "proxyRequestTimeout":300000,
+              "registryProxyHost":"${registryProxyHost}", "registryProxyPort":5000
+              }, "connectorsSettings":{ "dataframeParsingMode":"New Process", "externalDataFrameCompress":true,
+              "grokConnectHost":"${grokConnectHost}", "grokConnectPort":1234, "localFileSystemAccess":false,
+              "sambaSpaceEscape":"none", "sambaVersion":"3.0", "windowsSharesProxy":""
+              } }'
+            - adminPassword:
                 Fn::Sub:
                 - '{{resolve:secretsmanager:${secret}:SecretString:password}}'
                 - secret:
