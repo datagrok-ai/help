@@ -89,11 +89,18 @@ jobs:
       group: ${{ github.workflow }}-${{ github.ref }}
       cancel-in-progress: true
     steps:
+      # A push with this token starts the site rebuild; one with GITHUB_TOKEN would not.
+      - name: DatagrokCI app token
+        id: app-token
+        uses: actions/create-github-app-token@v2
+        with:
+          app-id: 4595447
+          private-key: ${{ secrets.DATAGROKCI_APP_KEY }}
       - name: Checkout
         uses: actions/checkout@v4
         with:
           fetch-depth: 1
-          token: ${{ secrets.WRITE_TOKEN }}
+          token: ${{ steps.app-token.outputs.token }}
           sparse-checkout: |
             deploy
             .github
