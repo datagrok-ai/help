@@ -609,16 +609,6 @@ Resources:
       VpcId:
         Ref: DatagrokVPC
     Type: AWS::EC2::SecurityGroup
-  DatagrokAdminDevKey:
-    Properties:
-      Description: Datagrok Admin user developer key
-      GenerateSecretString:
-        ExcludePunctuation: true
-        GenerateStringKey: password
-        PasswordLength: 24
-        RequireEachIncludedType: true
-        SecretStringTemplate: '{"user": "admin"}'
-    Type: AWS::SecretsManager::Secret
   DatagrokAdminPassword:
     Properties:
       Description: Datagrok Admin user first-login password
@@ -955,8 +945,6 @@ Resources:
         Ref: InstallerAccessEntry
       AccountId:
         Ref: AWS::AccountId
-      AdminDevKeySecret:
-        Ref: DatagrokAdminDevKey
       AdminPasswordSecret:
         Ref: DatagrokAdminPassword
       Bucket:
@@ -2251,8 +2239,7 @@ Resources:
           \ --arg bucket \"$Bucket\" --arg region \"$AWS_REGION\" \\\n          --arg\
           \ db_user \"$(secret \"$DbUserSecret\" user)\" --arg db_admin \"$(secret\
           \ \"$DbAdminSecret\" user)\" \\\n          --arg admin_password \"$(secret\
-          \ \"$AdminPasswordSecret\" password)\" \\\n          --arg dev_key \"$(secret\
-          \ \"$AdminDevKeySecret\" password)\" \\\n          --arg rabbitmq_password\
+          \ \"$AdminPasswordSecret\" password)\" \\\n          --arg rabbitmq_password\
           \ \"$(secret \"$RabbitMQPasswordSecret\" password)\" \\\n          --arg\
           \ pipe_key \"$pipe_key\" --arg spawner_key \"$(sha256sum <<< \"spawner:$pipe_key\"\
           \ | cut -c1-32)\" \\\n          --arg sa_role \"$ServiceAccountRoleArn\"\
@@ -2266,19 +2253,18 @@ Resources:
           $GrokSpawnerVersion\" \\\n          --arg registry_proxy \"$GrokRegistryProxyImage\"\
           \ --arg registry_proxy_tag \"$GrokRegistryProxyVersion\" \\\n          '{\n\
           \            datagrok: {image: {repository: $datagrok, tag: $datagrok_tag},\
-          \ grokMode: \"auto\",\n              adminPassword: $admin_password, grokParametersExtra:\
-          \ {adminDevKey: $dev_key}},\n            postgres: {internal: false, external:\
-          \ {host: $db_host, port: ($db_port | tonumber), ssl: true},\n          \
-          \    database: \"datagrok\", user: $db_user, adminUser: $db_admin,\n   \
-          \           secretRefs: {password: {name: \"datagrok-db\", key: \"password\"\
-          },\n                adminPassword: {name: \"datagrok-db\", key: \"adminPassword\"\
-          }}},\n            storage: {type: \"s3\", s3: {bucket: $bucket, region:\
-          \ $region}},\n            rabbitmq: {image: {repository: $rabbitmq, tag:\
-          \ $rabbitmq_tag}, password: $rabbitmq_password},\n            grokPipe:\
-          \ {image: {repository: $grok_pipe, tag: $grok_pipe_tag}, apiKey: $pipe_key},\n\
-          \            spawner: {image: {repository: $spawner, tag: $spawner_tag},\
-          \ apiKey: $spawner_key},\n            grokConnect: {image: {repository:\
-          \ $grok_connect, tag: $grok_connect_tag}},\n            grokConnectAdbc:\
+          \ grokMode: \"auto\",\n              adminPassword: $admin_password},\n\
+          \            postgres: {internal: false, external: {host: $db_host, port:\
+          \ ($db_port | tonumber), ssl: true},\n              database: \"datagrok\"\
+          , user: $db_user, adminUser: $db_admin,\n              secretRefs: {password:\
+          \ {name: \"datagrok-db\", key: \"password\"},\n                adminPassword:\
+          \ {name: \"datagrok-db\", key: \"adminPassword\"}}},\n            storage:\
+          \ {type: \"s3\", s3: {bucket: $bucket, region: $region}},\n            rabbitmq:\
+          \ {image: {repository: $rabbitmq, tag: $rabbitmq_tag}, password: $rabbitmq_password},\n\
+          \            grokPipe: {image: {repository: $grok_pipe, tag: $grok_pipe_tag},\
+          \ apiKey: $pipe_key},\n            spawner: {image: {repository: $spawner,\
+          \ tag: $spawner_tag}, apiKey: $spawner_key},\n            grokConnect: {image:\
+          \ {repository: $grok_connect, tag: $grok_connect_tag}},\n            grokConnectAdbc:\
           \ {enabled: false},\n            registry: (if $registry == \"true\"\n \
           \             then {type: \"proxy\", proxy: {image: {repository: $registry_proxy,\
           \ tag: $registry_proxy_tag}, backendUrl: $ecr}}\n              else {type:\
@@ -2363,7 +2349,6 @@ Resources:
             - Ref: DatagrokDbUser
             - Ref: DatagrokDbAdminUser
             - Ref: DatagrokAdminPassword
-            - Ref: DatagrokAdminDevKey
             - Ref: RabbitMQPassword
             - Ref: GrokPipeApiKeySecret
           - Action: elasticloadbalancing:DescribeTargetHealth

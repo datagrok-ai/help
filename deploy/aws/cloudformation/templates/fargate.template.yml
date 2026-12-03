@@ -1095,7 +1095,7 @@ Resources:
               "dbServer": "${dbServer}", "dbPort": "${dbPort}", "db": "datagrok",
               "dbLogin": "${dbLogin}", "dbPassword": "${dbPassword}", "dbAdminLogin":
               "${dbAdminLogin}", "dbAdminPassword": "${dbAdminPassword}", "dbSsl": true,
-              "deployDemo": false, "deployTestDemo": false, "adminPassword": "${adminPassword}", "adminDevKey": "${adminDevKey}",
+              "deployDemo": false, "deployTestDemo": false, "adminPassword": "${adminPassword}",
               "queueSettings":{ 
                 "amqpHost":"${amqpHost}", 
                 "amqpPort": 5672, 
@@ -1158,11 +1158,6 @@ Resources:
                         - "{{resolve:secretsmanager:${secret}:SecretString:password}}"
                         - secret:
                             Ref: DatagrokAdminPassword
-                    adminDevKey:
-                      Fn::Sub:
-                        - "{{resolve:secretsmanager:${secret}:SecretString:password}}"
-                        - secret:
-                            Ref: DatagrokAdminDevKey
                     amqpHost:
                       Fn::Sub: "rabbit.${AWS::StackName}.datagrok.${AWS::Region}.lb.internal"
                     grokConnectHost:

@@ -481,16 +481,6 @@ Resources:
         RequireEachIncludedType: true
         PasswordLength: 16
         ExcludePunctuation: true
-  DatagrokAdminDevKey:
-    Type: AWS::SecretsManager::Secret
-    Properties:
-      Description: Datagrok Admin user developer key
-      GenerateSecretString:
-        SecretStringTemplate: '{"user": "admin"}'
-        GenerateStringKey: password
-        RequireEachIncludedType: true
-        PasswordLength: 24
-        ExcludePunctuation: true
   DatagrokDBParameterGroup:
     Type: AWS::RDS::DBParameterGroup
     Properties:
