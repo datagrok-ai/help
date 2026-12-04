@@ -20,6 +20,7 @@ with their specific parameters are:
 | [CoreWeave](./coreweave.md)      |         |          | [See the list](./coreweave.md#connection-parameters)   |
 | [DropBox](./dropbox.md)          |                                   | ✓        | [See the list](./dropbox.md#connection-parameters)     |
 | [Files](./files.md)              |         ✓     | ✓        | [See the list](./files.md#connection-parameters)       |
+| [Folder on your computer](./local-folder.md) |                |          | Connect with `grok connect-folder` |
 | [Git](./git.md)                  |                |          | [See the list](./git.md#connection-parameters)         |
 | [Google Cloud](./googlecloud.md) |                |          | [See the list](./googlecloud.md#connection-parameters) |
 | [S3](./s3.md)                    |                |          | [See the list](./s3.md#connection-parameters)          |

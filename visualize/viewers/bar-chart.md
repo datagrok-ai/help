@@ -49,8 +49,7 @@ color-coding types, the bar chart uses its default color scheme.
 Use the 'Relative Values' property in combination with the 'Stack' property to analyze the distribution of the stacked
 values:
 
-![Relative values in a bar chart](img/bar-chart-relative-values.gif "Relative values in a bar chart")
-
+![Stack values in a bar chart](img/bar-chart-stack-value.gif)
 
 ### Value axis range
 
@@ -65,6 +64,22 @@ For details, see [Formula lines](scatter-plot.md#formula-lines) and
 [Annotation regions](scatter-plot.md#annotation-regions).
 
 ![Setting the value axis range and adding a band](img/bar-chart-value-axis-range.gif)
+
+### Error bars
+
+To show the spread of the values in each bar, set **Whiskers Type** in the **Y Axis** section of the
+**Context Panel**:
+
+* **Med | Q1, Q3**: the median with the first and third quartiles
+* **Avg | Min, Max**: the average with the minimum and maximum
+* **Avg | ±StDev**: the average plus and minus the standard deviation
+* **Avg | ±StError**: the average plus and minus the standard error
+
+Error bars are drawn when **Value Aggr Type** matches the center the option names (**avg** or **med**).
+They are not drawn with **Relative Values** on, or when the stack column is the category column. To change
+their look, use **Whisker Color** and **Whisker Width** in the **Style** section.
+
+![Error bars in a bar chart](img/bar-chart-error-bars.gif)
 
 ### Dates and years, quarters, months
 
@@ -87,6 +102,7 @@ Year - Month' and 'Year - Quarter':
 | On Click | string | Determines what happens when you click on a bar. |
 | Filter | string | Formula that filters out rows to show. Examples: `${AGE}` > 20 or `${WEIGHT / 2)}` > 100, `${SEVERITY}` == 'Medium', `${RACE}`.endsWith('sian') |
 | Table | string |  |
+| Category Order | string | The custom order of the categories. See [Category order](../table-view-1.md#category-order). |
 | **X Axis** | | |
 | Split Column Name | string | A categorical column to split data on (each bar represents a category) |
 | Split Map | string | Time unit map function for *Split* (applicable to dates only). |
@@ -98,8 +114,9 @@ Year - Month' and 'Year - Quarter':
 | Value Aggr Type | string | Value aggregation. |
 | Relative Values | boolean | When true, each outermost bar is of the same width. This mode is useful for comparing relative value frequency when the *Stack* column is specified. |
 | Include Nulls | boolean | Indicates whether the "no data" bar should appear when the *Split* value is not present. |
-| Bar Sort Type | string | Whether to sort bars *by category* or *by value*. See also *Bar Sort Order* |
+| Bar Sort Type | string | Whether to sort bars *by category*, *by value*, or in a *custom* order. See also *Bar Sort Order* and [Category order](../table-view-1.md#category-order). |
 | Bar Sort Order | string | Whether the bars should be sorted in ascending or descending order. See also *Bar Sort Type*. |
+| Whiskers Type | string | Error bars on each bar: the median with quartiles, or the average with the min and max, standard deviation, or standard error. See [Error bars](#error-bars). |
 | Axis Type | string |  |
 | Value Min | number |  |
 | Value Max | number |  |
@@ -140,7 +157,8 @@ Year - Month' and 'Year - Quarter':
 | Stack Column Name | string | A categorical column to further split data on. Each category would become a part of the bar resulting from *Split*. Shows stacked bars only when *Value Aggr Type* is additive. |
 | Stack Map | string | Time unit map function for *Stack* (applicable to dates only). |
 | Show Stack Selector | boolean |  |
-| Show Stack Percentage | boolean | Shows the share of each stack segment in its bar, in percent, when the segment fits the label. |
+| Show Stack Value | string | Shows, inside each stack segment that fits the label, its share of the bar in percent or its aggregated value. See *Stack Value Format*. |
+| Stack Value Format | string | Number format for the stack values. *Auto* keeps two significant digits. |
 | **Selection** | | |
 | Show Selected Rows | boolean | Whether the selected rows are indicated. Only works for cumulative aggregations such as count. |
 | **Style** | | |
@@ -158,6 +176,8 @@ Year - Month' and 'Year - Quarter':
 | Axis Font | string |  |
 | Min Text Height | number |  |
 | Show Clipped Bar Indicators | boolean | When enabled, shows hatched areas and arrows on bars that are clipped by the value axis range. |
+| Whisker Color | number | Color of the error bars. See [Error bars](#error-bars). |
+| Whisker Width | number | Line width of the error bars. See [Error bars](#error-bars). |
 | Annotation Font | string |  |
 | Formula Font | string |  |
 | Controls Font | string | Viewer controls elements font. |

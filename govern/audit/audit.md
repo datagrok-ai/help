@@ -65,6 +65,7 @@ Each event is associated with a fixed type and the user session that triggered i
 * connection-deleted
 * connection-published
 * connection-raw-write
+* domain-external-write
 * job-created
 * job-edited
 * job-deleted
@@ -101,11 +102,14 @@ Each event is associated with a fixed type and the user session that triggered i
 * docker-container-deleted
 * docker-container-config-created
 * docker-container-config-deleted
+* docker-container-config-edited
+* docker-cluster-changed
 * package-created
 * package-edited
 * package-deleted
 * package-version-published
 * package-version-activated
+* package-settings-changed
 * sync-setup-created
 * sync-setup-edited
 * sync-setup-deleted
@@ -129,6 +133,7 @@ Each event is associated with a fixed type and the user session that triggered i
 * alert-reopened
 * alert-resolved
 * problem-status-changed
+* problem-severity-changed
 * connection-checked
 * user-error
 * client-audit
@@ -156,12 +161,23 @@ Each event is associated with a fixed type and the user session that triggered i
 * password-change-failed
 * settings-changed
 * log-settings-changed
+* log-activation-started
+* log-activation-ended
+* user-created
+* user-edited
+* user-blocked
+* user-unblocked
+* group-created
+* group-edited
+* group-deleted
 * group-members-changed
 * permission-granted
 * permission-revoked
 * credentials-saved
 * admin-sql-executed
 * privileged-call
+* folder-connected
+* folder-agent-connected
 
 </details>
 
@@ -170,10 +186,12 @@ logged in and out, whose login failed and why, impersonation, admin sessions, de
 confirmations, password resets and changes, settings
 changes, and server starts. They are listed on the **System Activity** tab of [Usage Analysis](usage-analysis.md).
 
-The last six record who can reach what: group membership changes (made in Datagrok or synced from an
+The last ones record who can reach what: accounts created, edited, blocked and unblocked, groups and roles
+created, edited and deleted, group membership changes (made in Datagrok or synced from an
 identity provider), permissions granted and revoked, credentials saved (the names of the saved fields,
-never their values), SQL run on the platform's own database connections, and functions called in an
-admin or impersonated session.
+never their values), SQL run on the platform's own database connections, functions called in an
+admin or impersonated session, and folders connected with `grok connect-folder`. Login and session records
+carry the client's `ip`.
 
 Passwords, tokens, keys, and other secrets are replaced with `[REDACTED]` in event messages and parameters
 before they are printed, stored, or exported.
@@ -228,13 +246,13 @@ the levels of the other groups.
 Besides regular events, the server emits alert records and a heartbeat that let your monitoring system page
 you when a [problem](problems-and-alerts.md) starts. The records, when they arrive, and the problems behind
 them are in the [operator guide](operator-guide.md#what-arrives-and-when). `alert-firing` and `heartbeat` aren't
-stored in the database. They exist only in Log sync destinations.
+stored in the database. They exist only at the endpoints an **Alerts** group sends to.
 
 To learn more, see [Export logs to Amazon CloudWatch](../../datagrok/solutions/teams/it/log-export-cloud-watch.md).
 
 :::note
 
-On a platform-managed instance, the **Log sync** section is hidden. The deployment owns the destinations.
+On a platform-managed instance, the **Endpoints** section is hidden. The deployment owns the destinations.
 
 :::
 
@@ -257,8 +275,8 @@ one can alter or delete, administrators included, export the log to write-once s
 1. Run an [OpenTelemetry Collector](https://opentelemetry.io/docs/collector/) with an OTLP/HTTP receiver behind
    TLS and a bearer token, and the `awss3` exporter (`marshaler: otlp_json`, `compression: gzip`) writing to that
    bucket. Keep the AWS SDK's default checksum behavior: Object Lock rejects uploads without a checksum.
-1. In [Log sync](#export-logs), add an **OpenTelemetry** destination pointing to the collector, with **Auth** set
-   to `bearer` and at least the `audit` level selected.
+1. In [Log settings](#export-logs), add an **OpenTelemetry** endpoint pointing to the collector, with **Auth** set
+   to `bearer`, and tick it in **Save to** of the **Audit export** group.
 
 Turning a destination off or deleting it is itself sent to that destination before the change applies. If a
 destination drops records or keeps failing, Datagrok raises an `export` problem until it delivers again.

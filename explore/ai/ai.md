@@ -262,38 +262,17 @@ They operate through the same unified function and context model. A few ways to 
 
 ## Models
 
-Datagrok's AI is powered by Anthropic's Claude models. The models handle reasoning, search
-routing, and natural-language tasks. For autonomous, multi-step work, such as writing scripts,
-building apps, and acting on your behalf, Datagrok uses Claude Code, Anthropic's agentic coding
-assistant. Requests run through a managed runtime that keeps your data and credentials inside
-your deployment.
+Datagrok's AI runs on the model your organization chooses: Claude, GPT, or another model, served by Anthropic,
+OpenAI, OpenRouter, Microsoft Azure, Amazon Bedrock, Databricks, or your own Anthropic- or OpenAI-compatible
+endpoint. Requests run through a managed runtime that keeps your data and credentials inside your deployment.
 
-You choose the provider that serves them:
-
-- Anthropic
-- [Amazon Bedrock](https://code.claude.com/docs/en/amazon-bedrock)
-- [Microsoft Foundry](https://code.claude.com/docs/en/microsoft-foundry)
-- [Databricks](https://docs.databricks.com/aws/en/machine-learning/model-serving/query-anthropic-messages)
-
-With this setup, enterprises serve the models from the cloud they already trust, under their
-own governance and billing.
+With this setup, enterprises serve the models from the cloud they already trust, under their own governance and
+billing.
 
 ### Configure AI providers
 
-An administrator configures the assistant provider. The assistant runs in the `claude-runtime` container of the
-[Grokky](../../datagrok/plugins.md) plugin. To choose the provider, go to **Browse** >
-**Platform** > **Dockers**, right-click the container, and select **Credentials...**. The
-container receives these values when it starts:
-
-| Provider           | Credentials                                                                                                   |
-|--------------------|---------------------------------------------------------------------------------------------------------------|
-| Anthropic          | `apiKey`                                                                                                      |
-| Amazon Bedrock     | `provider` = `Bedrock`, `region`, and either `awsBearerToken` or `awsAccessKeyId` and `awsSecretAccessKey` (optionally `awsSessionToken`) |
-| Microsoft Foundry  | `provider` = `Microsoft Foundry`, `foundryResource`, and `foundryApiKey`                                        |
-| Databricks         | `DATABRICKS_URL` (`https://<workspace>/serving-endpoints/<endpoint>/invocations`) and `DATABRICKS_TOKEN`                                               |
-
-To pin model versions, add `opusModel`, `sonnetModel`, or `haikuModel`. The credentials stay in a
-separate process inside the container that the assistant itself can't read.
+An administrator sets the provider, key, and model in the credentials of the [Grokky](grokky.md) plugin. Each group
+can have its own. See [Model credentials](grokky.md#model-credentials).
 
 ---
 

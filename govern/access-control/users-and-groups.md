@@ -72,12 +72,16 @@ To create a new user:
      1. Click **OK** to create the service user.   
      </details>
 
-   * **Invite a Friend...**: Select this option to email an invitation to sign up to the platform.
+   * **Invite a Friend...**: Select this option to invite a user to the platform by email or with a link.
      <details>
      <summary>Instructions</summary>
-     1. In the **Invite User** dialog, enter the email address of the user you want to invite.
-     <img src={InviteUser} width="200px"/>
-     1. Click OK to send the invitation.
+     1. In the **Invite a Friend** dialog, enter the email address of the user you want to invite.
+     <img src={InviteUser} width="330px"/>
+     1. Click **OK** to send the invitation.
+
+     To pass the invitation yourself, turn off **Send email** before you click **OK**. The email is then optional,
+     and the dialog shows a **Link** to copy. Whoever opens the link signs in as the invited user, so send it to
+     that person only.
      </details>
 
 To manage users, in the **Users View**, find the user you want, and right-click it to access available actions.

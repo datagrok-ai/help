@@ -14,7 +14,7 @@ keywords:
 This page walks you through connecting Datagrok to Microsoft Entra ID (formerly Azure AD), so that:
 
 * Users sign in to Datagrok with their Microsoft work account.
-* Their Entra group membership is mirrored into Datagrok groups, on login and on a schedule.
+* Their Entra group membership is mirrored into Datagrok groups, on login, on token refresh, and on a schedule.
 
 You need an Entra role that can register applications and grant admin consent, such as
 **Application Administrator** or **Global Administrator**, and the Datagrok **Administrators** role.
@@ -125,7 +125,7 @@ Groups are matched by display name, missing groups are created, and memberships 
 in Entra are removed. Groups and memberships that an administrator created by hand are never removed.
 For details, see [Group synchronization](configure-auth.md#group-synchronization).
 
-1. In **Settings** > **Users and Sessions** > **Group Sync**, turn on **Sync Groups**.
+1. In the OpenID settings, turn on **Keep Token**. Then, in **Settings** > **Users and Sessions** > **Group Sync**, turn on **Sync Groups**.
 2. Set **Provider** to **Azure Entra**.
 3. Set **Group Filter** to a regular expression that matches the groups you want in Datagrok, for
    example `^datagrok-` for groups whose names start with `datagrok-`. Matching ignores case. Leave

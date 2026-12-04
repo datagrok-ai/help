@@ -39,7 +39,7 @@ To add the viewer from the console, use:
 To configure a word cloud, click the **Gear** icon on top of the viewer and use
 the info panels on the **Context Panel**. For example, you can:
 
-* **Select the word column** using the `Column` property
+* **Select the word column** using the **Word** property
 * **Select the text size** using the `Min Text Size` and `Max Text Size` properties
 * **Select the rotation degree** using the `Min Rotation Degree` and `Max Rotation Degree`
 properties
@@ -47,10 +47,10 @@ properties
 
 ## Interactivity
 
-A word cloud viewer does not respond to row selection and data filtering. You
-can use it to filter other viewers.
+A word cloud counts only the filtered rows, so the words and their sizes follow the filter. Click a word to
+select its rows. Hover over it to see them in a tooltip.
 
-![Word Cloud](img/word-cloud.gif)
+![A word cloud following a filter and selecting rows](img/word-cloud-filter-select.gif)
 
 ## See also
 

@@ -76,7 +76,7 @@ Controls:
 | Description Visibility Mode | visibilitymode |  |
 | **Data** | | |
 | Category Map | string | Category time unit map function (applicable to dates only). |
-| Pie Sort Type | string |  |
+| Pie Sort Type | string | Sort by value, by category, or in a *custom* order. See [Category order](../table-view-1.md#category-order). |
 | Pie Sort Order | string |  |
 | Include Nulls | boolean |  |
 | Filter | string | Formula that filters out rows to show. Examples: `${AGE}` > 20 or `${WEIGHT / 2)}` > 100, `${SEVERITY}` == 'Medium', `${RACE}`.endsWith('sian') |

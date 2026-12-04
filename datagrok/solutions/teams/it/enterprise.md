@@ -43,7 +43,7 @@ use it as a SaaS. To scale scientific computations, spin out as many Grok Comput
 
 Keep your hand on the platform's pulse. [Health endpoints](../../../../develop/server-management.md#server-health) show the state of every
 service. [Usage Analysis](../../../../govern/audit/usage-analysis.md) shows who does what, which functions and queries
-run, which errors users hit, and how the database and server perform. **Log sync** pushes logs, alerts, and a heartbeat
+run, which errors users hit, and how the database and server perform. Log groups push logs, alerts, and a heartbeat
 to Amazon CloudWatch, Google Cloud Logging, or any OpenTelemetry collector, so your monitoring system can page you
 when a service degrades.
 

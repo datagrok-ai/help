@@ -28,12 +28,15 @@ Datagrok supports secure connections to **AWS** and **GCP**, allowing you to:
 
 ## AWS Connection
 
-Datagrok supports two authentication methods for AWS:
+Datagrok supports three authentication methods for AWS:
 
 1. **IAM credentials** – Manually provide an **Access Key ID** and **Secret Access Key**.
 2. **Task role credentials** – When Datagrok is running on **EC2** or **ECS/Fargate**, it can fetch temporary credentials automatically from the IAM role assigned to the environment.
     - **EC2:** Credentials are retrieved from the Instance Metadata Service (IMDS).
     - **ECS/Fargate:** Credentials are fetched from the task role endpoint.
+3. **Database IAM** – The platform's role signs IAM authentication tokens for PostgreSQL connections, such as
+   Amazon RDS. The connection lists the database endpoints and database users it may sign tokens for. Setting
+   it up needs the **Admin System Connections** [global permission](access-control.md#global-permissions).
 
 ### Creating an AWS Connection
 
@@ -56,10 +59,19 @@ The IAM or task role used by Datagrok must have the necessary permissions for th
 3. Set **Credentials** to the AWS connection you created, then complete the remaining parameters.
 4. (Optional) Specify a **Secret name**. Datagrok will fetch the credentials object from [AWS Secrets Manager](https://docs.aws.amazon.com/secretsmanager/latest/userguide/introduction.html) using this **AWS** connection.
 
+#### As credentials provider for PostgreSQL (Database IAM)
+
+1. Create an AWS connection with the **Database IAM** method. Set **Region**, list the endpoints in **Allowed Endpoints**
+   (`host[:port]`, where `*` matches one DNS label), and the database users in **Allowed Db Users**.
+2. In the PostgreSQL connection, turn on SSL and set **Credentials** to that AWS connection.
+
+Datagrok signs a token only for the connection's own host, port and login, and only when they are on the lists.
+
 #### For logs export to CloudWatch
 
-1. Navigate to **Settings** > **Logger** > **Log sync** and click **Add new sync block**.
+1. Navigate to **Browse** > **Platform** > **Health** > **Log settings** and click **+** in the **Endpoints** header.
 2. In **Cloud**, select **Amazon CloudWatch** and choose the AWS connection in the **Connection** field.
+3. Tick the endpoint in a log group's **Save to** ([Export logs](../audit/audit.md#export-logs)).
 
 ---
 
@@ -93,8 +105,9 @@ The service account (or impersonated account) must have the necessary permission
 
 #### For logs export to Google Cloud Logging
 
-1. Navigate to **Settings** > **Logger** > **Log sync** and click **Add new sync block**.
+1. Navigate to **Browse** > **Platform** > **Health** > **Log settings** and click **+** in the **Endpoints** header.
 2. In **Cloud**, select **Google Cloud Logging** and choose the GCP connection in the **Connection** field.
+3. Tick the endpoint in a log group's **Save to** ([Export logs](../audit/audit.md#export-logs)).
 
 ---
 

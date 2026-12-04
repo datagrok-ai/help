@@ -92,8 +92,8 @@ forwarder:
   # Deep-merged over the computed prometheus chart values.
   values: {}
 
-# Receives the records Datagrok pushes over OTLP (Settings > Logger > Log sync,
-# type OpenTelemetry, endpoint http://datagrok-otel.<namespace>.svc:4318/v1/logs)
+# Receives the records Datagrok pushes over OTLP (Health > Log settings: an OpenTelemetry
+# endpoint http://datagrok-otel.<namespace>.svc:4318/v1/logs, ticked in an Alerts log group)
 # and counts them into datagrok_*_total series: problems, heartbeats, errors, reports.
 # The same endpoint takes /v1/metrics: the server, database and storage metrics
 # Datagrok pushes every minute become datagrok_* series on port 8890.

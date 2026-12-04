@@ -125,6 +125,9 @@ Datagrok, and existing connections of these types can't run.
 | `<service>.revisionHistoryLimit`       | Number of old ReplicaSets kept for rollback (default `10`).                                          |
 | `postgres.extraConfig`                 | Extra PostgreSQL settings as a key-value map, passed as `-c key=value`. Overrides the named `postgres.*` settings. |
 | `scripting.*`                          | Script execution settings, for example `scripting.useKernelPool` and `scripting.kernelPoolSize`. These replace the former `jkg.*` values. |
+| `spawner.clusterAdmin.*`               | **Browse** > **Platform** > **Dockers** > **Cluster** (workloads, nodes, images). `enabled` (default `true`) turns the view off. Set it to `false` on shared instances where tenant administrators hold every permission. `clusterScope` (default `false`) lets the **Nodes** tab list every node with its capacity. `nodeLabelSelector` limits the nodes then. |
+| `networkPolicy.enabled`                | On by default. Postgres, RabbitMQ, Grok Connect, `grok_pipe` and the spawner accept connections only from pods in the release namespace. The Datagrok pod and the registry stay reachable. Outbound traffic is not restricted. Has no effect on a CNI that does not enforce NetworkPolicy. Add rules for other namespaces, such as a Prometheus scraping RabbitMQ, in `networkPolicy.extraIngress`. |
+| `registry.proxy.pullUrl`               | Where the nodes pull images the spawner found through the registry proxy, `<host>[/<prefix>]`. Empty: for an ECR `backendUrl`, the ECR host, so the nodes need ECR read access. `none`: the proxy's in-cluster address, for nodes that cannot pull from ECR. |
 
 ## Production install on AWS EKS
 

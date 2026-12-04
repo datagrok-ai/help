@@ -299,9 +299,9 @@ to your observability system.
 | Liveness                | `GET https://<host>/api/admin/health`. No sign-in needed. Returns every service with its status | Load balancer health checks, uptime probes |
 | Detailed health         | `GET https://<host>/api/public/v1/healthcheck` with an API token. Returns `status: ok` or `degraded`. Always answers HTTP 200, so read `status` from the body | Synthetic monitoring   |
 | Health from the shell   | `grok s healthcheck` ([Server health](../develop/server-management.md#server-health))        | Scripts and runbooks                        |
-| Operational metrics     | **Usage Analysis** > **Metrics** (administrators): database health and size, storage and disk space, request latency, function-call queue, errors, sessions, slowest database statements | Capacity planning, triage |
+| Operational metrics     | **Browse** > **Platform** > **Health** > **Metrics** (**View Telemetry** permission): database health and size, storage and disk space, request latency, function-call queue, errors, sessions, slowest database statements, data growth | Capacity planning, triage |
 | Usage                   | [Usage Analysis](audit/usage-analysis.md): active users, packages, functions, projects, errors | Adoption and value reporting              |
-| Logs, alerts, heartbeat | **Settings** > **Logger** > **Log sync**: push to Amazon CloudWatch, Google Cloud Logging, or any OpenTelemetry (OTLP) collector ([setup](../datagrok/solutions/teams/it/log-export-cloud-watch.md)) | Central logging, alerting, SIEM |
+| Logs, alerts, heartbeat | **Browse** > **Platform** > **Health** > **Log settings**: log groups push records to Amazon CloudWatch, Google Cloud Logging, or any OpenTelemetry (OTLP) collector ([setup](../datagrok/solutions/teams/it/log-export-cloud-watch.md)) | Central logging, alerting, SIEM |
 
 The log stream includes audit events, errors, and alerts. The server opens an
 alert when a health check fails, when requests slow down or fail across the

@@ -41,10 +41,10 @@ or resize the range slider on the right to control how many rows are shown.
 To configure a heatmap, click the **Gear** icon on top of the viewer and use the
 info panels on the **Context Pane**. For example, you can:
 
-* **Configure the data display detailing** using one of the following methods:
-  * Set the desired row height under the **Row Height** setting.
-  * On the viewer, configure vertical and horizontal range sliders.
-* **Choose which rows to show** using the `Show Filtered Rows Only` property.
+* **Configure the data display detailing** using the vertical and horizontal range sliders on the viewer.
+* **Choose and order columns** using the **Columns** property. **Max Heatmap Columns** limits how many
+  columns are shown: the first numerical columns, then the categorical ones, in table order. Columns you
+  hide stay hidden and don't count.
 * **Configure any other option** as you would for a [grid](grid.md).
 
 ## Interactivity

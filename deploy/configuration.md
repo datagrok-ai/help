@@ -213,6 +213,11 @@ To address a `connectorsSettings` entry other than the first, add its zero-based
 * `deploy` - Datlas will perform the full deployment.
 * `auto` - Datlas will check the existing database and storage and perform deployment only if needed.
 
+## Datlas VM options
+
+To pass flags to the Dart VM that runs Datlas, set `GROK_DART_VM_OPTIONS` to them, separated by spaces. The
+VM ignores `DART_VM_OPTIONS`.
+
 ## Settings 
 
 You can set Datargok server settings as a part of `GROK_PARAMETERS`. Get the template JSON in `/settings` view using `{}` button near the server settings section.
