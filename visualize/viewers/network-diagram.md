@@ -14,6 +14,8 @@ edges. You can color-code and size-code nodes and columns by choosing the aggreg
 to the values representing an edge or a node. Hover a node to see its column and value, the number of
 rows, and the values behind its size and color, if they are set.
 
+To name the edges, set **Edge Label** to a column, such as the type of a reaction.
+
 :::note developers
 
 To add the viewer from the console, use:
@@ -57,6 +59,7 @@ General:
 | Node2 Image Column Name | string |  |
 | Node1 Label Column Name | string |  |
 | Node2 Label Column Name | string |  |
+| Edge Label Column Name | string | Column whose value is shown on each edge, such as the type of a transformation. An edge that groups several rows shows the value of its first row. |
 | Node1 Shape | shapetype |  |
 | Node1 Color | number |  |
 | Node1 Img | string | put url, or url with placeholders ... to apply individual img |
