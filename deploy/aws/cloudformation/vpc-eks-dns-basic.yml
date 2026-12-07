@@ -39,6 +39,10 @@ Conditions:
     Fn::Equals:
     - Ref: InternetIngressAccess
     - 'true'
+  PostgresPqTls:
+    Fn::Equals:
+    - Ref: PostgresMajorVersion
+    - '18'
   RegistryProxyEnabled:
     Fn::Equals:
     - Ref: EnableRegistryProxy
@@ -119,6 +123,7 @@ Metadata:
         default: Database configuration
       Parameters:
       - DBSnapshotIdentifier
+      - PostgresMajorVersion
     - Label:
         default: EKS configuration
       Parameters:
@@ -223,6 +228,8 @@ Metadata:
         default: Minimum node count
       NodeInstanceType:
         default: EC2 instance type for EKS nodes
+      PostgresMajorVersion:
+        default: PostgreSQL major version
       RabbitmqVersion:
         default: RabbitMQ Version
   cfn-lint:
@@ -487,6 +494,16 @@ Parameters:
   Postfix:
     Description: URL postfix for backward compatibility. Leave blank for new installations
     Type: String
+  PostgresMajorVersion:
+    AllowedValues:
+    - '17'
+    - '18'
+    Default: '18'
+    Description: 'RDS PostgreSQL major version. 18 offers post-quantum (hybrid ML-KEM)
+      key exchange to Datagrok. An existing stack on 17 must keep 17 here: CloudFormation
+      does not upgrade the major version (AllowMajorVersionUpgrade is false). Restoring
+      a 17 snapshot also needs 17.'
+    Type: String
   RabbitmqVersion:
     Default: 4.0.5-management
     Description: Enter rabbitmq docker image version.
@@ -709,7 +726,8 @@ Resources:
       DeletionProtection: false
       EnableIAMDatabaseAuthentication: true
       Engine: postgres
-      EngineVersion: '17'
+      EngineVersion:
+        Ref: PostgresMajorVersion
       MasterUserPassword:
         Fn::If:
         - RestoreFromSnapshot
@@ -751,12 +769,22 @@ Resources:
   DatagrokDBParameterGroup:
     Properties:
       Description: Datagrok PostgreSQL tuning (SSD/EBS-aware planner, larger work_mem)
-      Family: postgres17
+      Family:
+        Fn::Sub: postgres${PostgresMajorVersion}
       Parameters:
-        effective_io_concurrency: '200'
-        maintenance_work_mem: '524288'
-        random_page_cost: '1.1'
-        work_mem: '65536'
+        Fn::If:
+        - PostgresPqTls
+        - effective_io_concurrency: '200'
+          maintenance_work_mem: '524288'
+          random_page_cost: '1.1'
+          rds.force_ssl: '1'
+          ssl_groups: X25519MLKEM768,X25519,prime256v1
+          work_mem: '65536'
+        - effective_io_concurrency: '200'
+          maintenance_work_mem: '524288'
+          random_page_cost: '1.1'
+          rds.force_ssl: '1'
+          work_mem: '65536'
     Type: AWS::RDS::DBParameterGroup
   DatagrokDBSecurityGroup:
     Properties:
@@ -1322,6 +1350,7 @@ Resources:
         Ref: DatagrokLoadBalancer
       Port: 443
       Protocol: HTTPS
+      SslPolicy: ELBSecurityPolicy-TLS13-1-2-Res-PQ-2025-09
     Type: AWS::ElasticLoadBalancingV2::Listener
   DatagrokTCP5000ExtTargetGroup:
     Condition: RegistryProxyEnabled
@@ -2051,6 +2080,15 @@ Resources:
         Ref: DatagrokTCP443Listener
       Priority: 10
     Type: AWS::ElasticLoadBalancingV2::ListenerRule
+  VpcCniAddon:
+    Condition: CreateCluster
+    Properties:
+      AddonName: vpc-cni
+      ClusterName:
+        Ref: EKSCluster
+      ConfigurationValues: '{"enableNetworkPolicy": "true"}'
+      ResolveConflicts: OVERWRITE
+    Type: AWS::EKS::Addon
 Rules:
   InternetIngressAccess:
     Assertions:
