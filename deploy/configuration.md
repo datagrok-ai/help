@@ -205,6 +205,17 @@ To address a `connectorsSettings` entry other than the first, add its zero-based
 `CONNECTORS_SETTINGS__SAMBA_SPACE_ESCAPE`, still works.
 
 
+## Database migrations
+
+| Setting | Where | Default | Description |
+|---------|-------|---------|-------------|
+| `migrationsInTransaction` | `GROK_PARAMETERS` | `false`. The Compose file and the ArgoCD migration step set `true` | Runs all pending SQL migrations of a start in one transaction, so a failed upgrade leaves the database as it was. With `false`, each migration script has its own transaction |
+| `GROK_MODE` | Environment variable | | `migrate` and `migrate-dry-run`: see [Datlas Startup Mode](#datlas-startup-mode) |
+| `GROK_MIGRATION_RETRY_DELAY` | Environment variable | `300` | Seconds a container waits before it exits after a failed migration, so that a restart policy doesn't repeat the migration right away. `0` exits at once |
+
+Datagrok doesn't start when a migration fails. See
+[Database migrations](database-migrations.md).
+
 ## Datlas Startup Mode
 
 `GROK_MODE` possible values:
@@ -212,6 +223,10 @@ To address a `connectorsSettings` entry other than the first, add its zero-based
 * `start` - Starts the application without database and storage deployment.
 * `deploy` - Datlas will perform the full deployment.
 * `auto` - Datlas will check the existing database and storage and perform deployment only if needed.
+* `migrate` - Brings the database up to date and exits, without serving anything: 0 on success, 3 when a
+  migration failed. Deploys a missing database first, as `auto` does. The ArgoCD migration step uses it.
+* `migrate-dry-run` - Prints the pending database migrations, with the text of the SQL ones, and exits.
+  Changes nothing.
 
 ## Settings 
 

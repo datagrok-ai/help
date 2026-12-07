@@ -689,6 +689,57 @@ The job pins the services whose chart default is `bleeding-edge`. Services that 
 version, such as `grokConnect`, follow the chart. After a refresh that changes the chart or the
 composition, run `argocd app get datagrok-<env> --hard-refresh` to pick up the new build right away.
 
+### Startup errors
+
+ArgoCD migrates the database as a step of the release, before it touches the Datagrok chart.
+When the Datagrok image of an environment changes, the `datagrok-migrate` hook of the
+`datagrok-<env>` Application starts one pod from the running server's pod template with the new
+image and `GROK_MODE=migrate`. The pod has the server's configuration and identity, serves
+nothing, and has no probes, so a long migration isn't interrupted. All SQL migrations of the
+release run in one transaction.
+
+| Outcome | What happens |
+|---------|--------------|
+| The migration succeeds | ArgoCD syncs the Datagrok chart, and the new version starts on a migrated database |
+| A migration fails | It's rolled back, and the sync fails. The Datagrok chart isn't synced, so the running version keeps serving on an unchanged database. ArgoCD retries the sync, and with it the migration, with a back-off of up to 5 minutes |
+| Datagrok isn't deployed yet, or already runs the image | The step does nothing. On the first deployment the server creates the database when it starts |
+
+To see whether a release went through, and why it didn't:
+
+| Where | What you see |
+|-------|--------------|
+| ArgoCD UI, the `datagrok-<env>` Application | The sync status is `Failed`, and the message names the `datagrok-migrate` hook. Open the hook's Job and its **Logs** tab: every migration step, the error, and the text of the failed migration |
+| `argocd app get datagrok-<env>` | The operation state is `Failed` on the hook `datagrok-migrate` |
+| `kubectl -n datagrok-<env> logs job/datagrok-migrate` | The same log: `[migration]` lines, and `Datlas failed to start:` with the reason |
+| `kubectl -n datagrok-<env> describe pod datagrok-migrate` | The migration pod, kept after a failure until the next attempt. Exit code 3 means a migration failed and was rolled back |
+| `kubectl -n datagrok-<env> logs deploy/datagrok --tail 200` | The server, when the migration went through and the server still doesn't start: the `Datlas failed to start:` line |
+
+To stop the retries, revert the pull request that changed the version: the database is
+unchanged, so the previous version keeps working. See
+[Database migrations](../database-migrations.md) for the usual causes.
+
+The step is controlled by `migration` in the environment file:
+
+```yaml title="gitops/envs/main.yaml (excerpt)"
+migration:
+  enabled: true          # false: no separate step
+  dryRun: false          # true: only print the migrations, and hold the release
+  inTransaction: true    # all SQL migrations of the release in one transaction
+```
+
+The step is an addition, not a switch for migrations: the server migrates the database on every
+start, so with `enabled: false`, or when the step is skipped, the new version migrates when it
+starts, as with plain Helm.
+
+To review a release before it changes the database, set `dryRun: true` together with the new
+version. The hook then prints every pending migration with its script and fails the sync on
+purpose, so nothing is migrated and the Datagrok chart isn't synced. Read the hook's log, then
+set `dryRun: false` to release.
+
+A Datagrok image that has no migration mode is detected, and the step is skipped for it. A moving tag without a digest, such as `bleeding-edge`, doesn't
+change the image reference, so the step is skipped and the server migrates when it starts.
+Pin digests, as in [Follow bleeding-edge](#follow-bleeding-edge), to get the step on every build.
+
 ## Safeguards
 
 Crossplane has no plan step that asks AWS what a change will do. A preview shows which fields change,
@@ -733,6 +784,7 @@ Each environment has its own `datagrok.version`, so you can release to one envir
 | `DatagrokEnvironment` kind is unknown | `kubectl get configuration datagrok-aws` shows whether the `crossplane-aws` package installed. A version that isn't published fails to pull |
 | `DatagrokEnvironment` stays not `Ready` | `kubectl describe datagrokenvironment` and `kubectl get managed` show the AWS error for each resource |
 | AWS API returns `AccessDenied` | The Crossplane role policy in `terraform/main.tf` is scoped to `datagrok-<env>` names. A renamed resource needs the policy updated |
+| The sync fails on the `datagrok-migrate` hook after a release | A database migration failed and was rolled back. The running version is unaffected. See [Startup errors](#startup-errors) |
 | Datagrok can't connect to the database | `db.host` in the environment file must match the RDS endpoint, and the `datagrok-db-bootstrap` job must have completed. In an existing cluster, the nodes must be in the security group RDS allows: set `existing_node_security_group_id` |
 | `terraform apply` can't find an OIDC provider | The existing cluster has no IAM OIDC provider. Create it with `eksctl utils associate-iam-oidc-provider` |
 | `terraform apply` is denied by Kubernetes | The principal running Terraform has no administrator access to the existing cluster. Add an access entry |

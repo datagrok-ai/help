@@ -41,15 +41,12 @@ every production upgrade with that in mind.
 |-------------------------|------------------------------------------------------------------------------------------------------|
 | Helm chart              | `helm upgrade` with the chart tag `<version>-helm`. See [Upgrades](k8s/install-helm-chart.md#upgrades) |
 | AWS CloudFormation (EKS) | Update the stack with the template for the new release. See [Update Datagrok components](aws/deploy-amazon-eks.mdx#update-datagrok-components) |
-| Docker Compose          | Take the Compose file from the `release/<version>` branch, then `docker compose pull` and `docker compose up -d`. See [Images and versions](images.md) |
+| Docker Compose          | `datagrok-install-local update` with `DATAGROK_VERSION` set. It offers a backup first, and reports a failed migration with its error. See [Update Datagrok](docker-compose/docker-compose.mdx#update-datagrok) |
 
 Upgrades don't replace the database or the file storage. Users, content,
 credentials, and settings stay in place.
 
-On the first start of the new version, the server applies the pending
-database migrations before it accepts connections, and runs the remaining data
-migrations right after startup. Expect the first start to take longer than
-usual. Some migrations stop other running server instances first, so plan a
+Some migrations stop other running server instances first, so plan a
 maintenance window rather than a rolling upgrade across versions.
 
 Plugins installed with the `latest` version keep updating themselves from the
@@ -58,6 +55,19 @@ pinning plugin versions and updating them deliberately:
 `grok s packages outdated` lists what's behind, and
 `grok s packages install <name> --version <version>` pins a version (see
 [Manage packages](../develop/server-management.md#manage-packages)).
+
+## Database migrations
+
+The new version migrates the database when it starts, before it serves anything, and logs every
+step. Expect the first start to take longer than usual, and don't restart the server meanwhile.
+
+* **Preview.** A dry run prints every pending migration with its script and changes nothing.
+* **Failure.** A failed migration is rolled back, Datagrok doesn't start, and the next start
+  runs the migration again. The log shows the error and the script that failed.
+* **Way back.** Migrations only go forward. The way back is the backup you took before the upgrade.
+
+[Database migrations](database-migrations.md) explains all of it for each deployment: how to
+follow and preview the migrations, where they run, and what to do when one fails.
 
 ## After the upgrade
 

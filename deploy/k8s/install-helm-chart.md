@@ -213,8 +213,33 @@ Always upgrade through consecutive minor versions for production stands; databas
 migrations run automatically on the first start of each new app version.
 
 The chart's PostgreSQL StatefulSet, datagrok-data, and datagrok-cfg PVCs are
-preserved across upgrades. Database schema migrations run automatically on the
-first start of a new app version.
+preserved across upgrades.
+
+### Database migrations
+
+The server migrates the database when the new version starts, before it serves anything, and
+logs every step as a `[migration]` line. A failed migration is rolled back, and the server
+exits with code 3 instead of starting. The container waits 5 minutes before it exits
+(`GROK_MIGRATION_RETRY_DELAY`), so a restart doesn't repeat the migration right away, and the
+next start runs it again. See [Database migrations](../database-migrations.md) for the
+details and for what to do when one fails.
+
+A migration on a large database can outlast the startup probe, which gives the server 10
+minutes. To migrate outside the server pod, run the new image once with `GROK_MODE=migrate`
+before the upgrade, as the [ArgoCD template](deploy-argocd-crossplane.md#startup-errors) does.
+
+### Startup errors
+
+```bash
+kubectl -n datagrok get pods -l app.kubernetes.io/component=datagrok
+kubectl -n datagrok logs deploy/datagrok --tail 200
+kubectl -n datagrok logs deploy/datagrok --previous --tail 200    # the container that exited
+```
+
+| Pod status                 | Meaning                                                                                   |
+|----------------------------|-------------------------------------------------------------------------------------------|
+| `Running`, not ready       | The server is starting or migrating the database. The `[migration]` log lines show the progress |
+| `CrashLoopBackOff`, `Error` | The server didn't start. The reason is the `Datlas failed to start:` line of its log. Exit code 3 means a database migration failed and was rolled back |
 
 ## Reusing existing PVCs
 

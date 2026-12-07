@@ -54,7 +54,13 @@ missing. To keep them in step:
 | AWS                             | RDS automated backups or snapshots                  | S3 versioning and AWS Backup ([setup](configure-s3-backup.md)) |
 | Google Cloud                    | Cloud SQL automated backups                         | GCS object versioning                              |
 | Kubernetes with the Helm chart  | `pg_dump`, or snapshots of the Postgres volume       | Snapshots of the `datagrok-data` and `datagrok-cfg` volumes |
-| Docker Compose                  | `pg_dump` from the Postgres container               | A copy of the Datagrok data volume                 |
+| Docker Compose                  | `datagrok-install-local backup`: `pg_dump` of the database with its roles | The same command: archives of the data and configuration volumes |
+
+With Docker Compose, `datagrok-install-local backup [directory]` stops the server, takes the
+database, the file storage, and the configuration with the server keys as one consistent set,
+and starts the server again. `datagrok-install-local restore [directory]` puts a backup back,
+and saves the current state first. See
+[Back up and restore](../docker-compose/docker-compose.mdx#back-up-and-restore).
 
 ## Restore
 
