@@ -699,6 +699,29 @@ dataset column and the scaffold tree.
 ![scaffold-tree-coloring](scaffold-tree-coloring.gif)
 
 </TabItem>
+<TabItem value="name" label="Name">
+
+Name scaffolds (a series, a chemotype) and turn the names into a column to filter and color by.
+
+* **To name a scaffold**, hover over its card, click the **Tag** icon at the top of the card, type the name,
+  and press **Enter** (**Esc** keeps the previous name). The name shows at the top of the card. A long name is
+  shortened, and its tooltip shows the whole name. To rename a scaffold, click the **Tag** icon or double-click
+  the name. To remove a name, clear it.
+* **To extract the names into a column**, click the **Extract scaffold names** (**Tags**) icon at the top of the
+  viewer and choose what each molecule gets:
+  * **All matching names** (default): every named scaffold the molecule contains, from the top of the tree down
+  * **Deepest name only**: the most specific named scaffold the molecule contains. Of two equally deep scaffolds,
+    the one higher in the tree wins.
+
+  Click **OK**. The viewer adds the **&lt;molecule column&gt; scaffold names** column next to the molecule column.
+  The grid shows each name as a tag, and the column's filter in the **Filter Panel** picks molecules by any name.
+  After you rename scaffolds, extract the names again to update the same column.
+
+The names are saved with the tree, the layout, and the project. The extraction runs the **Extract Scaffold Names**
+function (`Chem:extractScaffoldNames`), so a project with data sync adds the column again when it reopens. You can
+also call the function with a tree saved by the **Download** icon.
+
+</TabItem>
 <TabItem value="reorder" label="Reorder">
 
 To rearrange nodes within the same level:
