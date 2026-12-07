@@ -232,6 +232,15 @@ bash datagrok-install-local.sh update -f my-overrides.yaml --env-file prod.env -
 
 ## Update Datagrok
 
+:::caution Back up before you update
+
+An update migrates the database, and database migrations only go forward. A backup is the only
+way back to the previous version. Make one before every update: answer **yes** when `update`
+asks, or run [`backup`](#back-up-and-restore) yourself first. Don't pass `--no-backup` unless
+you already have a fresh backup.
+
+:::
+
 <Tabs groupId="os" queryString>
 <TabItem value="win" label="Windows" default>
 

@@ -17,6 +17,15 @@ the database from the structure of an older version to the newer one: it adds a 
 or an index, or it converts existing data. Migrations ship inside the Datagrok server image, and
 the server applies the ones the database is missing. You don't run them by hand.
 
+:::caution Back up before a migration
+
+Migrations only go forward. Before you start a new Datagrok version, back up the database
+together with the file storage and the server keys: a backup is the only way back to the
+previous version. See [Back up and restore](complete-setup/backup.md), or, with Docker Compose,
+[`datagrok-install-local backup`](docker-compose/docker-compose.mdx#back-up-and-restore).
+
+:::
+
 This page explains when migrations run, how to follow and preview them, and what happens when
 one fails. To plan the upgrade itself, see [Upgrade and roll back](upgrade.md).
 
