@@ -24,6 +24,23 @@ images: {}
 #  spawner:
 #  rabbitmq:
 
+# The database migration step of a release: before the Datagrok chart is
+# synced, one pod with the new Datagrok image migrates the database and exits.
+# A failed migration is rolled back and fails the sync, so the running version
+# keeps serving. A Datagrok image without the migration mode is detected, and
+# the step is skipped: the server always migrates when it starts.
+migration:
+  enabled: true
+  # true: only print the migrations the release would apply, with their
+  # scripts, and hold the release (the sync fails on purpose) until set back.
+  dryRun: false
+  # All SQL migrations of the release in one transaction.
+  inTransaction: true
+  # Seconds to wait for the migration pod to leave Pending (image pull, scheduling).
+  startTimeoutSeconds: 900
+  # kubectl and jq, to start the migration pod and follow it.
+  runnerImage: alpine/k8s:1.34.1
+
 # Safety switch. false: removing the environment keeps the database, the bucket
 # and the log group in AWS, and the db/storage guards below can't be weakened.
 # To delete the data: set true on its own, sync, then lower the guards.

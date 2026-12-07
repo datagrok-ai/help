@@ -1,0 +1,149 @@
+{{- if and .Values.db.host .Values.migration.enabled }}
+{{- $name := include "env.name" . }}
+# The database migration step of a release. Runs before the Datagrok chart is
+# synced: it starts one pod from the running Datagrok Deployment's pod template
+# with the new image and GROK_MODE=migrate, so the migration has the server's
+# own configuration, identity and volumes, serves nothing, and has no probes.
+# A failed migration is rolled back and fails the sync: the Datagrok chart is
+# not touched, and the running version keeps serving.
+apiVersion: v1
+kind: ServiceAccount
+metadata:
+  name: datagrok-migrate
+  namespace: {{ $name }}
+  annotations:
+    argocd.argoproj.io/sync-wave: "-1"
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: Role
+metadata:
+  name: datagrok-migrate
+  namespace: {{ $name }}
+  annotations:
+    argocd.argoproj.io/sync-wave: "-1"
+rules:
+- apiGroups: [apps]
+  resources: [deployments]
+  verbs: [get]
+- apiGroups: [""]
+  resources: [pods]
+  verbs: [get, list, watch, create, delete]
+- apiGroups: [""]
+  resources: [pods/log]
+  verbs: [get]
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: RoleBinding
+metadata:
+  name: datagrok-migrate
+  namespace: {{ $name }}
+  annotations:
+    argocd.argoproj.io/sync-wave: "-1"
+roleRef:
+  apiGroup: rbac.authorization.k8s.io
+  kind: Role
+  name: datagrok-migrate
+subjects:
+- kind: ServiceAccount
+  name: datagrok-migrate
+  namespace: {{ $name }}
+---
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: datagrok-migrate
+  namespace: {{ $name }}
+  annotations:
+    argocd.argoproj.io/hook: Sync
+    argocd.argoproj.io/hook-delete-policy: BeforeHookCreation
+    argocd.argoproj.io/sync-wave: "1"
+spec:
+  backoffLimit: 0
+  template:
+    spec:
+      restartPolicy: Never
+      serviceAccountName: datagrok-migrate
+      containers:
+      - name: migrate
+        image: {{ .Values.migration.runnerImage }}
+        terminationMessagePolicy: FallbackToLogsOnError
+        env:
+        - {name: NAMESPACE, value: {{ $name }}}
+        - {name: IMAGE, value: {{ include "env.datagrokImage" . | quote }}}
+        - {name: MODE, value: {{ ternary "migrate-dry-run" "migrate" .Values.migration.dryRun }}}
+        - {name: IN_TRANSACTION, value: {{ .Values.migration.inTransaction | quote }}}
+        - {name: START_TIMEOUT, value: {{ .Values.migration.startTimeoutSeconds | quote }}}
+        command: ["/bin/sh", "-ec"]
+        args:
+        - |
+          k="kubectl -n $NAMESPACE"
+          pod=datagrok-migrate
+          if ! $k get deployment datagrok -o json > /tmp/deployment.json 2>/dev/null; then
+            echo "Datagrok isn't deployed yet: nothing to migrate. Its first start deploys the database."
+            exit 0
+          fi
+          current=$(jq -r '.spec.template.spec.containers[] | select(.name == "datagrok") | .image' /tmp/deployment.json)
+          if [ "$current" = "$IMAGE" ]; then
+            echo "Datagrok already runs $IMAGE: no migration step."
+            exit 0
+          fi
+          if [ "$MODE" = migrate-dry-run ]; then
+            echo "Dry run: the database migrations of $IMAGE (running: $current). Nothing is changed."
+          else
+            echo "Migrating the database for $IMAGE (running: $current)"
+          fi
+          $k delete pod $pod --ignore-not-found --wait=true
+          jq --arg image "$IMAGE" --arg pod "$pod" --arg tx "$IN_TRANSACTION" --arg mode "$MODE" '{
+            apiVersion: "v1", kind: "Pod",
+            metadata: {name: $pod, labels: {"app.kubernetes.io/component": "datagrok-migrate"}},
+            spec: (.spec.template.spec
+              | .restartPolicy = "Never"
+              | .containers = [.containers[] | select(.name == "datagrok")
+                  | .image = $image
+                  | .command = ["bash", "-c", "s=${HOME_DIR:-/home/grok}/run_datagrok_services.sh; grep -qs migrate-dry-run $s || exit 42; exec bash $s"]
+                  | del(.args)
+                  | .terminationMessagePolicy = "FallbackToLogsOnError"
+                  | del(.livenessProbe, .readinessProbe, .startupProbe, .ports, .lifecycle)
+                  | .env = ((.env // []) | map(select(.name != "GROK_MODE"))) + [
+                      {name: "GROK_MODE", value: $mode},
+                      {name: "GROK_MIGRATION_RETRY_DELAY", value: "0"},
+                      {name: "GROK_PARAMETERS_MIGRATIONS_IN_TRANSACTION", value: $tx}]])
+          }' /tmp/deployment.json | $k create -f -
+
+          waited=0
+          while [ "$($k get pod $pod -o jsonpath='{.status.phase}')" = "Pending" ]; do
+            if [ "$waited" -ge "$START_TIMEOUT" ]; then
+              echo "The migration pod didn't start in $START_TIMEOUT s:"
+              $k get pod $pod -o jsonpath='{range .status.containerStatuses[*]}{.state}{"\n"}{end}{range .status.conditions[*]}{.type}={.status} {.message}{"\n"}{end}'
+              exit 1
+            fi
+            sleep 5; waited=$((waited + 5))
+          done
+          $k logs -f $pod -c datagrok || true
+          while phase=$($k get pod $pod -o jsonpath='{.status.phase}'); [ "$phase" = "Running" ]; do sleep 2; done
+          code=$($k get pod $pod -o jsonpath='{.status.containerStatuses[?(@.name=="datagrok")].state.terminated.exitCode}')
+          if [ "$code" = 42 ]; then
+            $k delete pod $pod --wait=false
+            if [ "$MODE" = migrate-dry-run ]; then
+              echo "This Datagrok image has no dry run mode. Set migration.dryRun to false to release."
+              exit 1
+            fi
+            echo "This Datagrok image has no migration mode: the server migrates when it starts."
+            exit 0
+          fi
+          if [ "$phase" = "Succeeded" ] && [ "$MODE" = migrate-dry-run ]; then
+            $k delete pod $pod --wait=false
+            echo "Dry run complete. The release is held: nothing was migrated, and the Datagrok chart isn't synced."
+            echo "Set migration.dryRun to false in the environment file to release."
+            exit 1
+          fi
+          if [ "$phase" = "Succeeded" ]; then
+            echo "Database migrations are complete."
+            $k delete pod $pod --wait=false
+            exit 0
+          fi
+          echo "The migration failed with exit code ${code:-unknown} (3: a migration failed and was rolled back)."
+          echo "The Datagrok chart isn't synced, and the running version keeps serving."
+          echo "The pod $pod is kept for inspection until the next attempt."
+          exit 1
+{{- end }}

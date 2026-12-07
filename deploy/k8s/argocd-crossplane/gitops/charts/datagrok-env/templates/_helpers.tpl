@@ -29,6 +29,19 @@ datagrok-{{ required "env is required" .Values.env }}
 {{- end }}
 {{- end -}}
 
+{{/* The Datagrok image a release runs: the pin under images, or the tag the chart version stands for. */}}
+{{- define "env.datagrokImage" -}}
+{{- $ref := toString (default "" .Values.images.datagrok) }}
+{{- $repo := default "datagrok/datagrok" (dig "datagrok" "image" "repository" "" .Values.appValues) }}
+{{- if hasPrefix "sha256:" $ref }}
+{{- printf "%s@%s" $repo $ref }}
+{{- else if $ref }}
+{{- printf "%s:%s" $repo $ref }}
+{{- else }}
+{{- printf "%s:%s" $repo (.Values.datagrok.chartVersion | trimSuffix "-helm" | trimPrefix "0.0.3-") }}
+{{- end }}
+{{- end -}}
+
 {{- define "env.computedAppValues" -}}
 {{- $name := include "env.name" . }}
 datagrok:

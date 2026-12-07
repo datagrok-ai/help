@@ -1,7 +1,8 @@
 {{- if .Values.db.host }}
 {{- $name := include "env.name" . }}
 # Creates datagrok_admin for RDS IAM auth. Runs after the AWS resources are
-# Ready and before the Datagrok chart; safe to re-run on every sync.
+# Ready and before the migration step (migrate.yaml, wave 1) and the Datagrok
+# chart (wave 2); safe to re-run on every sync.
 apiVersion: batch/v1
 kind: Job
 metadata:
@@ -47,7 +48,7 @@ metadata:
   finalizers:
   - resources-finalizer.argocd.argoproj.io
   annotations:
-    argocd.argoproj.io/sync-wave: "1"
+    argocd.argoproj.io/sync-wave: "2"
 spec:
   project: default
   source:

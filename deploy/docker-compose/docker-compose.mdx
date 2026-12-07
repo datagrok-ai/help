@@ -181,6 +181,146 @@ bash datagrok-install-local.sh stop
 
 All the data is saved in the [Docker volumes](https://docs.docker.com/storage/volumes/).
 
+## Commands
+
+The installation script is the single entry point of the installation. Run it with `help` to
+see everything it does. The examples below use `datagrok-install-local.sh`. On Windows, use
+`datagrok-install-local.cmd` with the same commands and options. On a Mac with Apple Silicon,
+use `datagrok-install-local-macos-silicon.sh`.
+
+| Command           | What it does                                                                         |
+|-------------------|--------------------------------------------------------------------------------------|
+| `start` (default) | Installs if needed, starts, and waits until the server answers                        |
+| `install`         | Downloads the Compose file and pulls the images                                       |
+| `update`          | Pulls `DATAGROK_VERSION` and starts it. Asks whether to back up first                 |
+| `backup [dir]`    | Backs up the database, the files, and the configuration                               |
+| `restore [dir]`   | Restores a backup. The current state is saved first                                   |
+| `status`          | Shows the containers, and the database migrations that failed                         |
+| `logs [args]`     | Shows the server log. Takes `docker compose logs` arguments, such as `--tail 200 -f`  |
+| `stop`            | Stops the containers                                                                  |
+| `compose <args>`  | Runs any `docker compose` command against this installation                           |
+| `reset`, `purge`  | Removes the data, or the whole installation                                           |
+| `version`         | Shows what `DATAGROK_VERSION` resolves to                                             |
+
+The script exits with 0 on success, with 3 when the server reports that it can't start (a
+failed database migration is printed with its error), with 1 when the server container
+stopped, and with 2 when the server is still starting after `DATAGROK_START_TIMEOUT`
+seconds (1800 by default).
+
+### Your own Compose files and environment
+
+These options work with every command, and the script passes them to every `docker compose`
+call. Use the same options each time, so that every command sees the same installation.
+
+| Option                 | Use                                                                             |
+|------------------------|---------------------------------------------------------------------------------|
+| `-f`, `--file FILE`    | An additional Compose file, such as your overrides. Repeat it for several files |
+| `--env-file FILE`      | An environment file for `docker compose`                                        |
+| `-e`, `--env NAME=VALUE` | An environment variable. On Windows, keep the quotes: `-e "NAME=VALUE"`       |
+| `--backup`, `--no-backup` | `update`: back up, or don't, without asking. `restore`: don't save the current state |
+| `--dry-run`            | `update`: only show the database migrations the release would apply, with their scripts. Nothing is changed |
+| `-y`, `--yes`          | Don't ask questions. `update` backs up, `restore` proceeds                       |
+
+```shell
+bash datagrok-install-local.sh update -f my-overrides.yaml --env-file prod.env -e DATAGROK_PORT=8090
+```
+
+`DATAGROK_COMPOSE_FILES` (space-separated) lists additional Compose files without `-f`.
+`DATAGROK_COMPOSE_URL` points the script at a mirror or a local copy of the Compose file
+(`file:///path/localhost.docker-compose.yaml`) when the machine has no Internet access.
+`DATAGROK_NO_BROWSER` keeps the script from opening the browser, for example on a server.
+
+## Update Datagrok
+
+<Tabs groupId="os" queryString>
+<TabItem value="win" label="Windows" default>
+
+```cmd
+set DATAGROK_VERSION=1.28.1
+datagrok-install-local.cmd update
+```
+
+</TabItem>
+<TabItem value="bash" label="MacOS/Linux">
+
+```shell
+DATAGROK_VERSION=1.28.1 bash datagrok-install-local.sh update
+```
+
+</TabItem>
+</Tabs>
+
+The command:
+
+1. Asks whether to back up the database and the files first. Answer yes: database migrations
+   only go forward, and a backup is the way back. `--backup` and `--no-backup` answer in advance.
+1. Downloads the Compose file of the new release and pulls its images.
+1. Starts the new version, which migrates the database before it serves, and waits for it.
+   After an update the wait can be long. Don't interrupt it.
+1. Opens Datagrok when the server answers.
+
+To see what an update does to the database before you run it, add `--dry-run`. The new
+version's image runs once against the database, prints every pending migration with its script,
+and exits. Nothing is changed, and the installed version keeps running:
+
+```shell
+DATAGROK_VERSION=1.28.1 bash datagrok-install-local.sh update --dry-run
+```
+
+If a database migration fails, the command prints the error and the script of the failed
+migration, and exits with code 3:
+
+```text
+!!!Datagrok did not start!!!
+Migration 20261126_0_event_parameter_values_user_idx.sql failed and was rolled back: ERROR 53100 could not extend file: No space left on device
+A database migration failed and was rolled back: the database is as it was before this start.
+The migration script that failed:
+----- 20261126_0_event_parameter_values_user_idx.sql -----
+create index concurrently if not exists event_parameter_values_user_idx on event_parameter_values (user_id);
+----- end of 20261126_0_event_parameter_values_user_idx.sql -----
+```
+
+All SQL migrations of an update run in one transaction, so a failed update leaves the
+database as the previous version left it. The server retries the migration every few
+minutes, and doesn't start until it succeeds. Fix the cause, or go back to the previous
+version, as described in [Database migrations](../database-migrations.md).
+
+## Check the installation
+
+```shell
+bash datagrok-install-local.sh status
+bash datagrok-install-local.sh logs --tail 200
+```
+
+`status` lists the containers and the database migrations that didn't finish, each with its
+error. `logs` shows the server log. A start failure is in its `Datlas failed to start:` line.
+
+## Back up and restore
+
+```shell
+bash datagrok-install-local.sh backup               # to backups/<date-time> next to the script
+bash datagrok-install-local.sh backup /mnt/backups/datagrok-before-1.28
+bash datagrok-install-local.sh restore              # the latest backup
+bash datagrok-install-local.sh restore /mnt/backups/datagrok-before-1.28
+```
+
+A backup holds the database with its roles (`database.dump`, `roles.sql`), the file storage
+(`data.tar.gz`), and the configuration with the server keys (`cfg.tar.gz`). Keep it as
+carefully as the installation itself. The script stops the server while it takes the backup,
+so that the three parts agree, and starts it again afterward.
+
+`restore` replaces the current database, files, and configuration. It saves the current state
+to `backups/before-restore-<date-time>` first, so you can undo a restore, and leaves the
+server stopped. A backup belongs to the version it was taken on. To restore a backup taken
+before an update, restore it, and then start that version:
+
+```shell
+bash datagrok-install-local.sh restore
+DATAGROK_VERSION=1.27.13 bash datagrok-install-local.sh update --no-backup
+```
+
+For scheduled backups and other platforms, see [Back up and restore](../complete-setup/backup.md).
+
 ## Useful links
 
 - [Advanced local machine deployment](docker-compose-advanced.mdx)
