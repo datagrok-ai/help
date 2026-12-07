@@ -256,6 +256,18 @@ Resources:
       Tags:
         - Key: datagrok.component
           Value: datagrok
+  # Amazon VPC CNI as a managed add-on with network policy enforcement on, so the chart's
+  # NetworkPolicies take effect. Without it they are accepted but not enforced. On an existing
+  # cluster, enable it on the cluster's vpc-cni add-on instead.
+  VpcCniAddon:
+    Type: AWS::EKS::Addon
+    Condition: CreateCluster
+    Properties:
+      AddonName: vpc-cni
+      ClusterName:
+        Ref: EKSCluster
+      ResolveConflicts: OVERWRITE
+      ConfigurationValues: '{"enableNetworkPolicy": "true"}'
   EKSNodeGroup:
     Type: AWS::EKS::Nodegroup
     Condition: CreateCluster

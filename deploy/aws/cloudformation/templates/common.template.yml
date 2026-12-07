@@ -21,6 +21,7 @@ Metadata:
           default: "Database configuration"
         Parameters:
           - DBSnapshotIdentifier
+          - PostgresMajorVersion
     ParameterLabels:
       InternetSubnetAllow:
         default: "InternetSubnetAllow: Allow connect from CIDR"
@@ -30,6 +31,8 @@ Metadata:
         default: "InternetSubnetAllow3: Allow connect from additional CIDR (Optional)"
       DBSnapshotIdentifier:
         default: "DB Snapshot Identifier (Optional)"
+      PostgresMajorVersion:
+        default: "PostgreSQL major version"
       EnableRegistryProxy:
         default: "Enable Docker Registry Proxy (ECR-backed)"
 Parameters:
@@ -102,6 +105,16 @@ Parameters:
     Description: 'Optional: ARN or identifier of the RDS snapshot to restore from. Leave empty to create a new database.'
     Type: String
     Default: ""
+  PostgresMajorVersion:
+    Description: >-
+      RDS PostgreSQL major version. 18 offers post-quantum (hybrid ML-KEM) key exchange to Datagrok.
+      An existing stack on 17 must keep 17 here: CloudFormation does not upgrade the major version
+      (AllowMajorVersionUpgrade is false). Restoring a 17 snapshot also needs 17.
+    Type: String
+    Default: '18'
+    AllowedValues:
+      - '17'
+      - '18'
   EnableRegistryProxy:
     Type: String
     Default: 'true'
@@ -137,6 +150,10 @@ Conditions:
     Fn::Equals:
       - Ref: EnableRegistryProxy
       - 'true'
+  PostgresPqTls:
+    Fn::Equals:
+      - Ref: PostgresMajorVersion
+      - '18'
 Rules:
   InternetSubnetAllow:
     RuleCondition:
@@ -393,6 +410,9 @@ Resources:
         Ref: DatagrokLoadBalancer
       Port: 443
       Protocol: HTTPS
+      # TLS 1.2/1.3 with hybrid post-quantum key exchange (X25519MLKEM768). Without it the
+      # listener gets ELBSecurityPolicy-2016-08: classical, and it also allows TLS 1.0.
+      SslPolicy: ELBSecurityPolicy-TLS13-1-2-Res-PQ-2025-09
       Certificates:
         - CertificateArn:
             Ref: DatagrokArnSSLCertificate
@@ -484,19 +504,41 @@ Resources:
   DatagrokDBParameterGroup:
     Type: AWS::RDS::DBParameterGroup
     Properties:
-      Family: postgres17
+      Family:
+        Fn::Sub: "postgres${PostgresMajorVersion}"
       Description: "Datagrok PostgreSQL tuning (SSD/EBS-aware planner, larger work_mem)"
       Parameters:
-        # Planner cost of random vs sequential reads. PG default 4.0 is for spinning
-        # disks; 1.1 is appropriate for SSD/EBS and lets the planner pick index scans.
-        random_page_cost: "1.1"
-        # Bitmap-heap prefetch depth. PG default 1 underuses modern storage; 200 is
-        # the recommended value for SSD/NVMe/EBS.
-        effective_io_concurrency: "200"
-        # Per-operation working memory for sorts/hashes (kB). Default 4MB.
-        work_mem: "65536"
-        # Memory for VACUUM, CREATE INDEX (kB). Default 64MB.
-        maintenance_work_mem: "524288"
+        Fn::If:
+          - PostgresPqTls
+          - # Key exchange groups offered for TLS, in server preference order. Hybrid
+            # X25519 + ML-KEM-768 first (post-quantum), classical fallbacks for older clients.
+            # RDS default is prime256v1:X25519 (classical only). Dynamic; PostgreSQL 18+ only.
+            # Separator unverified on RDS (AWS docs use colons, an Aurora test needed commas): test first.
+            ssl_groups: "X25519MLKEM768,X25519,prime256v1"
+            # Reject connections without TLS. Already the RDS default on 15+; set so it
+            # can't be switched off by a later parameter-group edit unnoticed.
+            rds.force_ssl: "1"
+            # Planner cost of random vs sequential reads. PG default 4.0 is for spinning
+            # disks; 1.1 is appropriate for SSD/EBS and lets the planner pick index scans.
+            random_page_cost: "1.1"
+            # Bitmap-heap prefetch depth. PG default 1 underuses modern storage; 200 is
+            # the recommended value for SSD/NVMe/EBS.
+            effective_io_concurrency: "200"
+            # Per-operation working memory for sorts/hashes (kB). Default 4MB.
+            work_mem: "65536"
+            # Memory for VACUUM, CREATE INDEX (kB). Default 64MB.
+            maintenance_work_mem: "524288"
+          - rds.force_ssl: "1"
+            # Planner cost of random vs sequential reads. PG default 4.0 is for spinning
+            # disks; 1.1 is appropriate for SSD/EBS and lets the planner pick index scans.
+            random_page_cost: "1.1"
+            # Bitmap-heap prefetch depth. PG default 1 underuses modern storage; 200 is
+            # the recommended value for SSD/NVMe/EBS.
+            effective_io_concurrency: "200"
+            # Per-operation working memory for sorts/hashes (kB). Default 4MB.
+            work_mem: "65536"
+            # Memory for VACUUM, CREATE INDEX (kB). Default 64MB.
+            maintenance_work_mem: "524288"
   DatagrokDB:
     Type: AWS::RDS::DBInstance
     UpdateReplacePolicy: Delete
@@ -529,7 +571,8 @@ Resources:
       DeleteAutomatedBackups: true
       DeletionProtection: false
       Engine: postgres
-      EngineVersion: '17'
+      EngineVersion:
+        Ref: PostgresMajorVersion
       MasterUsername:
         Fn::If:
           - RestoreFromSnapshot

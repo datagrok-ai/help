@@ -36,7 +36,7 @@ server {
       "alb.ingress.kubernetes.io/scheme" "internet-facing"
       "alb.ingress.kubernetes.io/target-type" "ip"
       "alb.ingress.kubernetes.io/listen-ports" "[{\"HTTPS\":443}]"
-      "alb.ingress.kubernetes.io/ssl-policy" "ELBSecurityPolicy-TLS13-1-2-2021-06"
+      "alb.ingress.kubernetes.io/ssl-policy" "ELBSecurityPolicy-TLS13-1-2-Res-PQ-2025-09"
       "alb.ingress.kubernetes.io/healthcheck-path" "/healthz" }}
 {{- with $i.certificateArn }}
 {{- $_ := set $annotations "alb.ingress.kubernetes.io/certificate-arn" . }}
