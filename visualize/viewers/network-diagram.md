@@ -14,7 +14,7 @@ edges. You can color-code and size-code nodes and columns by choosing the aggreg
 to the values representing an edge or a node. Hover a node to see its column and value, the number of
 rows, and the values behind its size and color, if they are set.
 
-To name the edges, set **Edge Label** to a column, such as the type of a reaction.
+To name the edges, set **Edge Label** to a column, such as the type of a reaction. **Node Label Font** and **Edge Label Font** set the font of the labels.
 
 :::note developers
 
