@@ -53,7 +53,7 @@ The Datagrok 1.28.0 release introduces a new AI assistant, a visual pipeline edi
 ### Main updates
 
 * **Grokky AI assistant** understands your current view and works with your choice of model provider: Anthropic, OpenAI, OpenRouter, Azure, AWS Bedrock, Databricks, or a custom endpoint. For details, see [Grokky](../../explore/ai/grokky.md)
-* Introducing the **Flow** app, a new visual editor for building and running data pipelines by connecting platform functions, queries, files, and viewers on a canvas (**Browse** > **Apps** > **Flow**). For details, see [Flow](https://github.com/datagrok-ai/public/tree/master/packages/Flow#readme)
+* Introducing the **Flow** app, a new visual editor for building and running data pipelines by connecting platform functions, queries, files, and viewers on a canvas (**Browse** > **Apps** > **Flow**).
 * **Crux chemistry engine** powers substructure and similarity search, molecule rendering, and chemical reactions across Chem, Bio, and MolTrack. It also provides the new default molecule sketcher.
 * **Domains** let you store and manage structured business data, such as plates, studies, compounds, and inventory, directly in Datagrok without a separate database. Browse, search, filter, edit, and share domain data with fine-grained permissions, track changes, and audit activity. For details, see [Domains](../../govern/catalog/domains.md) and, for developers, [Domain schemas](../../develop/how-to/db/domain-schemas.md).
 * **Custom category order in viewers**: order categories by another column with an aggregation, by a chemical property such as molecular weight, or manually, without changing the column's own order. For details, see [Category order](../../visualize/table-view-1.md#category-order)
@@ -355,7 +355,7 @@ The Datagrok 1.28.0 release introduces a new AI assistant, a visual pipeline edi
 
 ### Packages
 
-#### [Bio](https://github.com/datagrok-ai/public/tree/master/packages/Bio/CHANGELOG.md)
+#### Bio
 
 * **Crux engine**: atomic-level conversion, Molecules to HELM and MSA now use the Crux engine
 * **RNA support**: extended to non-canonical and complex RNA structures, including duplexes and multi-linkers
@@ -374,7 +374,7 @@ The Datagrok 1.28.0 release introduces a new AI assistant, a visual pipeline edi
 * [#3677](https://github.com/datagrok-ai/public/issues/3677): Radar now has a legend and absolute normalization with min/max per axis
 * [#4548](https://github.com/datagrok-ai/public/issues/4548): Optimized the Sankey viewer so large tables no longer freeze the platform
 
-#### [Chem](https://github.com/datagrok-ai/public/tree/master/packages/Chem/CHANGELOG.md)
+#### Chem
 
 * **Chemical engine**:
   * Crux is now the default chemical engine; you can switch back to RDKit in the **Chemical Engine** setting
@@ -420,7 +420,7 @@ The Datagrok 1.28.0 release introduces a new AI assistant, a visual pipeline edi
 
 * Docking results now include ProLIF interactions, and the docking viewer can be saved in layouts
 
-#### [Flow](https://github.com/datagrok-ai/public/tree/master/packages/Flow/CHANGELOG.md)
+#### Flow
 
 * Introduced Flow, a visual editor for building data pipelines from platform functions, queries, files and viewers
 * Introduced autorun that re-runs only the steps affected by a change, plus breakpoints and validation
@@ -440,18 +440,18 @@ The Datagrok 1.28.0 release introduces a new AI assistant, a visual pipeline edi
 * Introduced on-device AI with Gemma, running on Chrome's built-in AI
 * Introduced admin controls: per-group quotas, per-turn cost limits and logging of prompts, tokens and cost
 
-#### [Helm](https://github.com/datagrok-ai/public/tree/master/packages/Helm/CHANGELOG.md)
+#### Helm
 
 * Introduced new HELM editor tabs, a faster monomer palette and better structure layout
 
-#### [HitTriage](https://github.com/datagrok-ai/public/tree/master/packages/HitTriage/CHANGELOG.md)
+#### HitTriage
 
 * Introduced the PepTriage app; enabled re-running and auto-merging on campaign open
 * **Edit Permissions**: manage view and edit access for users and groups in one list with **Can View** and **Can Edit** checkboxes
 * The AI assistant can now list, open, create and delete campaigns and templates
 * **Hit Design, PeptiHit**: redesigned the new campaign form, the template editor and the Submit, Merge, Progress Tracker and Modify Stages dialogs
 
-#### [HMM](https://github.com/datagrok-ai/public/tree/master/packages/HMM/CHANGELOG.md)
+#### HMM
 
 * Introduced the HMM package: profile hidden Markov models (HMMER 3.4 and ANARCI) that run entirely in the browser, so sequences never leave it
 * **Antibody and TCR numbering**: the ANARCI engine in **Apply Numbering Scheme** supports the IMGT, Kabat, Chothia, Martin, AHo and Wolfguy schemes; **Germlines and Species (ANARCI)** assigns the chain type, species and closest V and J germline genes
@@ -459,7 +459,7 @@ The Datagrok 1.28.0 release introduces a new AI assistant, a visual pipeline edi
 * **Search**: introduced **Profile HMM Search** and **Homology Search**
 * **MSA**: the new Profile HMM engine aligns sequences to a Pfam family, an antibody germline or an HMM file; **Build Profile HMM** creates a profile from an aligned column, and **Profile HMM Logo** shows it in WebLogo
 
-#### [Peptides](https://github.com/datagrok-ai/public/tree/master/packages/Peptides/CHANGELOG.md)
+#### Peptides
 
 * Introduced a Generations viewer, a multi-position statistics viewer and SAR with region extraction
 
@@ -479,7 +479,7 @@ The Datagrok 1.28.0 release introduces a new AI assistant, a visual pipeline edi
 
 * Introduced the Proteomics package: end-to-end analysis with enrichment, volcano plots and project-based sharing
 
-#### [SequenceTranslator](https://github.com/datagrok-ai/public/tree/master/packages/SequenceTranslator/CHANGELOG.md)
+#### SequenceTranslator
 
 * Redesigned the Markush enumerator: copy R-group lists, remove duplicates, name the result table and set defaults in package settings
 * Introduced a new oligo renderer with overhangs, Watson-Crick pairs and duplex auto-alignment
