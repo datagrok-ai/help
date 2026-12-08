@@ -27,7 +27,7 @@ A connection is optional. Without one, Datagrok authenticates with the instance 
 
   3. Fill the form with the region and credentials of the IAM user that has [PutLogEvents](https://docs.aws.amazon.com/AmazonCloudWatchLogs/latest/APIReference/API_PutLogEvents.html) permission.
 
-## To send logs to CloudWatch
+## To add a CloudWatch endpoint
 
 1. Go to **Browse** > **Platform** > **Health** > **Log settings**.
 2. In the **Endpoints** header, click **+**. A new endpoint appears.

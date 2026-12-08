@@ -148,8 +148,8 @@ For a new dashboard, enter a name and, optionally, a description.
 
 To save the dashboard to a [space](space.md), click the **Save to a space**
 (optional) field below the description and select a space. Type to search,
-or select a recently used space under **Recent**. The dashboard inherits the
-permissions of the selected space.
+or select a recently used space under **Recent**. Users who have access to the
+space get the same access to the dashboard.
 
 To create a new space, click **+** next to **Spaces**. To create a
 [nested space](space.md#spaces-hierarchy), hover over an existing space and
@@ -249,16 +249,18 @@ does not need access to the source when opened (a static dashboard).
 
 :::note
 
-Two kinds of tables can't be saved with Data sync:
+Data sync is available only for tables that Datagrok can recreate from their
+source:
 
-* A table opened from a local file on your computer: Datagrok has no way to open
-  that file again on its own. To sync such data, put the file on a file share and
-  open it from there. To keep the file on your computer, [connect its folder](../../../access/files/shares/local-folder.md)
-  as a file share. The dashboard then opens only while that computer is online.
-* A table made from another table that the project doesn't save, for example an
-  aggregation whose source table you closed. The **Save project** dialog turns
-  **Data sync** off for it and saves it as it is now. Hover over the switch to see
-  which source table is missing.
+* Tables opened from a query, a script, or a file on a file share.
+* Tables made from such tables, for example an aggregation, if the project also
+  saves the source table. If it doesn't, hover over the **Data sync** switch to
+  see which source table is missing.
+
+Other tables, such as a table opened from a local file on your computer, are
+saved with their current data. To sync data from a local file, put the file on
+a file share, or [connect its folder](../../../access/files/shares/local-folder.md)
+as a file share. The dashboard then opens only while that computer is online.
 
 :::
 

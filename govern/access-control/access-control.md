@@ -58,9 +58,7 @@ you may need to redeploy the platform to regain access.
 ### Login-password authentication
 
 Datagrok uses a username and password to authenticate users. Passwords are
-salted with random data and hashed with PBKDF2-HMAC-SHA256 (310,000 iterations),
-so they cannot be read from the system. A password stored with the older
-algorithm is re-hashed the next time its user logs in.
+salted and hashed, so they cannot be read from the system.
 
 After five failed password logins in a row, the account is locked for 15 minutes.
 An administrator sets both numbers in **Settings** > **Users and Sessions**:

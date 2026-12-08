@@ -205,17 +205,17 @@ appears as a tab alongside **Browse** (at the bottom of the left panel). You can
 stack, close, or switch between **Browse** and **Toolbox** as needed. Reopen
 both from the **Sidebar**.
 
-##### Show and hide Top Menu sections
+##### Show and hide menu ribbon sections
 
-The **Top Menu** is organized into sections, including menus like **Edit** or **ML** and icon panels like
-**Selection**. All sections and menu items are visible by default. To hide the ones you don't use, right-click
-the **Top Menu** and clear the corresponding checkboxes. You can hide entire sections, icon panels, or individual
-menu items, such as **Aggregate Rows...** in the **Data** menu.
+The menu ribbon at the top of a view is organized into sections: menus, such as **Edit** or **ML**, and icon
+panels, such as **Selection**. All sections and menu items are visible by default. To hide the ones you don't
+use, right-click the menu ribbon and clear the corresponding checkboxes. You can hide entire menus, icon
+panels, or individual menu items, such as **Aggregate Rows...** in the **Data** menu.
 
-![Show and hide Top Menu sections](img/ribbon-sections.gif)
+![Show and hide menu ribbon sections](img/ribbon-sections.gif)
 
 Datagrok saves your choice with your account and applies it to every view that
-has the section. To bring a section back, right-click the **Top Menu** and
+has the section. To bring a section back, right-click the menu ribbon and
 select it again. To restore all of them, select **Reset to defaults**.
 
 You can edit the same lists, with their items, on the **Settings** > **Ribbon** page. Administrators
