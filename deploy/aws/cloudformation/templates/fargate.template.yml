@@ -307,15 +307,6 @@ Resources:
       ManagedPolicyArns:
         - Ref: DatagrokECSPolicy
     Type: AWS::IAM::Role
-  DatagrokCloudMap:
-    Properties:
-      Description:
-        Fn::Sub: "${AWS::StackName} Service Map for Datagrok"
-      Name:
-        Fn::Sub: ${AWS::StackName}.datagrok.${AWS::Region}.cm.internal
-      Vpc:
-        Ref: DatagrokVPC
-    Type: AWS::ServiceDiscovery::PrivateDnsNamespace
   DatagrokInsightsLogGroup:
     Type: AWS::Logs::LogGroup
     UpdateReplacePolicy: Delete
@@ -409,11 +400,8 @@ Resources:
       PlatformVersion: 1.4.0
       PropagateTags: SERVICE
       SchedulingStrategy: REPLICA
-      ServiceRegistries:
-        - RegistryArn:
-            Fn::GetAtt:
-              - DatagrokServiceDiscoveryEntry
-              - Arn
+      # Kept empty on purpose: without it an updated stack stays registered in the removed Cloud Map namespace
+      ServiceRegistries: [ ]
       Tags:
         - Key: datagrok.component
           Value: datagrok
@@ -422,21 +410,6 @@ Resources:
       TaskDefinition:
         Ref: DatagrokTaskDefinition
     Type: AWS::ECS::Service
-  DatagrokServiceDiscoveryEntry:
-    Properties:
-      Description:
-        Fn::Sub: "${AWS::StackName} Datagrok datagrok service discovery entry in Cloud Map"
-      DnsConfig:
-        DnsRecords:
-          - TTL: 60
-            Type: A
-        RoutingPolicy: MULTIVALUE
-      HealthCheckCustomConfig:
-        FailureThreshold: 1
-      Name: datagrok
-      NamespaceId:
-        Ref: DatagrokCloudMap
-    Type: AWS::ServiceDiscovery::Service
   DatagrokTCP8080IntListener:
     Properties:
       DefaultActions:
@@ -502,11 +475,8 @@ Resources:
       PlatformVersion: 1.4.0
       PropagateTags: SERVICE
       SchedulingStrategy: REPLICA
-      ServiceRegistries:
-        - RegistryArn:
-            Fn::GetAtt:
-              - GrokConnectServiceDiscoveryEntry
-              - Arn
+      # Kept empty on purpose: without it an updated stack stays registered in the removed Cloud Map namespace
+      ServiceRegistries: [ ]
       Tags:
         - Key: datagrok.component
           Value: datagrok
@@ -515,28 +485,11 @@ Resources:
       TaskDefinition:
         Ref: GrokConnectTaskDefinition
     Type: AWS::ECS::Service
-  GrokConnectServiceDiscoveryEntry:
-    Properties:
-      Description:
-        Fn::Sub: "${AWS::StackName} Datagrok grok_connect service discovery entry in Cloud Map"
-      DnsConfig:
-        DnsRecords:
-          - TTL: 60
-            Type: A
-        RoutingPolicy: MULTIVALUE
-      HealthCheckCustomConfig:
-        FailureThreshold: 1
-      Name: grok_connect
-      NamespaceId:
-        Ref: DatagrokCloudMap
-    Type: AWS::ServiceDiscovery::Service
   GrokConnectTaskDefinition:
     Properties:
       ContainerDefinitions:
         - Command:
             - Fn::Sub: "${AWS::Region}.compute.internal"
-            - Fn::Sub: ${AWS::StackName}.datagrok.${AWS::Region}.lb.internal
-            - Fn::Sub: ${AWS::StackName}.datagrok.${AWS::Region}.cm.internal
           Essential: false
           Image:
             Fn::Sub:
@@ -672,11 +625,8 @@ Resources:
       PlatformVersion: 1.4.0
       PropagateTags: SERVICE
       SchedulingStrategy: REPLICA
-      ServiceRegistries:
-        - RegistryArn:
-            Fn::GetAtt:
-              - GrokPipeServiceDiscoveryEntry
-              - Arn
+      # Kept empty on purpose: without it an updated stack stays registered in the removed Cloud Map namespace
+      ServiceRegistries: [ ]
       Tags:
         - Key: datagrok.component
           Value: datagrok
@@ -685,28 +635,11 @@ Resources:
       TaskDefinition:
         Ref: GrokPipeTaskDefinition
     Type: AWS::ECS::Service
-  GrokPipeServiceDiscoveryEntry:
-    Properties:
-      Description:
-        Fn::Sub: "${AWS::StackName} Datagrok grok_pipe service discovery entry in Cloud Map"
-      DnsConfig:
-        DnsRecords:
-          - TTL: 60
-            Type: A
-        RoutingPolicy: MULTIVALUE
-      HealthCheckCustomConfig:
-        FailureThreshold: 1
-      Name: grok_pipe
-      NamespaceId:
-        Ref: DatagrokCloudMap
-    Type: AWS::ServiceDiscovery::Service
   GrokPipeTaskDefinition:
     Properties:
       ContainerDefinitions:
         - Command:
             - Fn::Sub: "${AWS::Region}.compute.internal"
-            - Fn::Sub: ${AWS::StackName}.datagrok.${AWS::Region}.lb.internal
-            - Fn::Sub: ${AWS::StackName}.datagrok.${AWS::Region}.cm.internal
           Essential: false
           Image:
             Fn::Sub:
@@ -844,11 +777,8 @@ Resources:
       PlatformVersion: 1.4.0
       PropagateTags: SERVICE
       SchedulingStrategy: REPLICA
-      ServiceRegistries:
-        - RegistryArn:
-            Fn::GetAtt:
-              - RabbitmqServiceDiscoveryEntry
-              - Arn
+      # Kept empty on purpose: without it an updated stack stays registered in the removed Cloud Map namespace
+      ServiceRegistries: [ ]
       Tags:
         - Key: datagrok.component
           Value: datagrok
@@ -857,28 +787,11 @@ Resources:
       TaskDefinition:
         Ref: RabbitmqTaskDefinition
     Type: AWS::ECS::Service
-  RabbitmqServiceDiscoveryEntry:
-    Properties:
-      Description:
-        Fn::Sub: "${AWS::StackName} Datagrok rabbitmq service discovery entry in Cloud Map"
-      DnsConfig:
-        DnsRecords:
-          - TTL: 60
-            Type: A
-        RoutingPolicy: MULTIVALUE
-      HealthCheckCustomConfig:
-        FailureThreshold: 1
-      Name: rabbitmq
-      NamespaceId:
-        Ref: DatagrokCloudMap
-    Type: AWS::ServiceDiscovery::Service
   RabbitmqTaskDefinition:
     Properties:
       ContainerDefinitions:
         - Command:
             - Fn::Sub: "${AWS::Region}.compute.internal"
-            - Fn::Sub: ${AWS::StackName}.datagrok.${AWS::Region}.lb.internal
-            - Fn::Sub: ${AWS::StackName}.datagrok.${AWS::Region}.cm.internal
           Essential: false
           Image:
             Fn::Sub:
@@ -1059,8 +972,6 @@ Resources:
       ContainerDefinitions:
         - Command:
             - Fn::Sub: "${AWS::Region}.compute.internal"
-            - Fn::Sub: ${AWS::StackName}.datagrok.${AWS::Region}.lb.internal
-            - Fn::Sub: ${AWS::StackName}.datagrok.${AWS::Region}.cm.internal
           Essential: false
           Image:
             Fn::Sub:
@@ -1159,15 +1070,15 @@ Resources:
                         - secret:
                             Ref: DatagrokAdminPassword
                     amqpHost:
-                      Fn::Sub: "rabbit.${AWS::StackName}.datagrok.${AWS::Region}.lb.internal"
+                      Fn::Sub: "${RabbitmqNLB.DNSName}"
                     grokConnectHost:
-                      Fn::Sub: "grok_connect.${AWS::StackName}.datagrok.${AWS::Region}.lb.internal"
+                      Fn::Sub: "${DatagrokLoadBalancerInt.DNSName}"
                     grokSpawnerHost:
-                      Fn::Sub: "grok_spawner.${AWS::StackName}.datagrok.${AWS::Region}.lb.internal"
+                      Fn::Sub: "${DatagrokLoadBalancerInt.DNSName}"
                     registryProxyHost:
-                      Fn::Sub: "grok_registry_proxy.${AWS::StackName}.datagrok.${AWS::Region}.lb.internal"
+                      Fn::Sub: "${DatagrokLoadBalancerInt.DNSName}"
                     pipeHost:
-                      Fn::Sub: "pipe.${AWS::StackName}.datagrok.${AWS::Region}.lb.internal"
+                      Fn::Sub: "${DatagrokLoadBalancerInt.DNSName}"
                     amqpPassword:
                       Fn::Sub:
                         - "{{resolve:secretsmanager:${secret}:SecretString:password}}"
@@ -1283,95 +1194,6 @@ Resources:
     UpdateReplacePolicy: Delete
     DeletionPolicy: Delete
     Type: AWS::Logs::LogGroup
-  DatagrokPrivateDNSZone:
-    Type: AWS::Route53::HostedZone
-    Properties:
-      HostedZoneConfig:
-        Comment:
-          Fn::Sub: "${AWS::StackName} Private Datagrok Zone for internal routing"
-      Name:
-        Fn::Sub: ${AWS::StackName}.datagrok.${AWS::Region}.lb.internal.
-      VPCs:
-        - VPCId:
-            Ref: DatagrokVPC
-          VPCRegion:
-            Ref: AWS::Region
-  DatagrokPrivateDNS:
-    Type: AWS::Route53::RecordSet
-    Properties:
-      HostedZoneId:
-        Ref: DatagrokPrivateDNSZone
-      Comment:
-        Fn::Sub: "${AWS::StackName} Private Datagrok DNS for internal routing"
-      Name:
-        Fn::Sub: datagrok.${AWS::StackName}.datagrok.${AWS::Region}.lb.internal.
-      Type: A
-      AliasTarget:
-        HostedZoneId:
-          Fn::GetAtt:
-            - DatagrokLoadBalancerInt
-            - CanonicalHostedZoneID
-        DNSName:
-          Fn::GetAtt:
-            - DatagrokLoadBalancerInt
-            - DNSName
-  GrokConnectPrivateDNS:
-    Type: AWS::Route53::RecordSet
-    Properties:
-      HostedZoneId:
-        Ref: DatagrokPrivateDNSZone
-      Comment:
-        Fn::Sub: "${AWS::StackName} Private Datagrok grok connect DNS for internal routing"
-      Name:
-        Fn::Sub: grok_connect.${AWS::StackName}.datagrok.${AWS::Region}.lb.internal.
-      Type: A
-      AliasTarget:
-        HostedZoneId:
-          Fn::GetAtt:
-            - DatagrokLoadBalancerInt
-            - CanonicalHostedZoneID
-        DNSName:
-          Fn::GetAtt:
-            - DatagrokLoadBalancerInt
-            - DNSName
-  GrokPipePrivateDNS:
-    Type: AWS::Route53::RecordSet
-    Properties:
-      HostedZoneId:
-        Ref: DatagrokPrivateDNSZone
-      Comment:
-        Fn::Sub: "${AWS::StackName} Private Datagrok grok pipe DNS for internal routing"
-      Name:
-        Fn::Sub: pipe.${AWS::StackName}.datagrok.${AWS::Region}.lb.internal.
-      Type: A
-      AliasTarget:
-        HostedZoneId:
-          Fn::GetAtt:
-            - DatagrokLoadBalancerInt
-            - CanonicalHostedZoneID
-        DNSName:
-          Fn::GetAtt:
-            - DatagrokLoadBalancerInt
-            - DNSName
-  RabbitmqPrivateDNS:
-    Type: AWS::Route53::RecordSet
-    Properties:
-      HostedZoneId:
-        Ref: DatagrokPrivateDNSZone
-      Comment:
-        Fn::Sub: "${AWS::StackName} Private Datagrok grok pipe DNS for internal routing"
-      Name:
-        Fn::Sub: rabbit.${AWS::StackName}.datagrok.${AWS::Region}.lb.internal.
-      Type: A
-      AliasTarget:
-        HostedZoneId:
-          Fn::GetAtt:
-            - RabbitmqNLB
-            - CanonicalHostedZoneID
-        DNSName:
-          Fn::GetAtt:
-            - RabbitmqNLB
-            - DNSName
   GrokSpawnerPolicy:
     Type: AWS::IAM::ManagedPolicy
     Properties:
@@ -1642,11 +1464,8 @@ Resources:
       PlatformVersion: 1.4.0
       PropagateTags: SERVICE
       SchedulingStrategy: REPLICA
-      ServiceRegistries:
-        - RegistryArn:
-            Fn::GetAtt:
-              - GrokSpawnerServiceDiscoveryEntry
-              - Arn
+      # Kept empty on purpose: without it an updated stack stays registered in the removed Cloud Map namespace
+      ServiceRegistries: [ ]
       Tags:
         - Key: datagrok.component
           Value: datagrok
@@ -1655,28 +1474,11 @@ Resources:
       TaskDefinition:
         Ref: GrokSpawnerTaskDefinition
     Type: AWS::ECS::Service
-  GrokSpawnerServiceDiscoveryEntry:
-    Properties:
-      Description:
-        Fn::Sub: "${AWS::StackName} Datagrok grok_spawner service discovery entry in Cloud Map"
-      DnsConfig:
-        DnsRecords:
-          - TTL: 60
-            Type: A
-        RoutingPolicy: MULTIVALUE
-      HealthCheckCustomConfig:
-        FailureThreshold: 1
-      Name: grok_spawner
-      NamespaceId:
-        Ref: DatagrokCloudMap
-    Type: AWS::ServiceDiscovery::Service
   GrokSpawnerTaskDefinition:
     Properties:
       ContainerDefinitions:
         - Command:
             - Fn::Sub: "${AWS::Region}.compute.internal"
-            - Fn::Sub: ${AWS::StackName}.datagrok.${AWS::Region}.lb.internal
-            - Fn::Sub: ${AWS::StackName}.datagrok.${AWS::Region}.cm.internal
           Essential: false
           Image:
             Fn::Sub:
@@ -1739,7 +1541,7 @@ Resources:
                       Ref: DatagrokSecurityGroup
             - Name: "GROK_SPAWNER_REGISTRY__URL"
               Value:
-                Fn::Sub: "grok_registry_proxy.${AWS::StackName}.datagrok.${AWS::Region}.lb.internal:5000"
+                Fn::Sub: "${DatagrokLoadBalancerInt.DNSName}:5000"
             - Name: "GROK_SPAWNER_DATAGROK_ECS__LOG_GROUP"
               Value:
                 Fn::Sub:
@@ -1815,25 +1617,6 @@ Resources:
           - GrokSpawnerTaskRole
           - Arn
     Type: AWS::ECS::TaskDefinition
-  GrokSpawnerPrivateDNS:
-    Type: AWS::Route53::RecordSet
-    Properties:
-      HostedZoneId:
-        Ref: DatagrokPrivateDNSZone
-      Comment:
-        Fn::Sub: "${AWS::StackName} Private Datagrok grok spawner DNS for internal routing"
-      Name:
-        Fn::Sub: "grok_spawner.${AWS::StackName}.datagrok.${AWS::Region}.lb.internal."
-      Type: A
-      AliasTarget:
-        HostedZoneId:
-          Fn::GetAtt:
-            - DatagrokLoadBalancerInt
-            - CanonicalHostedZoneID
-        DNSName:
-          Fn::GetAtt:
-            - DatagrokLoadBalancerInt
-            - DNSName
   DatagrokTCP8000IntListener:
     Properties:
       DefaultActions:
@@ -1894,8 +1677,6 @@ Resources:
       ContainerDefinitions:
         - Command:
             - Fn::Sub: "${AWS::Region}.compute.internal"
-            - Fn::Sub: ${AWS::StackName}.datagrok.${AWS::Region}.lb.internal
-            - Fn::Sub: ${AWS::StackName}.datagrok.${AWS::Region}.cm.internal
           Essential: false
           Image:
             Fn::Sub:
@@ -1933,7 +1714,7 @@ Resources:
           Environment:
             - Name: "DATAGROK_URL"
               Value:
-                Fn::Sub: "http://datagrok.${AWS::StackName}.datagrok.${AWS::Region}.lb.internal:8080/api"
+                Fn::Sub: "http://${DatagrokLoadBalancerInt.DNSName}:8080/api"
             - Name: "REGISTRY_URL"
               Value:
                 Fn::Sub: "https://${AWS::AccountId}.dkr.ecr.${AWS::Region}.amazonaws.com"
@@ -2013,11 +1794,8 @@ Resources:
       PlatformVersion: 1.4.0
       PropagateTags: SERVICE
       SchedulingStrategy: REPLICA
-      ServiceRegistries:
-        - RegistryArn:
-            Fn::GetAtt:
-              - GrokRegistryProxyServiceDiscoveryEntry
-              - Arn
+      # Kept empty on purpose: without it an updated stack stays registered in the removed Cloud Map namespace
+      ServiceRegistries: [ ]
       Tags:
         - Key: datagrok.component
           Value: datagrok
@@ -2025,22 +1803,6 @@ Resources:
           Value: grok_registry_proxy
       TaskDefinition:
         Ref: GrokRegistryProxyTaskDefinition
-  GrokRegistryProxyServiceDiscoveryEntry:
-    Condition: RegistryProxyEnabled
-    Type: AWS::ServiceDiscovery::Service
-    Properties:
-      Description:
-        Fn::Sub: "${AWS::StackName} Datagrok grok_registry_proxy service discovery entry in Cloud Map"
-      DnsConfig:
-        DnsRecords:
-          - TTL: 60
-            Type: A
-        RoutingPolicy: MULTIVALUE
-      HealthCheckCustomConfig:
-        FailureThreshold: 1
-      Name: grok_registry_proxy
-      NamespaceId:
-        Ref: DatagrokCloudMap
   DatagrokTCP5000IntListener:
     Condition: RegistryProxyEnabled
     Type: AWS::ElasticLoadBalancingV2::Listener
@@ -2075,26 +1837,6 @@ Resources:
       Matcher:
         HttpCode: 200
       UnhealthyThresholdCount: 3
-  GrokRegistryProxyPrivateDNS:
-    Condition: RegistryProxyEnabled
-    Type: AWS::Route53::RecordSet
-    Properties:
-      HostedZoneId:
-        Ref: DatagrokPrivateDNSZone
-      Comment:
-        Fn::Sub: "${AWS::StackName} Private Datagrok registry proxy DNS for internal routing"
-      Name:
-        Fn::Sub: "grok_registry_proxy.${AWS::StackName}.datagrok.${AWS::Region}.lb.internal."
-      Type: A
-      AliasTarget:
-        HostedZoneId:
-          Fn::GetAtt:
-            - DatagrokLoadBalancerInt
-            - CanonicalHostedZoneID
-        DNSName:
-          Fn::GetAtt:
-            - DatagrokLoadBalancerInt
-            - DNSName
   GpuInstanceRole:
     Condition: GpuRequired
     Type: AWS::IAM::Role
