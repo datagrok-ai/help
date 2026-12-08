@@ -53,7 +53,7 @@ The Datagrok 1.28.0 release introduces a new AI assistant, a visual pipeline edi
 ### Main updates
 
 * **Grokky AI assistant** understands your current view and works with your choice of model provider: Anthropic, OpenAI, OpenRouter, Azure, AWS Bedrock, Databricks, or a custom endpoint. For details, see [Grokky](../../explore/ai/grokky.md)
-* Introducing the **Flow** app, a new visual editor for building and running data pipelines by connecting platform functions, queries, files, and viewers on a canvas (**Browse** > **Apps** > **Flow**).
+* Introducing the **Flow** app, a new visual editor for building and running data pipelines by connecting platform functions, queries, files, and viewers on a canvas (**Browse** > **Apps** > **Flow**). For details, see [Flow](https://github.com/datagrok-ai/public/tree/master/packages/Flow#readme)
 * **Crux chemistry engine** powers substructure and similarity search, molecule rendering, and chemical reactions across Chem, Bio, and MolTrack. It also provides the new default molecule sketcher.
 * **Domains** let you store and manage structured business data, such as plates, studies, compounds, and inventory, directly in Datagrok without a separate database. Browse, search, filter, edit, and share domain data with fine-grained permissions, track changes, and audit activity. For details, see [Domains](../../govern/catalog/domains.md) and, for developers, [Domain schemas](../../develop/how-to/db/domain-schemas.md).
 * **Custom category order in viewers**: order categories by another column with an aggregation, by a chemical property such as molecular weight, or manually, without changing the column's own order. For details, see [Category order](../../visualize/table-view-1.md#category-order)
@@ -420,7 +420,7 @@ The Datagrok 1.28.0 release introduces a new AI assistant, a visual pipeline edi
 
 * Docking results now include ProLIF interactions, and the docking viewer can be saved in layouts
 
-#### Flow
+#### [Flow](https://github.com/datagrok-ai/public/tree/master/packages/Flow/CHANGELOG.md)
 
 * Introduced Flow, a visual editor for building data pipelines from platform functions, queries, files and viewers
 * Introduced autorun that re-runs only the steps affected by a change, plus breakpoints and validation
@@ -831,7 +831,7 @@ For details, see [Filters updates](https://community.datagrok.ai/t/filters-updat
 
 ### Packages
 
-#### [Bio](https://github.com/datagrok-ai/public/tree/master/packages/Bio)
+#### Bio
 
 * Antibodies: Introduced support for numbering schemes, highlighting, alignment, liabilities detection, and region extraction
 * Monomer collections view with improved handling of R groups
@@ -840,7 +840,7 @@ For details, see [Filters updates](https://community.datagrok.ai/t/filters-updat
 * Custom notation provider support with HELM workflow
 * CHEMS and SMILES support in HELM
 
-#### [Chem](https://github.com/datagrok-ai/public/tree/master/packages/Chem)
+#### Chem
 
 * **[MPO](https://datagrok.ai/help/datagrok/solutions/domains/chem/#multiparameter-optimization)** :
   * Implemented profile management: added ability to create, clone, delete, import, and export profiles
@@ -917,7 +917,7 @@ For details, see [Grid updates](https://community.datagrok.ai/t/visualization-re
 * MultiCurveViewer: Added `legendColumnName` property
 * 4PL dose-response: Added 4PL dose-response curve fitting function
 
-#### [Peptides](https://github.com/datagrok-ai/public/tree/master/packages/Peptides)
+#### Peptides
 
 * Introduced the sequence mutation cliffs viewer with support for current row tracking
 * Enabled full filter reactivity for all panels, tooltips, aggregations, and viewers
@@ -937,7 +937,7 @@ For details, see [Grid updates](https://community.datagrok.ai/t/visualization-re
    * Introduced horizontal zooming of dendrogram with mouse wheel and pinch gesture
 * Fixed: Grid interactivity issues, including disappearing grid slider
 
-#### [HitTriage](https://github.com/datagrok-ai/public/tree/master/packages/HitTriage)
+#### HitTriage
 
 * Added global V-id system and molecule tracking across multiple campaigns
 * Improved support for collaboration with automatic signaling of changes in campaigns between multiple users, see [release post](https://community.datagrok.ai/t/plugin-releases/775/146?u=oahadzhanian.datagrok.ai) for visual
@@ -1068,7 +1068,7 @@ Fixed:
 
 ### Packages
 
-#### [Bio](https://github.com/datagrok-ai/public/tree/master/packages/Bio/CHANGELOG.md)
+#### Bio
 
 * [MSA Header Enhancements](https://community.datagrok.ai/t/plugin-releases/775/122):
   * Added header tracks: Conservation and WebLogo
@@ -1081,7 +1081,7 @@ Fixed:
 * Performance Improvements:
   *  Added faster methods for retrieving monomers at specified positions
 
-#### [Chem](https://github.com/datagrok-ai/public/tree/master/packages/Chem/CHANGELOG.md)
+#### Chem
 
 * [#3302](https://github.com/datagrok-ai/public/issues/3302): Multiple scaffold trees: Added the ability to apply scaffold tree colors to scatterplot
 * [#3365](https://github.com/datagrok-ai/public/issues/3365): Scaffold Tree: Added Description field to viewer
@@ -1149,7 +1149,7 @@ Browse UX: Site markup, UI API, and CSS styles have been updated. If your packag
 
 ### Packages
 
-#### [Chem:](https://github.com/datagrok-ai/public/tree/master/packages/Chem/CHANGELOG.md)
+#### Chem:
 
 *  [#3273](https://github.com/datagrok-ai/public/issues/3273): Scaffold tree: Added the ability to apply scaffold tree colors to scatterplot or other viewers
 
@@ -1346,7 +1346,7 @@ The Datagrok 1.23.0 release includes stability and data access improvements
 
 * Plugin management improvements: Added package install logs to UI
 
-#### [Hit Triage:](https://github.com/datagrok-ai/public/tree/master/packages/HitTriage/CHANGELOG.md)
+#### Hit Triage:
 
 * Added ability to edit campaign stages once the campaign starts
 
@@ -1590,7 +1590,7 @@ Database migrations are irreversible in this version. You cannot roll back to an
     * XGBoost tools
     * Partial least sqaures regression
 
-### [Chem](https://github.com/datagrok-ai/public/blob/master/packages/Chem/CHANGELOG.md)
+### Chem
 * Fixes:
   * Chemical space: Reseting marker type to circles. 
   * Activity cliffs: Sets activity default column of date type. 
@@ -1740,7 +1740,7 @@ The Datagrok 1.20.0 release focuses on improving stability, performance, and usa
   * GROK-15324: Widgets: Recent projects: context menu fixing. 
   * [#2924](https://github.com/datagrok-ai/public/issues/2924): Curves: connectDots doesn't work if fit is turned off. 
 
-### [Bio](https://github.com/datagrok-ai/public/blob/master/packages/Bio/CHANGELOG.md)
+### Bio
 * Helm:
   * GROK-15994: Color missing monomers. 
   * GROK-15995: Colors for libraries monomers. 
@@ -1751,7 +1751,7 @@ The Datagrok 1.20.0 release focuses on improving stability, performance, and usa
   * GROK-15798: Atomic Level fixing for units FASTA, UN alphabet.
   * GROK-15793: Calculate Identity, Similarity throw Index out of bounds.
 
-### [Chem](https://github.com/datagrok-ai/public/blob/master/packages/Chem/CHANGELOG.md)
+### Chem
 * Fixes:
   * GROK-15299: Functions can't be saved to a project with data sync. 
   * GROK-15790: Transform to smiles doesn't change units. 
@@ -1890,7 +1890,7 @@ The Datagrok 1.20.0 release focuses on improving stability, performance, and usa
  
 ### Enhancements in packages
  
-### [Bio](https://github.com/datagrok-ai/public/blob/master/packages/Bio/CHANGELOG.md)
+### Bio
 #### Improvements:
 * GROK-15039: Expose function for PolyTool lib creation.
 * GROK-15044: Add basic documentation for monomer lib file manager UI.
@@ -1905,7 +1905,7 @@ The Datagrok 1.20.0 release focuses on improving stability, performance, and usa
 * GROK-15176: An Error after pressing the Molecule on molfile(msa(Sequence)) column.
 * GROK-14914: Helm: Fix Properties panel of Context panel for sequences of MSA.
  
-### [Chem](https://github.com/datagrok-ai/public/blob/master/packages/Chem/CHANGELOG.md)
+### Chem
 #### Improvements:
 * GROK-15018: RGroup analysis improvements.
 * GROK-15508: MMPA | Generated \- show what cases are actually generated.
@@ -2481,12 +2481,12 @@ Datagrok 1.17 release focuses on stability, performance, and usability improveme
 
 ### Enhancements in packages
 
-* [Bio](https://github.com/datagrok-ai/public/blob/master/packages/Bio/CHANGELOG.md): ToAtomicLevel is available for non-linear HELM structures, enhancements for VdRegionsViewer and WebLogo, other improvements and bug fixes.
-* [Chem](https://github.com/datagrok-ai/public/blob/master/packages/Chem/CHANGELOG.md): Highlighting multiple substructures with different colors inside one molecule structure; filtering by superstructure, exact structure, and similarity score; scaffold tree integration with color-coded fragments and other enhancements.
+* Bio: ToAtomicLevel is available for non-linear HELM structures, enhancements for VdRegionsViewer and WebLogo, other improvements and bug fixes.
+* Chem: Highlighting multiple substructures with different colors inside one molecule structure; filtering by superstructure, exact structure, and similarity score; scaffold tree integration with color-coded fragments and other enhancements.
 * [Dendrogram](https://github.com/datagrok-ai/public/tree/master/packages/Dendrogram/CHANGELOG.md): hierarchical clustering for molecules, the ability to select all leaves from a certain node, a separate loader view to the dendrogram, the ability to switch distance calculation method for macromolecules (Hamming or Levenstein) in case of MSA, and other enhancements.
 * [PowerGrid](https://github.com/datagrok-ai/public/tree/master/packages/PowerGrid/CHANGELOG.md): new [smart forms](https://community.datagrok.ai/t/powergrid-smartform/774/1) - a special cell type that renders values from multiple columns in one cell; image rendering on double click on the image URL.
 * [Curves](https://github.com/datagrok-ai/public/tree/master/packages/Curves/CHANGELOG.md): aggregations for series statistics, **Context Pane** changes, improved curves demo application, and bug fixes.
-* [Peptides](https://github.com/datagrok-ai/public/blob/master/packages/Peptides/CHANGELOG.md): Select All and Deselect All functionality to all viewers, mean activity column for the Most Potent Residues viewer,  WebLogo to Selection table.
+* Peptides: Select All and Deselect All functionality to all viewers, mean activity column for the Most Potent Residues viewer,  WebLogo to Selection table.
 * [Charts](https://github.com/datagrok-ai/public/tree/master/packages/Charts/CHANGELOG.md): improvements for sunburst and surface plot.
 * [Tutorials](https://github.com/datagrok-ai/public/tree/master/packages/Tutorials/CHANGELOG.md): new chem tutorials on activity cliffs, R-group analysis, similarity and diversity search, substructure search and filtering.
 
@@ -2641,14 +2641,14 @@ Datagrok 1.16 release focuses on performance and usability improvements:
 
 ### Enhancements in packages
 
-* [Bio](https://github.com/datagrok-ai/public/blob/master/packages/Bio/CHANGELOG.md): separator support for **Sequence Space** and **Activity Cliffs**, Helm monomer type is usable for **MSA**, and other enhancements. 
+* Bio: separator support for **Sequence Space** and **Activity Cliffs**, Helm monomer type is usable for **MSA**, and other enhancements. 
 * [Charts](https://github.com/datagrok-ai/public/tree/master/packages/Charts/CHANGELOG.md): improvements for Timelines and Sunburst plot, Radar chart fixes.
-* [Chem](https://github.com/datagrok-ai/public/blob/master/packages/Chem/CHANGELOG.md): RDKit rendering for various databases (Chembl, ChemblAPI, PubChem, and DrugBank) when OCL is used, **Scaffold Tree** integration into the **Filters Panel**, and other improvements.
+* Chem: RDKit rendering for various databases (Chembl, ChemblAPI, PubChem, and DrugBank) when OCL is used, **Scaffold Tree** integration into the **Filters Panel**, and other improvements.
 * [Curves](https://github.com/datagrok-ai/public/tree/master/packages/Curves/CHANGELOG.md): rendering for curves and confidence intervals, user-defined Javascript function support for running curves with caching, enhanced rendering in small cells, and more. 
 * [Demo](https://github.com/datagrok-ai/public/tree/master/packages/Demo/CHANGELOG.md): new Bioreactors, [heatmap](https://public.datagrok.ai/apps/Tutorials/Demo/Visualization/General/Heatmap) and [Chem](https://public.datagrok.ai/apps/Tutorials/Demo/Cheminformatics) demos.
 * [Dendrogram](https://github.com/datagrok-ai/public/tree/master/packages/Dendrogram/CHANGELOG.md): ability to select leaves from specific nodes, separate loader view, and ability to switch distance calculation methods for macromolecules, while also supporting the semType `macromolecules`.
-* [Helm](https://github.com/datagrok-ai/public/tree/master/packages/Helm/CHANGELOG.md): addressed issues.
-* [Peptides](https://github.com/datagrok-ai/public/blob/master/packages/Peptides/CHANGELOG.md):  **Invariant Map** now selects sequences instead of filtering.
+* Helm: addressed issues.
+* Peptides:  **Invariant Map** now selects sequences instead of filtering.
 * [PowerGrid](https://github.com/datagrok-ai/public/tree/master/packages/PowerGrid/CHANGELOG.md): structure editing support for pinned columns.
 * [Tutorials](https://github.com/datagrok-ai/public/tree/master/packages/Tutorials/CHANGELOG.md): new tutorials.
 
@@ -2833,7 +2833,7 @@ We've created the Bioreactors package for the simulation of the mechanism of [Co
 #### [BiostructureViewer](https://github.com/datagrok-ai/public/tree/master/packages/BiostructureViewer#readme)
 Now, when you click on a cell with a 3D molecule, we utilize the Biostructure viewer to display the structure in a separate viewer.
 
-#### [Bio](https://github.com/datagrok-ai/public/tree/master/packages/Bio#readme)
+#### Bio
 
 * We have structured the top menu by organizing the items into groups: SAR, Structure, Atomic level, and Search. 
 * Fixed GROK-13048: Activity cliffs identification for macromolecules.
@@ -2847,7 +2847,7 @@ Now, when you click on a cell with a 3D molecule, we utilize the Biostructure vi
   * Allowed to switch distance calculation method for macromolecules (Hamming or Levenstein) in case of MSA.
   * Enabled Dendrogram to work with semType macromolecules.
 
-#### [Peptides](https://github.com/datagrok-ai/public/tree/master/packages/Peptides#readme)
+#### Peptides
 
 * Fixed: 
     * GROK-12424: Logo Summary Table selection.
@@ -3074,14 +3074,14 @@ ApiSamples now includes new control demos and the "hide-empty-columns" script.--
 
 The package provides the functionality of two viewers  that enable the visualization of biological structures on the Datagrok platform.  For details, see [Biostructure Viewer](https://community.datagrok.ai/t/macromolecules-updates/661/14)
 
-#### [Bio](https://github.com/datagrok-ai/public/tree/master/packages/Bio#readme)
+#### Bio
 
 * Renamed the dialogs and the items in **Top Menu** > **Bio**.
 * Fixed:
   * 'NullError: method not found: 'Q' on null' error when running Sequence Activity Cliffs
   * The aggressiveness of the Macromolecule detector was reduced.
 
-#### [Helm](https://github.com/datagrok-ai/public/tree/master/packages/Helm#readme)
+#### Helm
 
 * Fixed:
   * `Neither peptide, nor nucleotide` error when calling **Helm Web Editor**
@@ -3133,7 +3133,7 @@ The package provides the functionality of two viewers  that enable the visualiza
 
 The dendrogram viewer now uses standard default colors.
 
-#### [Peptides](https://github.com/datagrok-ai/public/tree/master/packages/Peptides#readme)
+#### Peptides
 
 We've significantly improved the Peptides package, including a new feature integrating with dendrograms. For more information, see [Peptides updates](https://community.datagrok.ai/t/macromolecules-updates/661/13).
 
@@ -3814,8 +3814,7 @@ We've added new **Scaffold Tree** visualization that organizes molecular data se
 hierarchy based on their scaffolds. For details, see [Scaffold tree](../../datagrok/solutions/domains/chem/chem.md#scaffold-tree-analysis).
 
 * Improvements:
-  * Added the package property to [set the default **Sketcher
-    **](https://github.com/datagrok-ai/public/tree/master/packages/Chem#sketcher) so that users won't have to switch on
+  * Added the package property to set the default **Sketcher** so that users won't have to switch on
     the first use manually.
   * Changed the result output for **Chem | Find MCS**. Now it returns a variable instead of a column.
   * Improved the handling of invalid molecules and empty inputs.
@@ -3853,7 +3852,7 @@ the GIS package. It shows geospatial data on a map as either markers or a heatma
 formats, like GEOJSON, TOPOJSON, KML, and KMZ. You can also add a map viewer to your custom table. To learn more,
 see [Map viewer](https://community.datagrok.ai/t/visualization-related-updates/521/27).
 
-#### [Peptides](https://github.com/datagrok-ai/public/tree/master/packages/Peptides#readme)
+#### Peptides
 
 This release introduces new features and capabilities, such as custom clustering and multiple views, as well as a
 slightly redesigned user interface and improved application stability. To learn more,
@@ -3864,7 +3863,7 @@ Improvement:
 * Added aggregated columns to the Monomer-Position viewer tooltips. This viewer is used
   in [Peptides SAR](../../datagrok/solutions/domains/bio/peptides-sar.md)
 
-#### [SequenceTranslator](https://github.com/datagrok-ai/public/tree/master/packages/SequenceTranslator#readme)
+#### SequenceTranslator
 
 * Improvements:
   * Added adaptive input fields for chains. They resize automatically upon adding longer sequences.
