@@ -228,11 +228,12 @@ Datagrok also warns you before closing a table that other open tables depend on,
 
 ## Data sync
 
-Tables created from queries, scripts, or files on a file share have a
-_creation script_ that records how the table was created and what was done
-to it afterwards. You can see it in the **Save project** dialog under
-**CREATION SCRIPT**. With the edit privilege, you can view and edit the
-script in the **Context Panel** > **Advanced** > **Creation scripts**.
+Tables created by functions that return dataframes, such as queries and
+scripts, or opened from files on a file share have a _creation script_ that
+records how the table was created and what was done to it afterwards. You can
+see it in the **Save project** dialog under **CREATION SCRIPT**. With the edit
+privilege, you can view and edit the script in the **Context Panel** >
+**Advanced** > **Creation scripts**.
 
 :::note
 
@@ -252,7 +253,10 @@ does not need access to the source when opened (a static dashboard).
 Data sync is available only for tables that Datagrok can recreate from their
 source:
 
-* Tables opened from a query, a script, or a file on a file share.
+* Tables returned by functions, including queries and scripts, that produce
+  dataframes. This also includes functions and scripts that return multiple
+  dataframes.
+* Tables opened from files on a file share.
 * Tables made from such tables, for example an aggregation, if the project also
   saves the source table. If it doesn't, hover over the **Data sync** switch to
   see which source table is missing.
