@@ -845,7 +845,6 @@ or press Alt+C.
 | Show Current Cell Outline | boolean |  |
 | Color Coding | gridcolorcodingtype | Color-coding that applies to all columns. Additionally, each column can be individually color-coded. |
 | Default Cell Font | string |  |
-| Max Font Size | number |  |
 | Col Header Font | string |  |
 | Col Labels Orientation | textorientation | Orientation of the column header text. In spreadsheet mode, it defaults to horizontal no matter how small the columns are. In heat map mode, it depends on whether the text can fit in the area. |
 | Allow Col Header Resizing | boolean | Resizing column header by dragging the border between the header and the first row |
