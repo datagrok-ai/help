@@ -228,6 +228,11 @@ Datagrok doesn't start when a migration fails. See
 * `migrate-dry-run` - Prints the pending database migrations, with the text of the SQL ones, and exits.
   Changes nothing.
 
+## Datlas VM options
+
+To pass flags to the Dart VM that runs Datlas, set `GROK_DART_VM_OPTIONS` to them, separated by spaces. The
+VM ignores `DART_VM_OPTIONS`.
+
 ## Settings 
 
 You can set Datargok server settings as a part of `GROK_PARAMETERS`. Get the template JSON in `/settings` view using `{}` button near the server settings section.

@@ -37,6 +37,9 @@ General:
 
 Categorical filter displays a list of unique column values with checkboxes, allowing you to include or exclude specific categories.
 
+When a column has only one value, its filter shows as a compact row with the column name and the value,
+grouped with other such rows below the filter cards.
+
 ### Search
 
 Each categorical filter group has a search field for filtered values. Click the Search icon to the right of the filter
@@ -261,6 +264,9 @@ Combined boolean filter (or Flags filter) combines multiple boolean filters into
 Multi-value filter lets you filter columns containing cells with multiple values,
 treating each value as an individual filter option. Each value in the filter has two checkboxes, allowing you to include or exclude rows that contain it.
 The AND/OR toggle controls how selected values are combined within the filter. 
+
+To find a value in a long list, click the **Search** icon and type a part of the value. The search
+narrows the list. It doesn't change the filter.
 
 Add the filter from the **Filter Panel** hamburger menu: **Add Filter > Multi Value...**.
 Once added, the multi-value filter uses the `.multiValueSeparator` [column tag](#column-tags)

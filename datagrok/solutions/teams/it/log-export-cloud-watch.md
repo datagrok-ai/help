@@ -1,16 +1,16 @@
 ---
 title: "Export logs to Amazon CloudWatch"
-description: Configure Log sync to send Datagrok logs to Amazon CloudWatch, Google Cloud Logging, or any OpenTelemetry (OTLP) collector.
+description: Configure log endpoints and log groups to send Datagrok logs to Amazon CloudWatch, Google Cloud Logging, or any OpenTelemetry (OTLP) collector.
 keywords:
   - cloudwatch logging
-  - log sync
+  - log groups
   - aws log groups
   - opentelemetry
   - centralized logging
 ---
 
-Datagrok can send logs to [Amazon CloudWatch](https://aws.amazon.com/cloudwatch/) through **Log sync**. The same
-settings also send logs to Google Cloud Logging or to any OpenTelemetry (OTLP) collector.
+Datagrok can send logs to [Amazon CloudWatch](https://aws.amazon.com/cloudwatch/) through an endpoint in the log
+settings. The same settings also send logs to Google Cloud Logging or to any OpenTelemetry (OTLP) collector.
 
 Datagrok sends events to each destination as they are posted. Events don't need to be saved to the database first.
 
@@ -27,31 +27,31 @@ A connection is optional. Without one, Datagrok authenticates with the instance 
 
   3. Fill the form with the region and credentials of the IAM user that has [PutLogEvents](https://docs.aws.amazon.com/AmazonCloudWatchLogs/latest/APIReference/API_PutLogEvents.html) permission.
 
-## To configure **Log sync**
+## To add a CloudWatch endpoint
 
-1. Go to **Settings** > **Logger** and expand **Log sync**.
-2. Click **Add new sync block**. A new destination appears.
-3. Set **Cloud** to **Amazon CloudWatch**, then fill in **Log Group** and **Stream**.
-4. Select the **Levels** to sync. Optionally, narrow the events with **Event type** and **Params**, and set **Batch Size** and **Format**.
-5. Optionally, choose a **Connection**.
-6. Click **Save and apply**.
+1. Go to **Browse** > **Platform** > **Health** > **Log settings**.
+2. In the **Endpoints** header, click **+**. A new endpoint appears.
+3. Set **Cloud** to **Amazon CloudWatch**, then fill in **Log Group** and **Stream**. Optionally, give the endpoint a
+   **Name** and choose a **Connection**.
+4. Under **Log groups**, open the group whose records you want to send, for example **Errors and warnings**, or
+   click **+** in the header for a new group. In **Save to**, tick the endpoint.
+5. Click **Save**.
 
-![Adding a CloudWatch destination in Log sync](./log-export-cw.gif "Export logs to CloudWatch")
+![Adding a CloudWatch endpoint in Log settings](./log-export-cw.gif "Export logs to CloudWatch")
 
-You can add several destinations to send different levels to different log groups, streams, or clouds.
+To send different records to different CloudWatch log groups, streams, or clouds, add an endpoint for each and tick
+each one in its own log group. A group picks its records by **Levels**, **Who**, and an optional **Filter**.
 For **Google Cloud Logging**, set **Log Name** and a connection. For **OpenTelemetry (OTLP)**, set **Endpoint** and **Auth**.
-OpenTelemetry destinations also receive alert and heartbeat records regardless of the selected levels, unless you turn
-off **Alerts**. For every setting, see [Export logs](../../../../govern/audit/audit.md#export-logs).
-
-Only posted levels can be synced. **Log settings** on the same page control what is posted. They apply per user or group
-and offer the **Standard**, **Verbose**, and **Custom** presets.
+To send alert records and the heartbeat, add a group of kind **Alerts** and tick the endpoint in its **Save to**.
+For every setting, see [Export logs](../../../../govern/audit/audit.md#export-logs).
 
 :::note
 
-On a platform-managed instance, the **Log sync** section is hidden. The deployment owns the destinations.
+On a platform-managed instance, the **Endpoints** section is hidden. The deployment owns the destinations.
 
 :::
 
-## To disable log sending
+## To stop sending logs
 
-To pause a destination without deleting it, turn off **Enabled** in its block. To delete it, click **Remove this destination**.
+To pause an endpoint without deleting it, turn off **Enabled** in its block. To delete it, click the trash icon
+(**Delete this endpoint**). To stop one group from sending, untick the endpoint in its **Save to**.

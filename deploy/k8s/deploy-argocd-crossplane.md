@@ -521,11 +521,11 @@ Every role that collects has three sources:
 | Probe (`datagrok-probe`) | The state of each service from `/api/admin/health`, the response time, the certificate expiry, the age of the signing key, and a real sign-in when you give it an account |
 | RDS exporter ([YACE](https://github.com/prometheus-community/yet-another-cloudwatch-exporter)) | Every CloudWatch metric of the environment's RDS instance, about 45. The exporter finds the instance by the `Service=Datagrok` and `Environment=<env>` tags that the composition sets, and reads CloudWatch through the `datagrok-<env>-cloudwatch-exporter` IAM role |
 
-After the first sync, point Datagrok at the collector. Open **Settings** > **Logger**, add a
-**Log sync** destination of type **OpenTelemetry (OTLP)** with the endpoint
-`http://datagrok-otel.monitoring.svc:4318/v1/logs`. Datagrok sends its problems and the heartbeat
-to it whatever levels you select. Select the error, audit, and usage levels to count errors and
-reports as well. Without the destination the probe and the RDS metrics still work, and the problems
+After the first sync, point Datagrok at the collector. Open **Browse** > **Platform** > **Health** >
+**Log settings**, add an endpoint with **Cloud** set to **OpenTelemetry (OTLP)** and the endpoint
+`http://datagrok-otel.monitoring.svc:4318/v1/logs`. To send problems and the heartbeat, add a log group of
+kind **Alerts** and tick the endpoint in its **Save to**. To count errors and reports as well, tick it
+in the **Audit export**, **Usage** and **Errors and warnings** groups too. Without the endpoint the probe and the RDS metrics still work, and the problems
 Datagrok detects don't reach Prometheus.
 
 The same labels identify an instance everywhere, so one set of rules and dashboards serves one

@@ -35,7 +35,7 @@ Local settings are under **Local**, and server settings are under **Server**.
 |                        | **Error reporting**: where user error reports go, and whether errors are reported automatically               | [Feedback](../bug-reports.md#configuring-error-reporting-system)         |
 |                        | **Garbage Collector** and **Maintenance**: data retention and the nightly cleanup window                        | [Data retention](#data-retention)                                        |
 | **Users and Sessions** | Sign-up and sign-in rules, LDAP, OpenID, SAML, Google IAP, and group synchronization                           | [Configure authentication](../../deploy/complete-setup/configure-auth.md) |
-| **Logger**             | Which events are logged for whom, and **Log sync** to Amazon CloudWatch, Google Cloud Logging, or OpenTelemetry | [Audit](../audit/audit.md), [Export logs](../../datagrok/solutions/teams/it/log-export-cloud-watch.md) |
+| **Logger**             | Opens **Browse** > **Platform** > **Health** > **Log settings**: which events are logged for whom, and where they are sent | [Audit](../audit/audit.md), [Export logs](../../datagrok/solutions/teams/it/log-export-cloud-watch.md) |
 | **Scripting**          | The script languages enabled on the instance                                                                   | [Scripting](../../compute/scripting/scripting.mdx)                       |
 | **Cache**              | Server-side and client-side caching of function results and files, on or off for the whole instance            | [Cache function results](../../develop/how-to/functions/cache-function-results.md) |
 | **Global Permissions** | What each group or role may do across the platform. Requires **Edit Global Permissions**                        | [Global permissions](access-control.md#global-permissions)               |
@@ -70,7 +70,7 @@ The cleanup starts on the **Maintenance** schedule (cron, UTC, default
 reports errors from the last run.
 
 If your policy requires keeping audit records longer than the database does,
-export them with **Log sync** and keep them in your log archive.
+[export them](../audit/audit.md#export-logs) to an endpoint and keep them in your log archive.
 
 ## Set settings in code
 

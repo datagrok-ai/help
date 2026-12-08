@@ -58,8 +58,11 @@ you may need to redeploy the platform to regain access.
 ### Login-password authentication
 
 Datagrok uses a username and password to authenticate users. Passwords are
-salted with random data and encrypted with the 1024xSHA-256 algorithm, ensuring
-they cannot be read from the system.
+salted and hashed, so they cannot be read from the system.
+
+After five failed password logins in a row, the account is locked for 15 minutes.
+An administrator sets both numbers in **Settings** > **Users and Sessions**:
+**Max Failed Logins** (`0` turns the lockout off) and **Lockout Minutes**.
 
 When a user logs in, the username and password pair is passed to the server. If
 the password hash matches the stored hash, a session token is generated. Every
@@ -209,6 +212,7 @@ Permission for admin actions:
 | **Edit Plugins Settings**    | Change Datagrok server-side settings                                   |
 | **Publish Package**          | Install a package or deploy with Datagrok tools                        |
 | **Delete Comments**          | Delete comments in any chat inside Datagrok                            |
+| **Import Comments**          | Import chat comments that keep their original author and posting time  |
 | **Admin System Connections** | Edit system data connections such as System:AppData or System:Datagrok |
 | **Admin Sticky Meta**        | Ability to set up Sticky Meta                                          |
 | **Admin Keys**               | Manage server cryptographic keys: create, rotate, move, revoke, delete |
@@ -216,6 +220,13 @@ Permission for admin actions:
 | **View Telemetry**           | Open **Health** > **Metrics** and **Logs**; read the server metrics and errors (Usage Analysis **Errors**), the timeline and events of another user's session (`/log/timeline`, `/log/user`), the cloud logs (`/log/cloud`) and the log archive (`/log/archive`) |
 | **Admin Sync**               | Manage cross-instance sync pairs and run entity sync                   |
 | **Admin Url Aliases**        | Create, re-point, and delete URL aliases                                |
+| **View Feedback**            | Read the feedback users submit                                         |
+| **Run Server Maintenance**   | Start the garbage collector and run SQL benchmarks on demand           |
+| **Post Vulnerability Reports** | Upload Docker image vulnerability scans as reports                   |
+| **Export Chats**             | Export every chat and its comments to server storage                   |
+| **Create Jira Tickets**      | Create Jira tickets from user reports                                  |
+| **Admin Cluster**            | Open **Browse** > **Platform** > **Dockers** > **Cluster**: view and manage cluster workloads, nodes, resources, scaling and placement |
+| **Edit Audit Logging**       | Switch off or change the audit log group in the log settings           |
 | **Create Repository**        | Register a new package repository                                      |
 | **Create Group**             | Create a new user group                                                |
 | **Create Role**              | Create a new user role                                                 |
@@ -234,6 +245,7 @@ Permissions to create entities:
 | **Create Dashboard**           | Create a new dashboard                        |
 | **Create Space**               | Create a new space                            |
 | **Create Domain Schema**       | Create a user-managed domain database schema  |
+| **Connect Local Folders**      | Connect a folder of your computer with `grok connect-folder` ([Folder on your computer](../../access/files/shares/local-folder.md)). The folder's agent runs in Docker on that computer and opens no inbound port |
 
 General permissions: 
 

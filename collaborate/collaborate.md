@@ -35,7 +35,7 @@ In Datagrok, any [entity](../datagrok/concepts/objects.md) can start a conversat
 * Drag and drop objects into chat to reference them
 * Use @mentions to bring in teammates
 
-Start a discussion in the **Context Panel** under the **Chat** pane. Conversations are saved and accessible later.
+Start a discussion in the **Context Panel** under the **Chats** pane. Conversations are saved and accessible later.
 
 ## Notifications
 

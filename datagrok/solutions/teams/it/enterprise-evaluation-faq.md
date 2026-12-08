@@ -91,7 +91,7 @@ features.
 
 Datagrok works with the monitoring tools you already use, in any cloud or on-premises:
 
-* **Logs and alerts.** **Log sync** pushes logs, audit events, alerts, and a heartbeat to
+* **Logs and alerts.** Log groups push logs, audit events, alerts, and a heartbeat to
   Amazon CloudWatch, Google Cloud Logging, or any OpenTelemetry (OTLP) collector. See
   [Export logs](../../../../govern/audit/audit.md#export-logs).
 * **Health checks.** The `/api/admin/health` endpoint reports the status of every service and needs

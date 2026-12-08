@@ -59,6 +59,8 @@ To connect to your file storage, follow these steps:
 This file share will only be available to you, until you 
 [share it](#file-sharing-and-access-control) with others users or groups.
 
+To make a folder on your computer a file share, see [Folder on your computer](shares/local-folder.md).
+
 ![File share connection parameters](img/add-a-file-share.gif)
 
 Some connection parameters have unique characteristics, and it's important to

@@ -54,7 +54,8 @@ To perform an action on a space, find it in the **Browse** tree and right-click 
 
 When you save an entity, you always save it to a space. All newly created
 entities are saved to your personal space, visible under **My stuff** on
-the **Browse** tree.
+the **Browse** tree. When you save a dashboard, you can pick its space right
+in the **Save project** dialog. See [Saving to a space](dashboard.md#saving-to-a-space).
 
 If you have the necessary privileges, you can move entities between spaces by
 dragging them to a different location in the **Browse** tree. Valid locations are highlighted with a dotted border. Moving entities

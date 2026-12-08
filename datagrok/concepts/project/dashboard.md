@@ -142,10 +142,38 @@ same way you add a table.
 To save, click the **SAVE** button at the top of the screen. This opens the
 **Save project** dialog.
 
-For a new dashboard, enter a name and, optionally, a description. New
-dashboards are saved to your personal space under **My stuff** in
-[Browse](../../navigation/views/browse.md). You can
-move them to a shared space later.
+For a new dashboard, enter a name and, optionally, a description.
+
+### Saving to a space
+
+To save the dashboard to a [space](space.md), click the **Save to a space**
+(optional) field below the description and select a space. Type to search,
+or select a recently used space under **Recent**. Users who have access to the
+space get the same access to the dashboard.
+
+To create a new space, click **+** next to **Spaces**. To create a
+[nested space](space.md#spaces-hierarchy), hover over an existing space and
+click its **+**.
+
+If you leave the **Save to a space** field empty, the dashboard is saved to
+your personal space under **My stuff** in
+[Browse](../../navigation/views/browse.md). It is visible only to you until
+you share it.
+
+When you save a dashboard that is already in a space, the **Save to a space**
+field shows its current space. To put the dashboard in another
+space, select the target space, then choose **Move** or **Link** next to the
+field.
+
+* **Move** moves the dashboard to the selected space.
+* **Link** keeps the dashboard in its current space and adds a link to it in
+  the selected space.
+
+If the selected space already contains a project with the same name, rename
+the dashboard or choose another space. To learn more, see
+[Moving entities between spaces](space.md#moving-entities-between-spaces).
+
+### Save options
 
 For an existing dashboard, the dialog lists all open tables. Remove the ones
 you don't want in the project, and then choose how to save:
@@ -188,13 +216,24 @@ example to save a copy or personal customizations.
 
 ![Save project dialog](img/dashboard-save-modes.gif)
 
+### Closing with unsaved changes
+
+By default, Datagrok closes views without asking you to save changes. To enable a save confirmation, turn on **Settings** > **General** > **Ask To Save On Close**.
+
+When enabled, Datagrok asks you to save the project before closing a view with unsaved changes or the last view of a saved project. The confirmation dialog lists the changes. Click **CLOSE** to discard them and close the view, or **CANCEL** to keep the view open. The same confirmation applies to script and query editors with unsaved text changes.
+
+To reopen a view closed by mistake, press <kbd>Ctrl+Z</kbd> or click **Undo** in the status bar. See [Undo and redo](../../navigation/undo.md).
+
+Datagrok also warns you before closing a table that other open tables depend on, regardless of the **Ask To Save On Close** setting. The warning lists the affected tables and describes the impact of closing the table, such as formula columns displaying empty values.
+
 ## Data sync
 
-Tables created from queries, scripts, or files on a file share have a
-_creation script_ that records how the table was created and what was done
-to it afterwards. You can see it in the **Save project** dialog under
-**CREATION SCRIPT**. With the edit privilege, you can view and edit the
-script in the **Context Panel** > **Advanced** > **Creation scripts**.
+Tables created by functions that return dataframes, such as queries and
+scripts, or opened from files on a file share have a _creation script_ that
+records how the table was created and what was done to it afterwards. You can
+see it in the **Save project** dialog under **CREATION SCRIPT**. With the edit
+privilege, you can view and edit the script in the **Context Panel** >
+**Advanced** > **Creation scripts**.
 
 :::note
 
@@ -211,9 +250,21 @@ does not need access to the source when opened (a static dashboard).
 
 :::note
 
-The only table that can't be saved with Data sync is one opened from a local
-file on your computer: Datagrok has no way to open that file again on its
-own. To sync such data, put the file on a file share and open it from there.
+Data sync is available only for tables that Datagrok can recreate from their
+source:
+
+* Tables returned by functions, including queries and scripts, that produce
+  dataframes. This also includes functions and scripts that return multiple
+  dataframes.
+* Tables opened from files on a file share.
+* Tables made from such tables, for example an aggregation, if the project also
+  saves the source table. If it doesn't, hover over the **Data sync** switch to
+  see which source table is missing.
+
+Other tables, such as a table opened from a local file on your computer, are
+saved with their current data. To sync data from a local file, put the file on
+a file share, or [connect its folder](../../../access/files/shares/local-folder.md)
+as a file share. The dashboard then opens only while that computer is online.
 
 :::
 
