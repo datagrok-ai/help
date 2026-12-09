@@ -16,7 +16,7 @@ keywords:
 The [info panes](../../../../navigation/panels/info-panels.md) are displayed
 automatically in the **Context Panel** when you select a molecule or mixture in a dataset.
 
-| Panel <div style={{ width:130 }}></div> | Description <div style={{ width:700 }}></div> |
+| Panel | Description |
 |-----|-----------|
 | Gasteiger partial charges | Computed in the browser by Crux, the Chem package's default chemical engine; with its **Chemical Engine** setting **RDKit**, by an [RDKit-based script](https://dev.datagrok.ai/script/7acf813d-4f65-51f2-bc3f-503cde26c460) |  
 |Descriptors |The following descriptors are shown by default: FractionCSP3, HeavyAtomCount, NHOHCount.<br/> To calculate other descriptors, click the **SELECT** button and choose from the list. The info pane updates accordingly|
@@ -31,6 +31,7 @@ automatically in the **Context Panel** when you select a molecule or mixture in 
 | Drug likeness | [Calculates drug likeness](drug-likeness.md) and displays the results |
 | Structural alerts | [Calculates and displays structural alerts](structural-alerts.md) |
 | Toxicity | [Calculates toxicity](toxicity-risks.md) and displays the results |
+| Checks | Shown for a molecule or reaction only when it has something that would cause problems downstream, such as a query drawn into a SMILES column or a map number used twice. Available only with the Crux [chemical engine](../chem.md#chemical-engine) |
 | Identifiers | Calculates identifiers like SMILES, InChi, ChEMBL ID, etc. |
 | 3D Structure | Shows an interactive 3D view of the molecule |
 | 2D Structure | Shows a 2D view of the molecule |

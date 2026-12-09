@@ -82,11 +82,11 @@ The primary use case for Polytool notation is storing company-specific rules-bas
 <details>
 <summary>How to convert sequences</summary>
 
-1. On the **Top Menu**, select **Bio** > **Polytool** > **Convert...**
+1. On the **Top Menu**, select **Bio** > **PolyTool** > **Convert...**
 2. In the dialog, select the column containing your sequences
 3. Configure conversion options:
    * **Get HELM**: Add a column with HELM representation of the sequences
-   * **Linearize**: Use linear conversion engine for more readable 2D depiction (without 3D optimization)
+   * **Linearize**: Draw sequences without cycles or branches as a straight chain
    * **Highlight monomers**: Color each molecule's atoms by the monomer they come from
 4. At the bottom of the dialog, select which rule set to use for conversion
 5. Hover over rule sets to see a summary of their contents in the tooltip
@@ -102,7 +102,7 @@ After conversion, a new column with molecular structures is added to the table. 
 Adds an additional column with HELM representation of the sequences. This is useful for compatibility with other tools and platforms that support HELM format.
 
 **Linearize**  
-When enabled, uses a linear conversion engine that depicts linear molecules in a more human-readable 2D layout without 3D optimization. This is ideal for visualization and documentation purposes.
+When enabled, sequences without cycles or branches are drawn as a straight chain, and the others as a 2D depiction. This is ideal for visualization and documentation purposes.
 
 **Highlight monomers**  
 Colors each molecule's atoms by the monomer they come from (the monomer's color in the library).
@@ -111,10 +111,10 @@ Stereochemistry needs no option: every stereocenter the monomers define is writt
 
 ### Technical Details
 
-Under the hood, reaction-based rules use [RDKit](https://www.rdkit.org/) for chemical transformations. The conversion process:
+Under the hood, reaction-based rules run through the Chem package's [chemical engine](../chem/chem.md#chemical-engine), Crux by default. With the **Chemical Engine** setting **RDKit**, they use [RDKit](https://www.rdkit.org/). The conversion process:
 
 1. Creates temporary monomers for reaction participants and products
-2. Applies reaction rules using RDKit
+2. Applies reaction rules
 3. Generates the final molecular structure
 4. Temporary monomers are not saved to monomer libraries
 5. Output HELM notation includes the temporary monomers
