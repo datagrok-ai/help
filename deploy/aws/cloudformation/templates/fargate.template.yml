@@ -295,6 +295,11 @@ Resources:
         Fn::Sub: "${AWS::StackName}ECSPolicy-${AWS::Region}"
   DatagrokTaskExecutionRole:
     Properties:
+      PermissionsBoundary:
+        Fn::If:
+          - UsePermissionsBoundary
+          - Ref: PermissionsBoundaryArn
+          - Ref: AWS::NoValue
       AssumeRolePolicyDocument:
         Statement:
           - Action:
@@ -1136,6 +1141,11 @@ Resources:
     Type: AWS::ECS::TaskDefinition
   DatagrokTaskRole:
     Properties:
+      PermissionsBoundary:
+        Fn::If:
+          - UsePermissionsBoundary
+          - Ref: PermissionsBoundaryArn
+          - Ref: AWS::NoValue
       AssumeRolePolicyDocument:
         Statement:
           - Action:
@@ -1413,6 +1423,11 @@ Resources:
 
   GrokSpawnerTaskRole:
     Properties:
+      PermissionsBoundary:
+        Fn::If:
+          - UsePermissionsBoundary
+          - Ref: PermissionsBoundaryArn
+          - Ref: AWS::NoValue
       AssumeRolePolicyDocument:
         Statement:
           - Action:
@@ -1653,6 +1668,11 @@ Resources:
     Condition: RegistryProxyEnabled
     Type: AWS::IAM::Role
     Properties:
+      PermissionsBoundary:
+        Fn::If:
+          - UsePermissionsBoundary
+          - Ref: PermissionsBoundaryArn
+          - Ref: AWS::NoValue
       AssumeRolePolicyDocument:
         Version: '2012-10-17'
         Statement:
@@ -1841,6 +1861,11 @@ Resources:
     Condition: GpuRequired
     Type: AWS::IAM::Role
     Properties:
+      PermissionsBoundary:
+        Fn::If:
+          - UsePermissionsBoundary
+          - Ref: PermissionsBoundaryArn
+          - Ref: AWS::NoValue
       AssumeRolePolicyDocument:
         Statement:
           - Action:

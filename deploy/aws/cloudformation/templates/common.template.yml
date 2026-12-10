@@ -22,6 +22,11 @@ Metadata:
         Parameters:
           - DBSnapshotIdentifier
           - PostgresMajorVersion
+      - Label:
+          default: "Organization controls (Optional)"
+        Parameters:
+          - PermissionsBoundaryArn
+          - S3PublicAccessBlock
     ParameterLabels:
       InternetSubnetAllow:
         default: "InternetSubnetAllow: Allow connect from CIDR"
@@ -35,6 +40,10 @@ Metadata:
         default: "PostgreSQL major version"
       EnableRegistryProxy:
         default: "Enable Docker Registry Proxy (ECR-backed)"
+      PermissionsBoundaryArn:
+        default: "IAM permissions boundary ARN (Optional)"
+      S3PublicAccessBlock:
+        default: "Set the S3 bucket public access block"
 Parameters:
   InternetSubnetAllow:
     Type: String
@@ -122,6 +131,25 @@ Parameters:
       - 'true'
       - 'false'
     Description: "Deploy grok_registry_proxy as a Docker registry backed by ECR with Datagrok JWT authentication."
+  PermissionsBoundaryArn:
+    Description: >-
+      Optional: ARN of an IAM managed policy to attach as the permissions boundary of every IAM role
+      the stack creates. Set it when your organization requires a boundary on new roles.
+      Leave empty for no boundary.
+    Type: String
+    Default: ""
+    AllowedPattern: "(^$)|(^arn:[^:]+:iam::[0-9]{12}:policy/.+$)"
+    ConstraintDescription: Must be empty or an IAM managed policy ARN (arn:aws:iam::123456789012:policy/name).
+  S3PublicAccessBlock:
+    Description: >-
+      Block all public access on the Datagrok S3 bucket. Keep 'true' unless your organization enforces
+      the S3 public access block centrally and denies changing it on a bucket: 'false' leaves the
+      setting to the organization.
+    Type: String
+    Default: 'true'
+    AllowedValues:
+      - 'true'
+      - 'false'
 Conditions:
   AccessFromNatGW:
     Fn::And:
@@ -149,6 +177,15 @@ Conditions:
   RegistryProxyEnabled:
     Fn::Equals:
       - Ref: EnableRegistryProxy
+      - 'true'
+  UsePermissionsBoundary:
+    Fn::Not:
+      - Fn::Equals:
+          - Ref: PermissionsBoundaryArn
+          - ''
+  S3PublicAccessBlockEnabled:
+    Fn::Equals:
+      - Ref: S3PublicAccessBlock
       - 'true'
   PostgresPqTls:
     Fn::Equals:
@@ -617,10 +654,13 @@ Resources:
                     - Ref: AWS::StackId
       ObjectLockEnabled: false
       PublicAccessBlockConfiguration:
-        BlockPublicAcls: true
-        BlockPublicPolicy: true
-        IgnorePublicAcls: true
-        RestrictPublicBuckets: true
+        Fn::If:
+          - S3PublicAccessBlockEnabled
+          - BlockPublicAcls: true
+            BlockPublicPolicy: true
+            IgnorePublicAcls: true
+            RestrictPublicBuckets: true
+          - Ref: AWS::NoValue
       Tags:
         - Key: datagrok.component
           Value: datagrok
@@ -677,6 +717,11 @@ Resources:
   DatagrokS3EmptyLambdaRole:
     Type: AWS::IAM::Role
     Properties:
+      PermissionsBoundary:
+        Fn::If:
+          - UsePermissionsBoundary
+          - Ref: PermissionsBoundaryArn
+          - Ref: AWS::NoValue
       AssumeRolePolicyDocument:
         Version: '2012-10-17'
         Statement:

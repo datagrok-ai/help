@@ -48,6 +48,15 @@ Conditions:
     - Fn::Equals:
       - Ref: DBSnapshotIdentifier
       - ''
+  S3PublicAccessBlockEnabled:
+    Fn::Equals:
+    - Ref: S3PublicAccessBlock
+    - 'true'
+  UsePermissionsBoundary:
+    Fn::Not:
+    - Fn::Equals:
+      - Ref: PermissionsBoundaryArn
+      - ''
   UseVPCEndpoint:
     Fn::Equals:
     - 'true'
@@ -105,6 +114,11 @@ Metadata:
       Parameters:
       - DBSnapshotIdentifier
       - PostgresMajorVersion
+    - Label:
+        default: Organization controls (Optional)
+      Parameters:
+      - PermissionsBoundaryArn
+      - S3PublicAccessBlock
     - Label:
         default: GPU configuration
       Parameters:
@@ -164,10 +178,14 @@ Metadata:
         default: 'InternetSubnetAllow2: Allow connect from additional CIDR (Optional)'
       InternetSubnetAllow3:
         default: 'InternetSubnetAllow3: Allow connect from additional CIDR (Optional)'
+      PermissionsBoundaryArn:
+        default: IAM permissions boundary ARN (Optional)
       PostgresMajorVersion:
         default: PostgreSQL major version
       RabbitmqVersion:
         default: RabbitMQ Version
+      S3PublicAccessBlock:
+        default: Set the S3 bucket public access block
   cfn-lint:
     config:
       ignore_checks:
@@ -331,6 +349,14 @@ Parameters:
     Description: Additional subnet for access to Datagrok endpoint. You can omit this
       parameter is already specified InternetSubnetAllow.
     Type: String
+  PermissionsBoundaryArn:
+    AllowedPattern: (^$)|(^arn:[^:]+:iam::[0-9]{12}:policy/.+$)
+    ConstraintDescription: Must be empty or an IAM managed policy ARN (arn:aws:iam::123456789012:policy/name).
+    Default: ''
+    Description: 'Optional: ARN of an IAM managed policy to attach as the permissions
+      boundary of every IAM role the stack creates. Set it when your organization
+      requires a boundary on new roles. Leave empty for no boundary.'
+    Type: String
   Postfix:
     Description: URL postfix for backward compatibility. Leave blank for new installations
     Type: String
@@ -347,6 +373,15 @@ Parameters:
   RabbitmqVersion:
     Default: 4.0.5-management
     Description: Enter rabbitmq docker image version.
+    Type: String
+  S3PublicAccessBlock:
+    AllowedValues:
+    - 'true'
+    - 'false'
+    Default: 'true'
+    Description: 'Block all public access on the Datagrok S3 bucket. Keep ''true''
+      unless your organization enforces the S3 public access block centrally and denies
+      changing it on a bucket: ''false'' leaves the setting to the organization.'
     Type: String
 Resources:
   CvmALBIntSecurityGroup:
@@ -1473,6 +1508,11 @@ Resources:
             Service:
             - lambda.amazonaws.com
         Version: '2012-10-17'
+      PermissionsBoundary:
+        Fn::If:
+        - UsePermissionsBoundary
+        - Ref: PermissionsBoundaryArn
+        - Ref: AWS::NoValue
       Policies:
       - PolicyDocument:
           Statement:
@@ -1520,10 +1560,13 @@ Resources:
               - Ref: AWS::StackId
       ObjectLockEnabled: false
       PublicAccessBlockConfiguration:
-        BlockPublicAcls: true
-        BlockPublicPolicy: true
-        IgnorePublicAcls: true
-        RestrictPublicBuckets: true
+        Fn::If:
+        - S3PublicAccessBlockEnabled
+        - BlockPublicAcls: true
+          BlockPublicPolicy: true
+          IgnorePublicAcls: true
+          RestrictPublicBuckets: true
+        - Ref: AWS::NoValue
       Tags:
       - Key: datagrok.component
         Value: datagrok
@@ -1584,6 +1627,11 @@ Resources:
             Service:
             - lambda.amazonaws.com
         Version: '2012-10-17'
+      PermissionsBoundary:
+        Fn::If:
+        - UsePermissionsBoundary
+        - Ref: PermissionsBoundaryArn
+        - Ref: AWS::NoValue
       Policies:
       - PolicyDocument:
           Statement:
@@ -2201,6 +2249,11 @@ Resources:
         Version: '2012-10-17'
       ManagedPolicyArns:
       - Ref: DatagrokECSPolicy
+      PermissionsBoundary:
+        Fn::If:
+        - UsePermissionsBoundary
+        - Ref: PermissionsBoundaryArn
+        - Ref: AWS::NoValue
     Type: AWS::IAM::Role
   DatagrokTaskRole:
     Properties:
@@ -2216,6 +2269,11 @@ Resources:
       ManagedPolicyArns:
       - Ref: DatagrokPolicy
       - Ref: DatagrokECSPolicy
+      PermissionsBoundary:
+        Fn::If:
+        - UsePermissionsBoundary
+        - Ref: PermissionsBoundaryArn
+        - Ref: AWS::NoValue
       Tags:
       - Key: datagrok.component
         Value: datagrok
@@ -2288,6 +2346,11 @@ Resources:
         Version: '2012-10-17'
       ManagedPolicyArns:
       - arn:aws:iam::aws:policy/service-role/AmazonEC2ContainerServiceforEC2Role
+      PermissionsBoundary:
+        Fn::If:
+        - UsePermissionsBoundary
+        - Ref: PermissionsBoundaryArn
+        - Ref: AWS::NoValue
     Type: AWS::IAM::Role
   GrokConnectService:
     DependsOn:
@@ -2821,6 +2884,11 @@ Resources:
       ManagedPolicyArns:
       - Ref: GrokRegistryProxyECRPolicy
       - Ref: DatagrokECSPolicy
+      PermissionsBoundary:
+        Fn::If:
+        - UsePermissionsBoundary
+        - Ref: PermissionsBoundaryArn
+        - Ref: AWS::NoValue
       Tags:
       - Key: datagrok.component
         Value: datagrok
@@ -3232,6 +3300,11 @@ Resources:
       - Ref: GrokSpawnerECRPolicy
       - Ref: DatagrokECSPolicy
       - Ref: DatagrokSpawnerTagsPolicy
+      PermissionsBoundary:
+        Fn::If:
+        - UsePermissionsBoundary
+        - Ref: PermissionsBoundaryArn
+        - Ref: AWS::NoValue
       Tags:
       - Key: datagrok.component
         Value: datagrok
