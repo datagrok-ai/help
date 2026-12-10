@@ -34,13 +34,13 @@ General (login-password) authentication is the most basic method to authenticate
 To configure login-password authentication:
 
 1. Go to the **Settings** > **Users and Sessions**. This section contains all authentication settings.
-2. To use the login-password method, enable '_Internal authentication_' in General section
-3. To disable signup uncheck '_Signup Allowed_' option
-4. To restrict from which domains people can sign up to the platform, use the '_Signup Domains Whitelist_' option. You can set several domains separated with commas.
-5. To force people to use active emails, enable the '_Require Email Confirm_' option.
+2. To use the login-password method, enable '_Login and Password Authentication_'
+3. To disable signup uncheck '_Allow Signup_' option
+4. To restrict from which domains people can sign up to the platform, use the '_Signup Domains_' option. You can set several domains separated with commas, without spaces.
+5. To force people to use active emails, enable the '_Require Email Confirmation_' option.
 6. To require strong passwords (a mix of uppercase and lowercase letters, digits, or special characters, and a minimum length), enable '_Enforce Password Policy_'.
-7. To show a message on the login form, for example a support contact, set '_Prompt_'.
-8. To let people sign up through OpenID or SAML when they sign in for the first time, enable '_Allow Oauth Signup_'. Otherwise, an administrator must create the user first.
+7. To show a message on the login form, for example a support contact, set '_Login Page Message_'.
+8. To let people sign up through OpenID or SAML when they sign in for the first time, enable '_Allow Signup via OpenID or SAML_'. Otherwise, an administrator must create the user first.
 
 For login-password authentication, it is important to [configure an email service](configure-smtp.md) that will deliver signup, welcome, confirmation and forgot password emails.
 
@@ -74,8 +74,8 @@ Datagrok integrates with your LDAP or Active Directory server enabling the smoot
 
 >Note: To ensure only domain-managed users can access the platform:
 >
->1. Disable 'Signup Allowed' to prevent unauthorized users from registering directly on Datagrok.
->2. Enable 'Signup Enabled' in _'Domain Authentication'_ to allow new users already registered in the organization's LDAP or Active Directory (AD) system to log in.
+>1. Disable 'Allow Signup' to prevent unauthorized users from registering directly on Datagrok.
+>2. Enable 'Signup Enabled' in _'Active Directory (LDAP) Authentication'_ to allow new users already registered in the organization's LDAP or Active Directory (AD) system to log in.
 
 :::tip Sync AD groups with Datagrok groups
 
