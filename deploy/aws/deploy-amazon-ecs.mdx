@@ -279,6 +279,20 @@ the [prerequisites](#ec2-prerequisites) and [parameters](#ec2-parameters).
 
 -->
 
+## Organization controls
+
+Some AWS organizations restrict how IAM roles and S3 buckets are created. Two optional parameters,
+available in every ECS and EKS template, adapt the stack to these rules. The defaults suit a regular
+installation.
+
+| Parameter                | Default | When to change |
+|--------------------------|---------|----------------|
+| `PermissionsBoundaryArn` | empty   | Your organization requires a [permissions boundary](https://docs.aws.amazon.com/IAM/latest/UserGuide/access_policies_boundaries.html) on new IAM roles. Set the ARN of the boundary policy, and the stack attaches it to every role it creates. |
+| `S3PublicAccessBlock`    | `true`  | Your organization enforces the S3 public access block centrally and denies setting it on a bucket. Set `false`, and the stack leaves the setting to the organization. |
+
+The boundary policy must allow the actions that the Datagrok roles use. Otherwise, the stack deploys,
+and the services fail later with access denied errors.
+
 ## Service versions
 
 Every service has a dedicated CloudFormation parameter (`DatagrokVersion`, `GrokPipeVersion`,

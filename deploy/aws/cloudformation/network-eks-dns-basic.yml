@@ -56,10 +56,19 @@ Conditions:
     - Fn::Equals:
       - Ref: DBSnapshotIdentifier
       - ''
+  S3PublicAccessBlockEnabled:
+    Fn::Equals:
+    - Ref: S3PublicAccessBlock
+    - 'true'
   UseChartVersionOverride:
     Fn::Not:
     - Fn::Equals:
       - Ref: HelmChartVersion
+      - ''
+  UsePermissionsBoundary:
+    Fn::Not:
+    - Fn::Equals:
+      - Ref: PermissionsBoundaryArn
       - ''
   UseVPCEndpoint:
     Fn::Equals:
@@ -118,6 +127,11 @@ Metadata:
       Parameters:
       - DBSnapshotIdentifier
       - PostgresMajorVersion
+    - Label:
+        default: Organization controls (Optional)
+      Parameters:
+      - PermissionsBoundaryArn
+      - S3PublicAccessBlock
     - Label:
         default: EKS configuration
       Parameters:
@@ -204,10 +218,14 @@ Metadata:
         default: Minimum node count
       NodeInstanceType:
         default: EC2 instance type for EKS nodes
+      PermissionsBoundaryArn:
+        default: IAM permissions boundary ARN (Optional)
       PostgresMajorVersion:
         default: PostgreSQL major version
       RabbitmqVersion:
         default: RabbitMQ Version
+      S3PublicAccessBlock:
+        default: Set the S3 bucket public access block
   cfn-lint:
     config:
       ignore_checks:
@@ -435,6 +453,14 @@ Parameters:
     Description: EC2 instance type for the EKS managed node group. Ignored when ExistingEksClusterName
       is set.
     Type: String
+  PermissionsBoundaryArn:
+    AllowedPattern: (^$)|(^arn:[^:]+:iam::[0-9]{12}:policy/.+$)
+    ConstraintDescription: Must be empty or an IAM managed policy ARN (arn:aws:iam::123456789012:policy/name).
+    Default: ''
+    Description: 'Optional: ARN of an IAM managed policy to attach as the permissions
+      boundary of every IAM role the stack creates. Set it when your organization
+      requires a boundary on new roles. Leave empty for no boundary.'
+    Type: String
   Postfix:
     Description: URL postfix for backward compatibility. Leave blank for new installations
     Type: String
@@ -451,6 +477,15 @@ Parameters:
   RabbitmqVersion:
     Default: 4.0.5-management
     Description: Enter rabbitmq docker image version.
+    Type: String
+  S3PublicAccessBlock:
+    AllowedValues:
+    - 'true'
+    - 'false'
+    Default: 'true'
+    Description: 'Block all public access on the Datagrok S3 bucket. Keep ''true''
+      unless your organization enforces the S3 public access block centrally and denies
+      changing it on a bucket: ''false'' leaves the setting to the organization.'
     Type: String
 Resources:
   Datagrok443Ingress:
@@ -1362,10 +1397,13 @@ Resources:
               - Ref: AWS::StackId
       ObjectLockEnabled: false
       PublicAccessBlockConfiguration:
-        BlockPublicAcls: true
-        BlockPublicPolicy: true
-        IgnorePublicAcls: true
-        RestrictPublicBuckets: true
+        Fn::If:
+        - S3PublicAccessBlockEnabled
+        - BlockPublicAcls: true
+          BlockPublicPolicy: true
+          IgnorePublicAcls: true
+          RestrictPublicBuckets: true
+        - Ref: AWS::NoValue
       Tags:
       - Key: datagrok.component
         Value: datagrok
@@ -1426,6 +1464,11 @@ Resources:
             Service:
             - lambda.amazonaws.com
         Version: '2012-10-17'
+      PermissionsBoundary:
+        Fn::If:
+        - UsePermissionsBoundary
+        - Ref: PermissionsBoundaryArn
+        - Ref: AWS::NoValue
       Policies:
       - PolicyDocument:
           Statement:
@@ -1622,6 +1665,11 @@ Resources:
       - Fn::If:
         - RegistryProxyEnabled
         - Ref: GrokRegistryProxyECRPolicy
+        - Ref: AWS::NoValue
+      PermissionsBoundary:
+        Fn::If:
+        - UsePermissionsBoundary
+        - Ref: PermissionsBoundaryArn
         - Ref: AWS::NoValue
       Tags:
       - Key: datagrok.component
@@ -1820,6 +1868,11 @@ Resources:
           Principal:
             Service: lambda.amazonaws.com
         Version: '2012-10-17'
+      PermissionsBoundary:
+        Fn::If:
+        - UsePermissionsBoundary
+        - Ref: PermissionsBoundaryArn
+        - Ref: AWS::NoValue
       Policies:
       - PolicyDocument:
           Statement:
@@ -1856,6 +1909,11 @@ Resources:
         Version: '2012-10-17'
       ManagedPolicyArns:
       - Fn::Sub: arn:${AWS::Partition}:iam::aws:policy/AmazonEKSClusterPolicy
+      PermissionsBoundary:
+        Fn::If:
+        - UsePermissionsBoundary
+        - Ref: PermissionsBoundaryArn
+        - Ref: AWS::NoValue
       Tags:
       - Key: datagrok.component
         Value: datagrok
@@ -1942,6 +2000,11 @@ Resources:
       - Fn::Sub: arn:${AWS::Partition}:iam::aws:policy/AmazonEKS_CNI_Policy
       - Fn::Sub: arn:${AWS::Partition}:iam::aws:policy/AmazonEC2ContainerRegistryReadOnly
       - Fn::Sub: arn:${AWS::Partition}:iam::aws:policy/AmazonSSMManagedInstanceCore
+      PermissionsBoundary:
+        Fn::If:
+        - UsePermissionsBoundary
+        - Ref: PermissionsBoundaryArn
+        - Ref: AWS::NoValue
       Tags:
       - Key: datagrok.component
         Value: datagrok
@@ -2182,6 +2245,11 @@ Resources:
           Principal:
             Service: codebuild.amazonaws.com
         Version: '2012-10-17'
+      PermissionsBoundary:
+        Fn::If:
+        - UsePermissionsBoundary
+        - Ref: PermissionsBoundaryArn
+        - Ref: AWS::NoValue
       Policies:
       - PolicyDocument:
           Statement:
@@ -2301,6 +2369,11 @@ Resources:
           Principal:
             Service: lambda.amazonaws.com
         Version: '2012-10-17'
+      PermissionsBoundary:
+        Fn::If:
+        - UsePermissionsBoundary
+        - Ref: PermissionsBoundaryArn
+        - Ref: AWS::NoValue
       Policies:
       - PolicyDocument:
           Statement:
@@ -2341,6 +2414,11 @@ Resources:
             Fn::GetAtt:
             - EKSClusterInfo
             - OIDCProviderArn
+      PermissionsBoundary:
+        Fn::If:
+        - UsePermissionsBoundary
+        - Ref: PermissionsBoundaryArn
+        - Ref: AWS::NoValue
       Policies:
       - PolicyDocument:
           Statement:
