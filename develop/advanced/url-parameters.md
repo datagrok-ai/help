@@ -195,6 +195,10 @@ The `tests` parameter triggers the test runner with a pipe-separated filter:
 ?tests=ddt|DataFrame            // run DataFrame tests
 ```
 
+The tests run under your account and create, change and delete data on the server, so the platform
+asks you to confirm before it runs them. Automated (headless) browsers and local mode run them
+without asking.
+
 ## Project parameters
 
 Projects can define custom URL parameters that map to their creation script's
