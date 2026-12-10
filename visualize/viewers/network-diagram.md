@@ -14,7 +14,7 @@ edges. You can color-code and size-code nodes and columns by choosing the aggreg
 to the values representing an edge or a node. Hover a node to see its column and value, the number of
 rows, and the values behind its size and color, if they are set.
 
-To name the edges, set **Edge Label** to a column, such as the type of a reaction. An edge that groups several rows shows the value of its first filtered row and follows the filter; an edge greyed under **Show Filtered Out Nodes** keeps the value of its first row. **Node Label Font** and **Edge Label Font** set the font of the labels.
+To name the edges, set **Edge Label** to a column, such as the type of a reaction. An edge that groups several rows shows the value its filtered rows share (empty values aside) and follows the filter; when they differ, it shows a red warning sign (⚠) instead. Values are compared as displayed, so 1.001 and 1.002 in a column formatted as `0.00` are one label, 1.00. The tooltip of a warning edge lists the values and explains the sign. An edge greyed under **Show Filtered Out Nodes** is read over all its rows. **Node Label Font** and **Edge Label Font** set the font of the labels.
 
 :::note developers
 
@@ -59,7 +59,7 @@ General:
 | Node2 Image Column Name | string |  |
 | Node1 Label Column Name | string |  |
 | Node2 Label Column Name | string |  |
-| Edge Label Column Name | string | Column whose value is shown on each edge, such as the type of a transformation. An edge that groups several rows shows the value of its first filtered row. |
+| Edge Label Column Name | string | Column whose value is shown on each edge, such as the type of a transformation. An edge whose filtered rows differ in the value shows a warning sign instead, and its tooltip lists the values. |
 | Node1 Shape | shapetype |  |
 | Node1 Color | number |  |
 | Node1 Img | string | put url, or url with placeholders ... to apply individual img |
