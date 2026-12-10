@@ -11,7 +11,25 @@ keywords:
 <!-- markdownlint-disable MD024 -->
 
 See details: [issues](release-history.md), [plugin changelogs](plugins/plugins.mdx), [JS API compatibility](compatibility/compatibility.mdx)
-Community: [Plugin releases](https://community.datagrok.ai/t/plugin-releases/775/159), [Platform releases](https://community.datagrok.ai/t/platform-releases/73/21)
+Community: [Plugin releases](https://community.datagrok.ai/t/plugin-releases/775/210), [Platform releases](https://community.datagrok.ai/t/platform-releases/73/26)
+
+## 1.28.2 || 2026-Dec
+
+### Deployment updates
+
+* **Deployment**: post-quantum TLS on AWS ALB and RDS, and a network policy for the Datlas pod. The Helm chart restarts Datlas when its configuration changes
+* **Credentials**: the credentials server no longer exposes an HTTP endpoint
+* **Database migration**: a failed migration is rolled back, and the server does not start until the migration succeeds. New modes `GROK_MODE=migrate` and `migrate-dry-run` apply the pending migrations or list them without changing anything
+
+### Service compatible versions
+
+| Service                | Version          |
+|------------------------|------------------|
+| Grok Connect           | 2.8.13  |
+| Grok Pipe              | 1.22.4  |
+| Grok Spawner           | 2.26.0  |
+| Grok Registry Proxy    | 1.31.1  |
+| RabbitMQ               | 4.0.5-management |
 
 ## 1.28.0–1.28.1 || 2026-Nov
 
