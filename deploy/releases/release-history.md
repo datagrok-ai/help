@@ -37,6 +37,18 @@ See also:
 - [Versioning policy](../../develop/dev-process/versioning-policy.md)
 - [Docker-Compose](../../deploy/docker-compose/docker-compose.mdx)
 
+## 2026-12-09 Datagrok 1.28.2 release
+
+### Improvements:
+
+* Deployment: post-quantum TLS on AWS ALB and RDS, and a network policy for the Datlas pod. The Helm chart restarts Datlas when its configuration changes
+* Credentials: Removed the HTTP endpoint of the credentials server. The server now reaches the credentials service internally
+* Database migration: A failed migration is now rolled back, and the server does not start until the migration succeeds on a later start. New modes `GROK_MODE=migrate` and `migrate-dry-run` apply the pending migrations or list them without changing anything
+* Function view: Added run history, export to Excel and PowerPoint, and ribbon icons for sensitivity analysis and fitting. See [Run history](../../compute/scripting/scripting-features/visualize-output-data.md#run-history) and [Export the results](../../compute/scripting/scripting-features/visualize-output-data.md#export-the-results)
+* Functions: Custom editors, such as Rich function view, now display the function's standard input form in the **Source** and **Run** panes
+* Box plot: The equal-variance tooltip now displays only the values used to determine the verdict
+* JS API: `ui.markdown()` now supports rendering sanitized Markdown
+
 ## 2026-11-27 Datagrok 1.28.0–1.28.1 release
 
 The Datagrok 1.28.0 release introduces a new AI assistant, a visual pipeline editor, Domains for managing business data, and enhanced security, observability, and access control. It also brings significant updates to visualization, statistics, and cheminformatics, along with usability improvements across the platform and packages.
@@ -76,7 +88,6 @@ The Datagrok 1.28.0 release introduces a new AI assistant, a visual pipeline edi
   * **Data sync**: projects can now use scripts and functions that return several outputs
 * Functions
   * [#3944](https://github.com/datagrok-ai/public/issues/3944): Introduced running functions by URL: you can open a function or script by a URL with its arguments, and it runs right away (`?run=true`)
-  * **Function view**: now keeps a run history, lets you compare runs, and has ribbon commands to save results to a space or as a project, export to Excel and run analyses
   * Enabled functions to return several outputs
   * **Function inputs**: you can now validate input values with a regular expression
 * Calculated columns and formulas
