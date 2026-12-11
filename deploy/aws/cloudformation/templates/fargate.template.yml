@@ -895,6 +895,12 @@ Resources:
       VpcId:
         Ref: DatagrokVPC
       SecurityGroupIngress:
+        - Description: "Allow AMQP traffic and health checks from the RabbitMQ NLB"
+          IpProtocol: tcp
+          FromPort: 5672
+          ToPort: 5672
+          SourceSecurityGroupId:
+            Ref: RabbitmqSecurityGroup
         - Description: "Allow AMQP traffic from VPC"
           IpProtocol: tcp
           FromPort: 5672

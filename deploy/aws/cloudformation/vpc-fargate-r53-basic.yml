@@ -3023,6 +3023,12 @@ Resources:
         Description: Allow all outbound traffic
         IpProtocol: '-1'
       SecurityGroupIngress:
+      - Description: Allow AMQP traffic and health checks from the RabbitMQ NLB
+        FromPort: 5672
+        IpProtocol: tcp
+        SourceSecurityGroupId:
+          Ref: RabbitmqSecurityGroup
+        ToPort: 5672
       - CidrIp:
           Ref: CIDR
         Description: Allow AMQP traffic from VPC
