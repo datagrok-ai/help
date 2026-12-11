@@ -615,6 +615,7 @@ To run the activity cliffs analysis, do the following:
 1. In the parameter dialog, specify the following:
    1. Select the source table, sequence column, and activity data column to analyze.
    1. Set the similarity cutoff.
+   1. Optional. Set **Min activity difference**: pairs whose activities differ by this much or less are not cliffs. The default, 0, leaves out pairs with the same activity and pairs with a missing activity. To keep every pair, enter -1.
    1. Select a dimensionality reduction algorithm and adjust its parameters using the **Gear** icon next to the **Method** control.
 1. Click **OK** to execute the analysis. A scatterplot visualization is added to the view.
 1. Optional. In the scatterplot, click the link with the detected number of cliffs to open an **Activity Cliffs** table containing all pairs of molecules identified as cliffs. The tables also has detailed information such as similarity score, activity difference score, and other data.
