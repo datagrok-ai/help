@@ -939,6 +939,25 @@ Columns joined via `action: join` behave like calculated columns:
 * The formula is preserved in **DataSync projects**, ensuring reproducibility when reopening.
 * **Layouts** containing these columns restore correctly when applied to new data.
 
+#### Calling such a function from code
+
+A call from code joins the result too. The columns move into the input table, and the call returns the output
+emptied: `await grok.functions.call('Chem:Curate', {data: df, molecules: df.col('smiles'), ...})` returns a table
+with no columns, and `df` gains `curated_molecule`. Read the new columns from the input table.
+
+To get the result without changing the input table, prepare the call and set its `addColumn` aux value to `false`:
+
+```js
+const curate = DG.Func.find({package: 'Chem', name: 'Curate'})[0];
+const call = curate.prepare({data: df, molecules: df.col('smiles'), kekulization: true, normalization: true,
+  reionization: true, neutralization: true, tautomerization: true, mainFragment: true});
+call.setAuxValue('addColumn', false);
+await call.call();
+const curated = call.getOutputParamValue(); // a table with curated_molecule; df is unchanged
+```
+
+The `processed: false` option of `call.call()` does not prevent the join.
+
 ### Input types
 
 Input fields such as text boxes or combo boxes get generated automatically based on

@@ -97,7 +97,7 @@ columns ([code sample](https://public.datagrok.ai/js/samples/domains/chem/simila
 `getSimilarities(column, molecule = '', settings = {});`
 
 Produces a Datagrok [`DataFrame`](https://datagrok.ai/api/js/dg/classes/DataFrame) with a
-single [`Column`](https://datagrok.ai/api/js/dg/classes/Column), where the i-th element contains a similarity score for
+single [`Column`](https://datagrok.ai/api/js/dg/classes/Column) named `similarity`, where the i-th element contains a similarity score for
 the i-th element of the
 input `Column` ([code sample](https://public.datagrok.ai/js/samples/domains/chem/similarity-scoring-scores)).
 
