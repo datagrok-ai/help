@@ -895,6 +895,12 @@ Resources:
       VpcId:
         Ref: DatagrokVPC
       SecurityGroupIngress:
+        - Description: "Allow AMQP traffic and health checks from the RabbitMQ NLB"
+          IpProtocol: tcp
+          FromPort: 5672
+          ToPort: 5672
+          SourceSecurityGroupId:
+            Ref: RabbitmqSecurityGroup
         - Description: "Allow AMQP traffic from VPC"
           IpProtocol: tcp
           FromPort: 5672
@@ -1021,7 +1027,7 @@ Resources:
                 "pipeKey":"${grokPipeApiKey}" 
                 },
               "dockerSettings":{
-                "grokSpawnerApiKey":"test-x-api-key",
+                "grokSpawnerApiKey":"${grokSpawnerApiKey}",
                 "grokSpawnerHost":"${grokSpawnerHost}",
                 "grokSpawnerPort":8000,
                 "proxyRequestTimeout":300000,
@@ -1094,6 +1100,11 @@ Resources:
                         - "{{resolve:secretsmanager:${secret}:SecretString:apikey}}"
                         - secret:
                             Ref: GrokPipeApiKeySecret
+                    grokSpawnerApiKey:
+                      Fn::Sub:
+                        - "{{resolve:secretsmanager:${secret}:SecretString:apikey}}"
+                        - secret:
+                            Ref: GrokSpawnerApiKeySecret
           Essential: true
           Image:
             Fn::Sub:
@@ -1448,6 +1459,17 @@ Resources:
         - Key: datagrok.service
           Value: grok_spawner
     Type: AWS::IAM::Role
+  GrokSpawnerApiKeySecret:
+    Type: AWS::SecretsManager::Secret
+    Properties:
+      Name:
+        Fn::Sub: "${AWS::StackName}-GrokSpawnerApiKey"
+      Description: "Automatically generated API key Datagrok uses to call Grok Spawner"
+      GenerateSecretString:
+        SecretStringTemplate: '{"apikey": ""}'
+        GenerateStringKey: apikey
+        PasswordLength: 32
+        ExcludePunctuation: true
   GrokSpawnerService:
     DependsOn:
       - DatagrokTCP8000IntListener
@@ -1529,6 +1551,12 @@ Resources:
                 tag:
                   Ref: GrokSpawnerVersion
           Environment:
+            - Name: "GROK_SPAWNER_X_API_KEY"
+              Value:
+                Fn::Sub:
+                  - "{{resolve:secretsmanager:${secret}:SecretString:apikey}}"
+                  - secret:
+                      Ref: GrokSpawnerApiKeySecret
             - Name: "GROK_SPAWNER_ENVIRONMENT"
               Value:
                 Fn::Sub: "${AWS::StackName}"

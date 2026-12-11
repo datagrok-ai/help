@@ -1942,7 +1942,7 @@ Resources:
               true, "deployDemo": false, "deployTestDemo": false, "adminPassword":
               "${adminPassword}", "queueSettings":{ "amqpHost":"${amqpHost}", "amqpPort":
               5672, "amqpUser":"guest", "amqpPassword":"${amqpPassword}", "pipeHost":"${pipeHost}",
-              "pipeKey":"${grokPipeApiKey}" }, "dockerSettings":{ "grokSpawnerApiKey":"test-x-api-key",
+              "pipeKey":"${grokPipeApiKey}" }, "dockerSettings":{ "grokSpawnerApiKey":"${grokSpawnerApiKey}",
               "grokSpawnerHost":"${grokSpawnerHost}", "grokSpawnerPort":8000, "proxyRequestTimeout":300000,
               "registryProxyHost":"${registryProxyHost}", "registryProxyPort":5000
               }, "connectorsSettings":{ "dataframeParsingMode":"New Process", "externalDataFrameCompress":true,
@@ -1998,6 +1998,11 @@ Resources:
                 - '{{resolve:secretsmanager:${secret}:SecretString:apikey}}'
                 - secret:
                     Ref: GrokPipeApiKeySecret
+              grokSpawnerApiKey:
+                Fn::Sub:
+                - '{{resolve:secretsmanager:${secret}:SecretString:apikey}}'
+                - secret:
+                    Ref: GrokSpawnerApiKeySecret
               grokSpawnerHost:
                 Fn::Sub: ${DatagrokLoadBalancerInt.DNSName}
               pipeHost:
@@ -2713,6 +2718,17 @@ Resources:
       - Key: datagrok.service
         Value: grok_registry_proxy
     Type: AWS::IAM::Role
+  GrokSpawnerApiKeySecret:
+    Properties:
+      Description: Automatically generated API key Datagrok uses to call Grok Spawner
+      GenerateSecretString:
+        ExcludePunctuation: true
+        GenerateStringKey: apikey
+        PasswordLength: 32
+        SecretStringTemplate: '{"apikey": ""}'
+      Name:
+        Fn::Sub: ${AWS::StackName}-GrokSpawnerApiKey
+    Type: AWS::SecretsManager::Secret
   GrokSpawnerECRPolicy:
     Properties:
       Description:
@@ -2984,6 +3000,12 @@ Resources:
         - Condition: SUCCESS
           ContainerName: ResolvConf
         Environment:
+        - Name: GROK_SPAWNER_X_API_KEY
+          Value:
+            Fn::Sub:
+            - '{{resolve:secretsmanager:${secret}:SecretString:apikey}}'
+            - secret:
+                Ref: GrokSpawnerApiKeySecret
         - Name: GROK_SPAWNER_ENVIRONMENT
           Value:
             Fn::Sub: ${AWS::StackName}
@@ -3147,6 +3169,12 @@ Resources:
         Description: Allow all outbound traffic
         IpProtocol: '-1'
       SecurityGroupIngress:
+      - Description: Allow AMQP traffic and health checks from the RabbitMQ NLB
+        FromPort: 5672
+        IpProtocol: tcp
+        SourceSecurityGroupId:
+          Ref: RabbitmqSecurityGroup
+        ToPort: 5672
       - CidrIp:
           Ref: CIDR
         Description: Allow AMQP traffic from VPC
