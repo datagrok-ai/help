@@ -292,8 +292,6 @@ To add custom initialization to your viewer:
 
 And that's it! Now you can save layouts and projects with your viewer. Custom `initializationFunction` will run every time when you create the viewer including restore from projects or layouts.
 
-Declare the function in a package, with the viewer as its first input (`//input: viewer v`): it then runs for every user. A function registered at run time with `grok.functions.register`, and the `onInitializedScript` form, are data saved with the layout and run only for users who turned on **Settings** > **Beta** > **Allow event scripts**.
-
 <details>
 <summary>Example</summary>
 
