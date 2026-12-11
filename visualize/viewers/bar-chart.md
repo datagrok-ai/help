@@ -76,8 +76,7 @@ To show the spread of the values in each bar, set **Whiskers Type** in the **Y A
 * **Avg | ±StError**: the average plus and minus the standard error
 
 Error bars are drawn when **Value Aggr Type** matches the center the option names (**avg** or **med**).
-They are not drawn with **Relative Values** on, or when the stack column is the category column. To change
-their look, use **Whisker Color** and **Whisker Width** in the **Style** section.
+They are not drawn with **Relative Values** on. To change their look, use **Whisker Color** and **Whisker Width** in the **Style** section.
 
 ![Error bars in a bar chart](img/bar-chart-error-bars.gif)
 
