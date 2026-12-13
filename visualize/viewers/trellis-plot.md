@@ -15,8 +15,8 @@ grid layout looks similar to a garden trellis, hence the name trellis plot.
 
 There are two ways to add a trellis plot, visualized below:
 
-* click on the **Trellis plot** icon in the toolbox, and then customize the inner chart by clicking on the "gear" icon on
-  the left
+* click on the **Trellis plot** icon in the toolbox, and then pick the inner chart with the viewer icon in the top left
+  corner
 * create a viewer that you want to eventually become an inner chart, customize it the way you like, and then click
   on `Viewer | Use in Trellis`
 
@@ -31,18 +31,35 @@ To add the viewer from the console, use:
 
 ![viewers-as-trellis](img/viewers-as-trellis.gif)
 
-Typically, you want the data split by one or two columns. Use combo boxes on top of the control for that. Note that you
-can split data by one column per dimension.
+Typically, you want the data split by one or two columns. Use the column selectors below and to the left of the cells
+for that. Each dimension can be split by several columns: the categories nest, and each level gets its own labels.
 
-To change the inner viewer type, click on the viewer icon in the left top corner. To edit inner viewer's settings, use
-the "gear" icon next to it.
+To change the inner viewer type, click on the viewer icon in the left top corner. The inner viewer's main settings are
+next to it, and all of them are on the inner viewer's tab of the **Context Panel**.
 
 Trellis Plot automatically picks up element renderers for rendering categories. For instance, this is how it looks for
 chemical structures after performing [R-Group Analysis](../../datagrok/solutions/domains/chem/chem.md#r-groups-analysis):
 
 ![R-Group Analysis](../../uploads/chem/r-group-analysis.png "R-Group Analysis")
 
-## Labels
+## Category labels
+
+The trellis decides for each level of labels whether it reads across or along the axis, and how much room it gets:
+the labels of an axis never take more than 30% of the viewer. A level of narrow cells turns vertical while the wider
+groups above it stay horizontal, and a long label wraps between words before it turns. A label that still doesn't fit
+is shortened, and its tooltip shows the full categories. A missing category reads **(no value)**. Set **X Labels
+Orientation** or **Y Labels Orientation** to **Horz** or **Vert** to force one direction for every level.
+
+When the data is split by one column only, **Use Tiled View** lays the cells out in rows of **Tiles Per Row**, and a
+title above each tile names its category. Click a title to make its tile current.
+
+Hover over the labels of an axis to show the **+** and **-** icons that show more or fewer categories. When not every
+category fits, drag the scroll bar next to the labels or turn the mouse wheel over the cells. Click a label to select
+its rows.
+
+To move between cells, click a cell and use the arrow keys. Press **Esc** to clear the cell selection or filter.
+
+## Scatter plot labels
 
 When the inner viewer is a [scatter plot](scatter-plot.md#labels) with **Label Columns** set, each cell labels the
 rows you select, up to 20 per cell, in a smaller font. **Show Labels For** starts as **FilteredSelected** and doesn't
