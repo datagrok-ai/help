@@ -37,6 +37,12 @@ See also:
 - [Versioning policy](../../develop/dev-process/versioning-policy.md)
 - [Docker-Compose](../../deploy/docker-compose/docker-compose.mdx)
 
+## 2026-12-14 Datagrok 1.28.3 release
+
+### Fixed:
+
+* Authentication: Fixed an issue with `grok.dapi.fetchProxy` requests using `${EXTERNAL_TOKEN}` for users signed in with **Keep Token**
+
 ## 2026-12-09 Datagrok 1.28.2 release
 
 ### Improvements:
