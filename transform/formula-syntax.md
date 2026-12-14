@@ -45,6 +45,16 @@ ${IC50} / Avg($[IC50])
 ${VALUE} > Median($[VALUE])
 ```
 
+If a column name contains `]` or `\`, write them as `\]` and `\\` inside `$[...]`. If it contains `}`, write it as `]>`
+inside `${...}`. When you select a column from the list that opens on `$`, or drag a column into the formula, Datagrok
+writes `${...}` this way for you. When you rename a column, both its `${...}` and `$[...]` references follow, written
+this way.
+
+```javascript
+${IC50 [nM]} / Avg($[IC50 [nM\]])   // Column "IC50 [nM]"
+${Ratio ]>} * 2                       // Column "Ratio }"
+```
+
 ### Row index 
 
 Use `row` when the formula explicitly requires the row index.
@@ -105,6 +115,7 @@ Each operator also has a corresponding [function](functions/math-functions.md), 
 | `and`    | Logical conjunction of boolean `A` and `B`                       | [And(A, B)](functions/math-functions.md#and)            |
 | `&&`     | Logical conjunction of boolean `A` and `B`                       | [And(A, B)](functions/math-functions.md#and)            |
 | `or`     | Logical disjunction of boolean `A` and `B`                       | [Or(A, B)](functions/math-functions.md#or)              |
+| `\|\|`   | Logical disjunction of boolean `A` and `B`                       | [Or(A, B)](functions/math-functions.md#or)              |
 | `xor`    | Logical exclusive disjunction of boolean `A` and `B`             | [Xor(A, B)](functions/math-functions.md#xor)            |
 | `not`    | Logical negation of the `B`                                      | [Not(B)](functions/math-functions.md#not)               |
 | `!`      | Logical negation of the `B`                                      | [Not(B)](functions/math-functions.md#not)               |
@@ -112,6 +123,38 @@ Each operator also has a corresponding [function](functions/math-functions.md), 
 
 </div> 
 </details>
+
+Operators are evaluated in this order, from the first to the last. Operators of the same level are evaluated from left to right.
+
+1. `-`, `+`, and `!` before one operand, as in `-${A}` or `!${FLAG}`
+2. `^`
+3. `*`, `/`, `%`
+4. `+`, `-`
+5. `in`
+6. `==`, `!=`, `>`, `<`, `>=`, `<=`
+7. `not` at the start of a condition
+8. `and`, `&&`
+9. `xor`
+10. `or`, `||`
+
+For example, `${A} > 0 or ${A} < -10 and ${B}` means `${A} > 0 or (${A} < -10 and ${B})`,
+`${A} + 1 in [2, 3]` means `(${A} + 1) in [2, 3]`, and `not ${A} == 1` means `not (${A} == 1)`.
+Unlike `not`, `!` negates only the operand right after it: `!${FLAG} == true` means `(!${FLAG}) == true`.
+Inside a comparison, `not` also applies to one operand: `${A} == not ${B}` means `${A} == (not ${B})`.
+
+### Case expressions
+
+Use `case` to pick a value by conditions. The branches are checked in order, and the first one that holds gives the result,
+even when its value is empty. With no matching branch and no `else`, the result is empty.
+
+```javascript
+case when ${AGE} < 18 then "child" when ${AGE} < 65 then "adult" else "senior" end
+case ${RACE} when "Asian" then 1 when "Black" then 2 else 0 end
+```
+
+In the second form, `case X when Y`, the value `X` is compared with each `Y`. When `Y` is a condition, such as a
+comparison, a logical expression, or a function that returns `true` or `false` like `StartsWith`, `Y` is used as the
+condition itself, unless `X` is a condition too.
 
 ### Constants
 
