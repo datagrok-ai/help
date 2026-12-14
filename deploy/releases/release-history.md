@@ -17,9 +17,9 @@ keywords:
 
 | Service                                                                   | Docker Image                                                                                      |
 |---------------------------------------------------------------------------|---------------------------------------------------------------------------------------------------|
-| [Datagrok](../../develop/under-the-hood/infrastructure.md#1-core-components) | [datagrok/datagrok:1.28.2](https://hub.docker.com/r/datagrok/datagrok)                            |
+| [Datagrok](../../develop/under-the-hood/infrastructure.md#1-core-components) | [datagrok/datagrok:1.28.3](https://hub.docker.com/r/datagrok/datagrok)                            |
 | [Grok Connect](../../develop/under-the-hood/infrastructure.md#3-external-database-connectivity) | [datagrok/grok_connect:2.8.13](https://hub.docker.com/r/datagrok/grok_connect)                    |
-| Grok Spawner                                                              | [datagrok/grok_spawner:2.26.0](https://hub.docker.com/r/datagrok/grok_spawner)                     |
+| Grok Spawner                                                              | [datagrok/grok_spawner:2.27.0](https://hub.docker.com/r/datagrok/grok_spawner)                     |
 | Grok Pipe | [datagrok/grok_pipe:1.22.4](https://hub.docker.com/r/datagrok/grok_pipe) |
 | Grok Registry Proxy | [datagrok/grok_registry_proxy:1.31.1](https://hub.docker.com/r/datagrok/grok_registry_proxy) |
 
