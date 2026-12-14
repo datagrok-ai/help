@@ -81,6 +81,32 @@ When **Show Range Sliders** is enabled, interactive sliders appear on the inner 
 
 ![](img/trellis-inner-axes.gif)
 
+## Many cells
+
+A trellis builds an inner viewer for each cell only while they fit. Past 250 cells, or when a cell is smaller than the
+inner viewer needs, the trellis paints its cells itself, up to 250,000 of them:
+
+* A scatter plot, histogram, pie chart, bar chart, box plot, line chart, or density plot inside paints a small copy of
+  itself in each cell. The copy follows the inner viewer's settings, such as its colors, marker shapes, split, and
+  aggregation. The cells in view share one scale, as inner viewers do with **Global Scale** on.
+* Any other inner viewer, and any cell too small to paint the viewer in, becomes a heat map cell: its color shows the
+  cell's row count, and a strip at the foot shows the share of selected rows. Set the colors in **Style** > **Heat Map
+  Color Scheme**.
+
+Painted cells work like inner viewers. Hover over a cell to see what's under the pointer, such as a marker's values, a
+bin's range, or a slice's category with its row count. Click it to select those rows. Hover over or click a heat map
+cell to see or select all its rows. The arrow keys, filters, and selection work the same way.
+
+To paint the cells even where inner viewers fit, check **Style** > **Paint Cells**. Painting is much faster than inner
+viewers when the cells are many or the data is large.
+
+:::note developers
+
+A JS viewer paints its own trellis cells when it implements `JsViewer.createTrellisCellPainter`. See the
+[sample](https://public.datagrok.ai/js/samples/ui/viewers/trellis-cell-painter).
+
+:::
+
 ## Videos
 
 [![Trellis Plot](../../uploads/youtube/visualizations2.png "Open on Youtube")](https://www.youtube.com/watch?v=7MBXWzdC0-I&t=1560s)
@@ -127,6 +153,8 @@ When **Show Range Sliders** is enabled, interactive sliders appear on the inner 
 | Show Range Sliders | boolean | Shows range sliders for inner viewer axis. Available only if corresponding axes (X or Y) are shown. |
 | **Style** | | |
 | Auto Layout | boolean |  |
+| Paint Cells | boolean | Paints the cells on the trellis's canvas even where inner viewers fit, for an inner viewer that can paint them. |
+| Heat Map Color Scheme | list | Colours the heat map cells, painted when cells are too many or too small for inner viewers, by row count. |
 | Controls Font | string | Viewer controls elements font. |
 | **Legend** | | |
 | Legend Visibility | visibilitymode |  |
