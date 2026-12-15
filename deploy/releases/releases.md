@@ -36,7 +36,7 @@ Community: [Plugin releases](https://community.datagrok.ai/t/plugin-releases/775
 ### Highlights
 
 * **Grokky AI assistant** understands your current view and works with your choice of model provider. See [Grokky](../../explore/ai/grokky.md)
-* **Flow** app: build and run data pipelines by connecting functions, queries, files and viewers on a canvas. See [Flow](https://github.com/datagrok-ai/public/tree/master/packages/Flow#readme)
+* **Flow** app: build and run data pipelines by connecting functions, queries, files and viewers on a canvas. See [Flow](../../transform/flow.md)
 * **Crux chemistry engine** powers substructure and similarity search, rendering and reactions, and provides the new default sketcher
 * **Domains**: store and manage structured business data, such as plates, studies and compounds, directly in Datagrok. See [Domains](../../govern/catalog/domains.md)
 * **Custom category order in viewers**: order categories by another column, by a chemical property or manually, without changing the column's own order. See [Category order](../../visualize/table-view-1.md#category-order)
