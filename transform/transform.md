@@ -31,6 +31,8 @@ the commonly used routines:
 * [Select Random Rows](select-random-rows.md)
 * [Text to Columns](text-to-columns.md)
 
+To chain transformations, queries, and viewers into a pipeline you can rerun, use [Flow](flow.md).
+
 ## Aggregation
 
 Press Alt+A to open data aggregation tool
