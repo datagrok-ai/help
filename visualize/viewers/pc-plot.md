@@ -51,7 +51,7 @@ General:
 | Show Filtered Out Lines | boolean | Whether the filtered out values are shown. See also *Filtered Out Line Color* |
 | Transformation | string |  |
 | Filter | string | Formula that filters out rows to show. Examples: `${AGE}` > 20 or `${WEIGHT / 2)}` > 100, `${SEVERITY}` == 'Medium', `${RACE}`.endsWith('sian') |
-| Table | string |  |
+| Table | string | A table this viewer is bound to |
 | **Y Axis** | | |
 | Column Names | list | Columns to use |
 | Normalize Each Column | boolean | Determines the way a value is mapped to the vertical scale. TRUE: bottom is column minimum, top is column maximum. Use when columns contain values in different units FALSE: uses the same scale. This lets you compare values across columns if units are the same (for instance, use it for tracking change over time).' |

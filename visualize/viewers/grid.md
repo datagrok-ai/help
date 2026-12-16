@@ -757,7 +757,7 @@ or press Alt+C.
 | Add New Row On Last Row Edit | boolean | Automatically adds a new row in the end of the dataframe when the last row is edited The grid should also be in the editable mode |
 | Show Remove Row Icon | boolean | When [allowEditable] is true, allows user to remove the mouse over row. The grid should also be in the editable mode |
 | Filter | string | Formula that filters out rows to show. Examples: `${AGE}` > 20 or `${WEIGHT / 2)}` > 100, `${SEVERITY}` == 'Medium', `${RACE}`.endsWith('sian') |
-| Table | string |  |
+| Table | string | A table this viewer is bound to |
 | **Columns** | | |
 | Show Column Labels | boolean |  |
 | Col Header Height | number | Column header height. If not specified, it is calculated automatically. See also *Col Labels Orientation*, *Horz Col Labels Height* |
@@ -765,7 +765,7 @@ or press Alt+C.
 | Horz Col Labels Height | number | Height of the column labels when the orientation is horizontal, and *Col Header Height* is not specified. |
 | Frozen Columns | number |  |
 | Columns | list |  |
-| Max Heatmap Columns | number |  |
+| Max Heatmap Columns | number | Heat map only: the number of columns shown, numerical first, then categorical, in table order. Hidden columns don't count. |
 | **General** | | |
 | Show Friendly Name | boolean | When checked, friendly name gets shown underneath the column name. |
 | Top Level Default Menu | boolean | When set to false, default menu appears under the 'Grid' submenu. |

@@ -384,7 +384,7 @@ Drag-and-drop columns right from the grid to add the corresponding filters:
 | **Description** | | |
 | Show Title | boolean |  |
 | **Data** | | |
-| Table | string |  |
+| Table | string | A table this viewer is bound to |
 
 See also:
 

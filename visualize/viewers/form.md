@@ -86,7 +86,7 @@ Field color-coding and format are picked up from the corresponding grid, if poss
 | **Description** | | |
 | Show Title | boolean |  |
 | **Data** | | |
-| Table | string |  |
+| Table | string | A table this viewer is bound to |
 
 See also:
 

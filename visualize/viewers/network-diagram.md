@@ -112,7 +112,7 @@ General:
 | **Description** | | |
 | Show Title | boolean |  |
 | **Data** | | |
-| Table | string |  |
+| Table | string | A table this viewer is bound to |
 
 
 See also:

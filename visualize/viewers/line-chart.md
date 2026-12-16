@@ -117,7 +117,7 @@ Toggle each component on/off independently in the **Context Panel** to focus on 
 | Whiskers Type | string | Marker type for showing the distribution of the aggregated values when multiple values have the same X value |
 | Aggr Type | string |  |
 | Filter | string | Formula that filters out rows to show. Examples: `${AGE}` > 20 or `${WEIGHT / 2)}` > 100, `${SEVERITY}` == 'Medium', `${RACE}`.endsWith('sian') |
-| Table | string |  |
+| Table | string | A table this viewer is bound to |
 | **General** | | |
 | Pack Categories | boolean |  |
 | Overview Aggr Type | string |  |

@@ -48,7 +48,7 @@ For general viewer controls and interactions, see the [Table View](../table-view
 | Description Visibility Mode | visibilitymode |  |
 | **Data** | | |
 | Filter | string | Formula that filters out rows to show. Examples: `${AGE}` > 20 or `${WEIGHT / 2)}` > 100, `${SEVERITY}` == 'Medium', `${RACE}`.endsWith('sian') |
-| Table | string |  |
+| Table | string | A table this viewer is bound to |
 | **Style** | | |
 | Controls Font | string | Viewer controls elements font. |
 | **Description** | | |

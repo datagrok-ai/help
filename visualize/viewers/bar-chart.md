@@ -107,7 +107,7 @@ Year - Month' and 'Year - Quarter':
 | On Click | string | Determines what happens when you click on a bar. |
 | Category Order | string | How the categories are ordered under the *custom* sort type: by name, row count, an aggregated value, or manually; by default, in the column's own order. |
 | Filter | string | Formula that filters out rows to show. Examples: `${AGE}` > 20 or `${WEIGHT / 2)}` > 100, `${SEVERITY}` == 'Medium', `${RACE}`.endsWith('sian') |
-| Table | string |  |
+| Table | string | A table this viewer is bound to |
 | **X Axis** | | |
 | Split | string | A categorical column to split data on (each bar represents a category) |
 | Split Map | string | Time unit map function for *Split* (applicable to dates only). |

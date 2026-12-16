@@ -78,7 +78,7 @@ For instance, you would get the upper whisker inverted on the following data: [0
 | Category2 Map | string | Time unit map function for *Category 2 Column Names* (applicable to dates only). |
 | Category Order | string | How the categories are ordered: by name, row count, an aggregated value, or manually. |
 | Filter | string | Formula that filters out rows to show. Examples: `${AGE}` > 20 or `${WEIGHT / 2)}` > 100, `${SEVERITY}` == 'Medium', `${RACE}`.endsWith('sian') |
-| Table | string |  |
+| Table | string | A table this viewer is bound to |
 | **X Axis** | | |
 | Show Category Axis | boolean |  |
 | Show Category Selector | boolean |  |

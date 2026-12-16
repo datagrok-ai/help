@@ -42,7 +42,7 @@ Controls:
 | Y Category Order | string | How the Y axis categories are ordered: by name, row count, an aggregated value, or manually. |
 | Z Category Order | string | How the Z axis categories are ordered: by name, row count, an aggregated value, or manually. |
 | Filter | string | Formula that filters out rows to show. Examples: `${AGE}` > 20 or `${WEIGHT / 2)}` > 100, `${SEVERITY}` == 'Medium', `${RACE}`.endsWith('sian') |
-| Table | string |  |
+| Table | string | A table this viewer is bound to |
 | **X Axis** | | |
 | X | string |  |
 | X Axis Type | string |  |

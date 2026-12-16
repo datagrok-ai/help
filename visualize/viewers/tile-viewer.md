@@ -39,7 +39,7 @@ To edit the form, right-click and select "Edit form...".
 | **Data** | | |
 | Show Empty Lanes | boolean | When unchecked, lanes that contain no tiles (for instance, when the corresponding category is filtered out) are hidden. |
 | Filter | string | Formula that filters out rows to show. Examples: `${AGE}` > 20 or `${WEIGHT / 2)}` > 100, `${SEVERITY}` == 'Medium', `${RACE}`.endsWith('sian') |
-| Table | string |  |
+| Table | string | A table this viewer is bound to |
 | **Style** | | |
 | Tiles Font | string |  |
 | **Selection** | | |

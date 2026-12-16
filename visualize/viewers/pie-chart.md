@@ -85,7 +85,7 @@ To order the slices, set **Pie Sort Type** and **Pie Sort Order** in the **Data*
 | Category Order | string | How the categories are ordered under the *custom* sort type: by name, row count, an aggregated value, or manually; by default, in the column's own order. |
 | Include Nulls | boolean |  |
 | Filter | string | Formula that filters out rows to show. Examples: `${AGE}` > 20 or `${WEIGHT / 2)}` > 100, `${SEVERITY}` == 'Medium', `${RACE}`.endsWith('sian') |
-| Table | string |  |
+| Table | string | A table this viewer is bound to |
 | **Style** | | |
 | Mode | string | Pie or donut |
 | Show Center Label | boolean | Show text in the donut hole |
