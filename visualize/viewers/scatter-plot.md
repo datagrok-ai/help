@@ -316,6 +316,8 @@ Youtube")](https://www.youtube.com/watch?v=7MBXWzdC0-I&t=214s)
 | Show Filtered Out Points | boolean | When true, filtered out points are rendered using *Filtered Out Rows Color*. |
 | Axes Follow Filter | boolean | When true, scatter plot will zoom to an area defined by the range filters for X and Y columns, even if *Zoom And Filter* property is not set to "Zoom by Filter". |
 | Zoom And Filter | string | Determines the relationship between table filter and scatter plot area: * No action: they are disconnected * Filter by zoom: scatter plot acts as a filter; as you zoom in, points get filtered out * Zoom by filter: scatter plot focuses on the filtered points as the filter changes * Pack and zoom by filter: removes filtered out categories and focuses on the filtered points as the filter changes. |
+| X Category Order | string | How the X axis categories are ordered: by name, row count, an aggregated value, or manually. |
+| Y Category Order | string | How the Y axis categories are ordered: by name, row count, an aggregated value, or manually. |
 | Filter | string | Formula that filters out rows to show. Examples: `${AGE}` > 20 or `${WEIGHT / 2)}` > 100, `${SEVERITY}` == 'Medium', `${RACE}`.endsWith('sian') |
 | Table | string |  |
 | **X Axis** | | |
@@ -333,7 +335,7 @@ Youtube")](https://www.youtube.com/watch?v=7MBXWzdC0-I&t=214s)
 | X Whisker Min Column Name | string | Point lower bound for x axis whiskers. Selecting it disables *X Whisker Range*. |
 | X Whisker Max Column Name | string | Point upper bound for x axis whiskers. Selecting it disables *X Whisker Range*. |
 | X Whisker Range Column Name | string | Point range for x axis whiskers. Applied only if *X Whisker Min* and *X Whisker Max* are not set. |
-| X Axis Label Orientation | string |  |
+| X Axis Label Orientation | string | *45 degrees* applies only to plain-text labels; molecules and other rendered labels are not rotated. |
 | **Y Axis** | | |
 | Y Column Name | string | A column to use on the Y axis. Could be numerical or categorical. |
 | Y Map | string | Time unit map function for y column (applicable to dates only). |
@@ -353,7 +355,7 @@ Youtube")](https://www.youtube.com/watch?v=7MBXWzdC0-I&t=214s)
 | Color Map | string | Categorical coloring time unit map function (applicable to dates only). |
 | Show Color Selector | boolean |  |
 | Color Axis Type | string |  |
-| Invert Color Scheme | boolean |  |
+| Invert Color Scheme | boolean | Reverses the viewer's color scheme and the column's linear color-coding. Does not apply to the column's conditional or categorical color-coding. Affects this viewer only: the grid and other viewers keep their colors. |
 | Color Min | number |  |
 | Color Max | number |  |
 | **Size** | | |
@@ -374,7 +376,7 @@ Youtube")](https://www.youtube.com/watch?v=7MBXWzdC0-I&t=214s)
 | Marker Max Size | number |  |
 | **Labels** | | |
 | Label Column Names | list | Label columns to show next to the markers. |
-| Show Labels For | string | Determines the rows shown on the scatter plot. |
+| Show Labels For | string | Determines the rows shown on the scatter plot. In a trellis plot, labels are always shown for the selected rows. |
 | Display Labels | visibilitymode | Determines how to show marker label: * Always - show labels for all visible markers * Auto - show labels only for markers where enough space is available * Never - show no labels. |
 | Show Label Named Columns | visibilitymode | Determines whether to show column names next to label values. |
 | Use Label As Marker | boolean | If checked, display a label content as marker. |
@@ -399,7 +401,7 @@ Youtube")](https://www.youtube.com/watch?v=7MBXWzdC0-I&t=214s)
 | Allow Zoom | boolean |  |
 | Row Source | string | Determines the rows shown on the plot. |
 | Allow Dynamic Menus | boolean |  |
-| Show Context Menu | boolean | Properties common for all viewers todo: use code generation |
+| Show Context Menu | boolean | Whether the context menu is shown |
 | Title | string |  |
 | Description | string | Viewer description that gets shown at the *Descriptor Position*. Markup is supported. |
 | Help | string | Help to be shown when user clicks on the '?' icon on top. Could either be in markdown, or a URL (starting with '/' or 'http'). |
@@ -408,7 +410,7 @@ Youtube")](https://www.youtube.com/watch?v=7MBXWzdC0-I&t=214s)
 | **Style** | | |
 | Auto Layout | boolean |  |
 | Back Color | number |  |
-| Filtered Rows Color | number |  |
+| Filtered Rows Color | number | Its alpha is the opacity of all markers colored by the Color column too; a missing value keeps the Missing Value Color alpha. |
 | Filtered Out Rows Color | number |  |
 | Selected Rows Color | number |  |
 | Missing Value Color | number |  |
@@ -425,11 +427,11 @@ Youtube")](https://www.youtube.com/watch?v=7MBXWzdC0-I&t=214s)
 | Y Axis Width | number | Requires *Auto Axis Size* to be turned off. |
 | Axis Font | string |  |
 | Label Font | string |  |
+| Controls Font | string | Viewer controls elements font. |
 | Regression Line Color | number |  |
 | Moving Average Line Color | number |  |
 | Annotation Font | string |  |
 | Formula Font | string |  |
-| Controls Font | string | Viewer controls elements font. |
 | **Tooltip** | | |
 | Show Tooltip | string | Controls scatter plot tooltip visibility |
 | Show Labels | visibilitymode |  |
@@ -437,6 +439,11 @@ Youtube")](https://www.youtube.com/watch?v=7MBXWzdC0-I&t=214s)
 | Row Tooltip | string | Newline-separated list of column names to be used in a tooltip. Requires *showTooltip* to be enabled. |
 | Tooltip Delay | number | Delay in milliseconds before showing row tooltip |
 | Row Group Tooltip | string |  |
+| **Legend** | | |
+| Legend Visibility | visibilitymode |  |
+| Legend Position | flexautoposition |  |
+| **Description** | | |
+| Show Title | boolean |  |
 | **Statistics** | | |
 | Show Regression Line | boolean | Regression line visibility (toggle by pressing R). |
 | Show Regression Line Equation | boolean |  |
@@ -459,11 +466,6 @@ Youtube")](https://www.youtube.com/watch?v=7MBXWzdC0-I&t=214s)
 | Show Dataframe Annotation Regions | boolean |  |
 | Show Viewer Formula Lines | boolean | Control the visibility of viewer-level formula lines. Edit formula lines by right-clicking and selecting "Tools \| Formula Lines" from the popup menu. Requires the PowerPack plugin. |
 | Show Dataframe Formula Lines | boolean | Control the visibility of dataframe-originated formula lines. Edit formula lines by right-clicking and selecting "Tools \| Formula Lines" from the popup menu. Requires the PowerPack plugin. |
-| **Legend** | | |
-| Legend Visibility | visibilitymode |  |
-| Legend Position | flexautoposition |  |
-| **Description** | | |
-| Show Title | boolean |  |
 
 
 See also:

@@ -114,6 +114,7 @@ Toggle each component on/off independently in the **Context Panel** to focus on 
 | Y Aggr Types | list | Aggregation types for all columns |
 | Axes Follow Filter | boolean | When true, X axis is synchronized with the corresponding filter's range values. Otherwise, when the filter is changed points are filtered out on a chart but the min-max stays. |
 | Multi Axis | boolean | When true, multiple *Y Columns* charts get rendered on top of each other, otherwise they are stacked |
+| X Category Order | string | How the X axis categories are ordered: by name, row count, an aggregated value, or manually. |
 | Whiskers Type | string | Marker type for showing the distribution of the aggregated values when multiple values have the same X value |
 | Aggr Type | string |  |
 | Filter | string | Formula that filters out rows to show. Examples: `${AGE}` > 20 or `${WEIGHT / 2)}` > 100, `${SEVERITY}` == 'Medium', `${RACE}`.endsWith('sian') |
@@ -141,7 +142,7 @@ Toggle each component on/off independently in the **Context Panel** to focus on 
 | Outer Chart Margin Bottom | number |  |
 | Row Source | string | Determines the rows shown on the plot. |
 | Allow Dynamic Menus | boolean |  |
-| Show Context Menu | boolean | Properties common for all viewers todo: use code generation |
+| Show Context Menu | boolean | Whether the context menu is shown |
 | Title | string |  |
 | Description | string | Viewer description that gets shown at the *Descriptor Position*. Markup is supported. |
 | Help | string | Help to be shown when user clicks on the '?' icon on top. Could either be in markdown, or a URL (starting with '/' or 'http'). |
@@ -230,11 +231,11 @@ Toggle each component on/off independently in the **Context Panel** to focus on 
 | Statistical Process Line Color | number |  |
 | Statistical Process Area Color | number |  |
 | Statistical Process Rule Color | number |  |
+| Controls Font | string | Viewer controls elements font. |
 | Regression Line Color | number |  |
 | Moving Average Line Color | number |  |
 | Annotation Font | string |  |
 | Formula Font | string |  |
-| Controls Font | string | Viewer controls elements font. |
 | **Tooltip** | | |
 | Show Tooltip | string | Controls scatter plot tooltip visibility |
 | Show Labels | visibilitymode |  |
@@ -250,6 +251,8 @@ Toggle each component on/off independently in the **Context Panel** to focus on 
 | Show Dataframe Annotation Regions | boolean |  |
 | Show Viewer Formula Lines | boolean | Control the visibility of viewer-level formula lines. Edit formula lines by right-clicking and selecting "Tools \| Formula Lines" from the popup menu. Requires the PowerPack plugin. |
 | Show Dataframe Formula Lines | boolean | Control the visibility of dataframe-originated formula lines. Edit formula lines by right-clicking and selecting "Tools \| Formula Lines" from the popup menu. Requires the PowerPack plugin. |
+| **Description** | | |
+| Show Title | boolean |  |
 | **Statistics** | | |
 | Show Regression Line | boolean | Regression line visibility (toggle by pressing R). |
 | Show Regression Line Equation | boolean |  |
@@ -265,8 +268,6 @@ Toggle each component on/off independently in the **Context Panel** to focus on 
 | Moving Average Window Unit | string | Window unit (*Points*, a row count, by default): * *Absolute* — a width in X-axis units, for a numeric X axis. * *Days*, *Weeks*, *Months*, *Quarters*, *Years* — a fixed time period, for a datetime X axis (falls back to *Points* when X is not datetime). |
 | Show Moving Average Deviation | boolean | Shades a ±1 standard deviation band around the line. |
 | Moving Average Per Category | boolean | Splits the average by category (color column on the scatter plot, Split column on the line chart), up to 20. |
-| **Description** | | |
-| Show Title | boolean |  |
 
 See also:
 

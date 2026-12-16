@@ -91,7 +91,7 @@ General:
 | Select Edges On Click | boolean |  |
 | On Node Expand Function | string | Loads external data; called when you double-click on a node. The specified function gets called with the node value as a single argument. Its signature: `dataframe expand(dynamic nodeId)`. |
 | Allow Dynamic Menus | boolean |  |
-| Show Context Menu | boolean | Properties common for all viewers todo: use code generation |
+| Show Context Menu | boolean | Whether the context menu is shown |
 | Title | string |  |
 | Description | string | Viewer description that gets shown at the *Descriptor Position*. Markup is supported. |
 | Help | string | Help to be shown when user clicks on the '?' icon on top. Could either be in markdown, or a URL (starting with '/' or 'http'). |
@@ -99,6 +99,8 @@ General:
 | Description Visibility Mode | visibilitymode |  |
 | **Style** | | |
 | Auto Layout | boolean |  |
+| Node Label Font | string | Font of the node labels. |
+| Edge Label Font | string | Font of the edge labels (see **Edge Label**). |
 | Edge Linear Color Scheme | list |  |
 | Edge Categorical Color Scheme | list |  |
 | Node1 Linear Color Scheme | list |  |

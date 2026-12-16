@@ -61,7 +61,7 @@ General:
 | Color Map | string | Categorical coloring time unit map function (applicable to dates only). |
 | Show Color Selector | boolean |  |
 | Color Axis Type | string |  |
-| Invert Color Scheme | boolean |  |
+| Invert Color Scheme | boolean | Reverses the viewer's color scheme and the column's linear color-coding. Does not apply to the column's conditional or categorical color-coding. Affects this viewer only: the grid and other viewers keep their colors. |
 | Color Min | number |  |
 | Color Max | number |  |
 | **Box Plot** | | |
@@ -96,7 +96,7 @@ General:
 | Horz Margin | number |  |
 | Row Source | string | Determines the rows shown on the plot. |
 | Allow Dynamic Menus | boolean |  |
-| Show Context Menu | boolean | Properties common for all viewers todo: use code generation |
+| Show Context Menu | boolean | Whether the context menu is shown |
 | Title | string |  |
 | Description | string | Viewer description that gets shown at the *Descriptor Position*. Markup is supported. |
 | Help | string | Help to be shown when user clicks on the '?' icon on top. Could either be in markdown, or a URL (starting with '/' or 'http'). |

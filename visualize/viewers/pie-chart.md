@@ -68,7 +68,7 @@ Controls:
 | Margin Bottom | number |  |
 | Row Source | string | Determines the rows shown on the plot. |
 | Allow Dynamic Menus | boolean |  |
-| Show Context Menu | boolean | Properties common for all viewers todo: use code generation |
+| Show Context Menu | boolean | Whether the context menu is shown |
 | Title | string |  |
 | Description | string | Viewer description that gets shown at the *Descriptor Position*. Markup is supported. |
 | Help | string | Help to be shown when user clicks on the '?' icon on top. Could either be in markdown, or a URL (starting with '/' or 'http'). |
@@ -76,8 +76,9 @@ Controls:
 | Description Visibility Mode | visibilitymode |  |
 | **Data** | | |
 | Category Map | string | Category time unit map function (applicable to dates only). |
-| Pie Sort Type | string | Sort by value, by category, or in a *custom* order. See [Category order](../table-view-1.md#category-order). |
+| Pie Sort Type | string |  |
 | Pie Sort Order | string |  |
+| Category Order | string | How the categories are ordered under the *custom* sort type: by name, row count, an aggregated value, or manually; by default, in the column's own order. |
 | Include Nulls | boolean |  |
 | Filter | string | Formula that filters out rows to show. Examples: `${AGE}` > 20 or `${WEIGHT / 2)}` > 100, `${SEVERITY}` == 'Medium', `${RACE}`.endsWith('sian') |
 | Table | string |  |

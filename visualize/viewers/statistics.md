@@ -31,6 +31,28 @@ The results include a set of frequently used statistics, among them the measures
 * number of unique values
 * number of missing values
 
+## Properties
+
+| Property | Type | Description |
+|----------|------|-------------|
+| **General** | | |
+| Column Names | list |  |
+| Stats | list |  |
+| Back Color | number |  |
+| Row Source | string | Determines the rows shown on the plot. |
+| Allow Dynamic Menus | boolean |  |
+| Show Context Menu | boolean | Whether the context menu is shown |
+| Title | string |  |
+| Description | string | Viewer description that gets shown at the *Descriptor Position*. Markup is supported. |
+| Help | string | Help to be shown when user clicks on the '?' icon on top. Could either be in markdown, or a URL (starting with '/' or 'http'). |
+| Description Position | flexposition |  |
+| Description Visibility Mode | visibilitymode |  |
+| **Data** | | |
+| Filter | string | Formula that filters out rows to show. Examples: `${AGE}` > 20 or `${WEIGHT / 2)}` > 100, `${SEVERITY}` == 'Medium', `${RACE}`.endsWith('sian') |
+| Table | string |  |
+| **Description** | | |
+| Show Title | boolean |  |
+
 ## Videos
 
 [![Statistics](../../uploads/youtube/visualizations2.png "Open on Youtube")](https://www.youtube.com/watch?v=7MBXWzdC0-I&t=2863s)

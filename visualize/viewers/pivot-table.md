@@ -27,6 +27,35 @@ To configure your pivot table, use these fields:
 
 For general viewer controls and interactions, see the [Table View](../table-view-1.md) page.
 
+## Properties
+
+| Property | Type | Description |
+|----------|------|-------------|
+| **General** | | |
+| Show Header | boolean |  |
+| Show Command Bar | boolean |  |
+| Pivot Column Names | list |  |
+| Group By Column Names | list |  |
+| Aggregate Column Names | list |  |
+| Aggregate Agg Types | list |  |
+| Viewer Settings | list |  |
+| Filtering Enabled | boolean | Filters dataframe based on current row. works only if rowSource is set to All. See also "rowSource". |
+| Row Source | string | Determines the rows shown on the plot. |
+| Allow Dynamic Menus | boolean |  |
+| Show Context Menu | boolean | Whether the context menu is shown |
+| Title | string |  |
+| Description | string | Viewer description that gets shown at the *Descriptor Position*. Markup is supported. |
+| Help | string | Help to be shown when user clicks on the '?' icon on top. Could either be in markdown, or a URL (starting with '/' or 'http'). |
+| Description Position | flexposition |  |
+| Description Visibility Mode | visibilitymode |  |
+| **Data** | | |
+| Filter | string | Formula that filters out rows to show. Examples: `${AGE}` > 20 or `${WEIGHT / 2)}` > 100, `${SEVERITY}` == 'Medium', `${RACE}`.endsWith('sian') |
+| Table | string |  |
+| **Style** | | |
+| Controls Font | string | Viewer controls elements font. |
+| **Description** | | |
+| Show Title | boolean |  |
+
 See also:
 
 * [Aggregate rows](../../transform/aggregate-rows.md)

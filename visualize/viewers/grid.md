@@ -764,7 +764,8 @@ or press Alt+C.
 | Vert Col Labels Height | number | Height of the column labels when the orientation is vertical, and *Col Header Height* is not specified. |
 | Horz Col Labels Height | number | Height of the column labels when the orientation is horizontal, and *Col Header Height* is not specified. |
 | Frozen Columns | number |  |
-| Max Heatmap Columns | number | Heat map only: the number of columns shown, numerical first, then categorical, in table order. Hidden columns don't count. |
+| Columns | list |  |
+| Max Heatmap Columns | number |  |
 | **General** | | |
 | Show Friendly Name | boolean | When checked, friendly name gets shown underneath the column name. |
 | Top Level Default Menu | boolean | When set to false, default menu appears under the 'Grid' submenu. |
@@ -815,7 +816,6 @@ or press Alt+C.
 | Column Header Types | list |  |
 | Cell Style | gridcellstyle |  |
 | Current Row Cell Style | gridcellstyle |  |
-| Columns | list |  |
 | Is Heatmap | boolean |  |
 | Row Source | string | Determines the rows shown on the plot. |
 | Allow Dynamic Menus | boolean |  |
@@ -824,18 +824,6 @@ or press Alt+C.
 | Help | string | Help to be shown when user clicks on the '?' icon on top. Could either be in markdown, or a URL (starting with '/' or 'http'). |
 | Description Position | flexposition |  |
 | Description Visibility Mode | visibilitymode |  |
-| Horz Align | string |  |
-| Vert Align | string |  |
-| Tooltip | string | When defined, overrides the default cell tooltip |
-| Cursor | string |  |
-| Text Wrap | string |  |
-| Text Color | number |  |
-| Back Color | number |  |
-| Text Vertical | boolean |  |
-| Image Scale | number | Applies to image columns only |
-| Opacity | number | Applies to image columns only |
-| Element | element | For 'html' cell types only |
-| Choices | list | When defined, the cell editor becomes a combo box with the specified values |
 | **Rows** | | |
 | Row Height | number | Applicable only to grid |
 | **Selection** | | |
@@ -860,11 +848,6 @@ or press Alt+C.
 | Row Tooltip | string | Newline-separated list of column names to be used in a tooltip. Requires *showTooltip* to be enabled. |
 | **Description** | | |
 | Show Title | boolean |  |
-| **Margin** | | |
-| Margin Left | number |  |
-| Margin Right | number |  |
-| Margin Top | number |  |
-| Margin Bottom | number |  |
 
 ## Resources
 
