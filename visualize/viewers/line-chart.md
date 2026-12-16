@@ -109,21 +109,20 @@ Toggle each component on/off independently in the **Context Panel** to focus on 
 | Property | Type | Description |
 |----------|------|-------------|
 | **Data** | | |
-| Split Column Names | list | A categorical column by which lines are split |
-| Overview Column Name | string | Defines a Y column for the chart on the bottom used for zooming |
-| Y Aggr Types | list | Aggregation types for all columns |
+| Split | list | A categorical column by which lines are split |
+| Overview | string | Defines a Y column for the chart on the bottom used for zooming |
 | Axes Follow Filter | boolean | When true, X axis is synchronized with the corresponding filter's range values. Otherwise, when the filter is changed points are filtered out on a chart but the min-max stays. |
 | Multi Axis | boolean | When true, multiple *Y Columns* charts get rendered on top of each other, otherwise they are stacked |
+| X Category Order | string | How the X axis categories are ordered: by name, row count, an aggregated value, or manually. |
 | Whiskers Type | string | Marker type for showing the distribution of the aggregated values when multiple values have the same X value |
 | Aggr Type | string |  |
 | Filter | string | Formula that filters out rows to show. Examples: `${AGE}` > 20 or `${WEIGHT / 2)}` > 100, `${SEVERITY}` == 'Medium', `${RACE}`.endsWith('sian') |
-| Table | string |  |
+| Table | string | A table this viewer is bound to |
 | **General** | | |
 | Pack Categories | boolean |  |
 | Overview Aggr Type | string |  |
 | Overview Type | string |  |
 | Left Panel | string | Show additional chart on the left |
-| Chart Types | list |  |
 | Line Color | number |  |
 | Back Color | number |  |
 | Axis Line Color | number |  |
@@ -141,17 +140,17 @@ Toggle each component on/off independently in the **Context Panel** to focus on 
 | Outer Chart Margin Bottom | number |  |
 | Row Source | string | Determines the rows shown on the plot. |
 | Allow Dynamic Menus | boolean |  |
-| Show Context Menu | boolean | Properties common for all viewers todo: use code generation |
+| Show Context Menu | boolean | Whether the context menu is shown |
 | Title | string |  |
 | Description | string | Viewer description that gets shown at the *Descriptor Position*. Markup is supported. |
 | Help | string | Help to be shown when user clicks on the '?' icon on top. Could either be in markdown, or a URL (starting with '/' or 'http'). |
 | Description Position | flexposition |  |
 | Description Visibility Mode | visibilitymode |  |
 | **X Axis** | | |
-| X Column Name | string | Column to be used on the X axis |
+| X | string | Column to be used on the X axis |
 | X Map | string | Time unit map function for x column (applicable to dates only). |
 | X Axis Type | string |  |
-| Segment Column Name | string | When defined, background is colored according to the segment column. Example: time series data with the "stimuli" column |
+| Segment | string | When defined, background is colored according to the segment column. Example: time series data with the "stimuli" column |
 | Invert X Axis | boolean |  |
 | Show X Axis | boolean |  |
 | Show X Selector | boolean |  |
@@ -160,11 +159,10 @@ Toggle each component on/off independently in the **Context Panel** to focus on 
 | X Axis Tickmarks Mode | axistickmarksmode |  |
 | X Min | number |  |
 | X Max | number |  |
-| X Axis Custom Tickmarks | list |  |
 | **Y Axis** | | |
 | Y Min | number |  |
 | Y Max | number |  |
-| Y Column Names | list | Numerical columns to be used on Y axes. Depending on the * |
+| Y | list | Numerical columns to be used on Y axes. Depending on the * |
 | Y Axis Type | string |  |
 | Show Y Axis | boolean |  |
 | Y Global Scale | boolean |  |
@@ -175,18 +173,17 @@ Toggle each component on/off independently in the **Context Panel** to focus on 
 | Show Y Selectors | boolean |  |
 | Show Aggr Selectors | boolean |  |
 | Show Split Selector | boolean |  |
-| Y Axis Custom Tickmarks | list |  |
 | **Size** | | |
-| Markers Size Column Name | string |  |
-| Markers Size Aggr Type | string |  |
-| Marker Size Scaling | string | Linear or logarithmic scale for the marker *Size* column. |
+| Size | string |  |
+| Size Aggr Type | string |  |
+| Size Scaling | string | Linear or logarithmic scale for the marker *Size* column. |
 | **Marker** | | |
-| Markers Column Name | string | A categorical column that determines the shape of the markers. |
+| Markers | string | A categorical column that determines the shape of the markers. |
 | Markers Map | string | Marker category time unit map function (applicable to dates only). |
 | Marker Type | string |  |
 | Marker Size | number |  |
 | Show Markers | visibilitymode | A boolean column that determines whether to show markers. |
-| Markers Visibility Column Name | string |  |
+| Markers Visibility | string |  |
 | **Lines** | | |
 | Line Width | number |  |
 | Line Coloring Type | string |  |
@@ -230,14 +227,14 @@ Toggle each component on/off independently in the **Context Panel** to focus on 
 | Statistical Process Line Color | number |  |
 | Statistical Process Area Color | number |  |
 | Statistical Process Rule Color | number |  |
+| Controls Font | string | Viewer controls elements font. |
 | Regression Line Color | number |  |
 | Moving Average Line Color | number |  |
 | Annotation Font | string |  |
 | Formula Font | string |  |
-| Controls Font | string | Viewer controls elements font. |
 | **Tooltip** | | |
 | Show Tooltip | string | Controls scatter plot tooltip visibility |
-| Show Labels | visibilitymode |  |
+| Show Column Names | visibilitymode |  |
 | Row Tooltip | string | Newline-separated list of column names to be used in a tooltip. Requires *showTooltip* to be enabled. |
 | Row Group Tooltip | string |  |
 | **Legend** | | |
@@ -250,6 +247,8 @@ Toggle each component on/off independently in the **Context Panel** to focus on 
 | Show Dataframe Annotation Regions | boolean |  |
 | Show Viewer Formula Lines | boolean | Control the visibility of viewer-level formula lines. Edit formula lines by right-clicking and selecting "Tools \| Formula Lines" from the popup menu. Requires the PowerPack plugin. |
 | Show Dataframe Formula Lines | boolean | Control the visibility of dataframe-originated formula lines. Edit formula lines by right-clicking and selecting "Tools \| Formula Lines" from the popup menu. Requires the PowerPack plugin. |
+| **Description** | | |
+| Show Title | boolean |  |
 | **Statistics** | | |
 | Show Regression Line | boolean | Regression line visibility (toggle by pressing R). |
 | Show Regression Line Equation | boolean |  |
@@ -259,14 +258,12 @@ Toggle each component on/off independently in the **Context Panel** to focus on 
 | Show Mean Absolute Error | boolean |  |
 | Show Root Mean Square Error | boolean |  |
 | Regression Per Category | boolean | Splits the regression by category. Supports up to 20 categories; otherwise, a common regression line is shown. |
-| Regression Zero Intercept | boolean | Forces the line through the origin (y = a·x). r² is then computed against the uncentered total sum of squares (Σy²) and is not comparable with the free-intercept r². |
+| Zero Intercept | boolean | Forces the line through the origin (y = a·x). r² is then computed against the uncentered total sum of squares (Σy²) and is not comparable with the free-intercept r². |
 | Show Moving Average Line | boolean | Moving (rolling) average line visibility. |
 | Moving Average Window | number | Trailing window size, interpreted per *Moving Average Window Unit*: a count of *Points*, an *Absolute* width in X-axis units, or that many time periods (e.g. 30 *Days*, 3 *Months*). |
 | Moving Average Window Unit | string | Window unit (*Points*, a row count, by default): * *Absolute* — a width in X-axis units, for a numeric X axis. * *Days*, *Weeks*, *Months*, *Quarters*, *Years* — a fixed time period, for a datetime X axis (falls back to *Points* when X is not datetime). |
 | Show Moving Average Deviation | boolean | Shades a ±1 standard deviation band around the line. |
 | Moving Average Per Category | boolean | Splits the average by category (color column on the scatter plot, Split column on the line chart), up to 20. |
-| **Description** | | |
-| Show Title | boolean |  |
 
 See also:
 

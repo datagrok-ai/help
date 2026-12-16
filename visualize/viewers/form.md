@@ -74,9 +74,8 @@ Field color-coding and format are picked up from the corresponding grid, if poss
 | Show Column Selector | boolean |  |
 | Show Save File | boolean |  |
 | Show Open File | boolean |  |
-| Sketch State | map |  |
 | Allow Dynamic Menus | boolean |  |
-| Show Context Menu | boolean | Properties common for all viewers todo: use code generation |
+| Show Context Menu | boolean | Whether the context menu is shown |
 | Title | string |  |
 | Description | string | Viewer description that gets shown at the *Descriptor Position*. Markup is supported. |
 | Help | string | Help to be shown when user clicks on the '?' icon on top. Could either be in markdown, or a URL (starting with '/' or 'http'). |
@@ -87,7 +86,7 @@ Field color-coding and format are picked up from the corresponding grid, if poss
 | **Description** | | |
 | Show Title | boolean |  |
 | **Data** | | |
-| Table | string |  |
+| Table | string | A table this viewer is bound to |
 
 See also:
 

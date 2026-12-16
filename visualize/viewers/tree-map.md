@@ -69,10 +69,10 @@ example, you can:
 | Property | Type | Description |
 |----------|------|-------------|
 | **General** | | |
-| Split By Column Names | list |  |
-| Color Column Name | string |  |
+| Split By | list |  |
+| Color | string |  |
 | Color Aggr Type | string |  |
-| Size Column Name | string |  |
+| Size | string |  |
 | Size Aggr Type | string |  |
 | Default Color | number |  |
 | Show Column Selection Panel | boolean |  |
@@ -82,7 +82,7 @@ example, you can:
 | Outer Margin Bottom | number |  |
 | Row Source | string | Determines the rows shown on the plot. |
 | Allow Dynamic Menus | boolean |  |
-| Show Context Menu | boolean | Properties common for all viewers todo: use code generation |
+| Show Context Menu | boolean | Whether the context menu is shown |
 | Title | string |  |
 | Description | string | Viewer description that gets shown at the *Descriptor Position*. Markup is supported. |
 | Help | string | Help to be shown when user clicks on the '?' icon on top. Could either be in markdown, or a URL (starting with '/' or 'http'). |
@@ -95,7 +95,7 @@ example, you can:
 | Show Selected Rows | boolean | When checked, selected rows are highlighted using the selected rows color. When unchecked, cells keep their regular color coding. |
 | **Data** | | |
 | Filter | string | Formula that filters out rows to show. Examples: `${AGE}` > 20 or `${WEIGHT / 2)}` > 100, `${SEVERITY}` == 'Medium', `${RACE}`.endsWith('sian') |
-| Table | string |  |
+| Table | string | A table this viewer is bound to |
 | **Description** | | |
 | Show Title | boolean |  |
 

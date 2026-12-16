@@ -37,16 +37,15 @@ General:
 | Property | Type | Description |
 |----------|------|-------------|
 | **General** | | |
-| X Column Names | list | Columns to use on the X axis |
-| Y Column Names | list | Column to use on the Y axis |
+| X | list | Columns to use on the X axis |
+| Y | list | Column to use on the Y axis |
 | Cell Plot Type | string |  |
 | Show X Axes | boolean |  |
 | Show Y Axes | boolean |  |
 | Back Color | number |  |
-| Inner Viewer Look | lookandfeel |  |
 | Row Source | string | Determines the rows shown on the plot. |
 | Allow Dynamic Menus | boolean |  |
-| Show Context Menu | boolean | Properties common for all viewers todo: use code generation |
+| Show Context Menu | boolean | Whether the context menu is shown |
 | Title | string |  |
 | Description | string | Viewer description that gets shown at the *Descriptor Position*. Markup is supported. |
 | Help | string | Help to be shown when user clicks on the '?' icon on top. Could either be in markdown, or a URL (starting with '/' or 'http'). |
@@ -57,7 +56,7 @@ General:
 | Auto Layout | boolean |  |
 | **Data** | | |
 | Filter | string | Formula that filters out rows to show. Examples: `${AGE}` > 20 or `${WEIGHT / 2)}` > 100, `${SEVERITY}` == 'Medium', `${RACE}`.endsWith('sian') |
-| Table | string |  |
+| Table | string | A table this viewer is bound to |
 | **Description** | | |
 | Show Title | boolean |  |
 

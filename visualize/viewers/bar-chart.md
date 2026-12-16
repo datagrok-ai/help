@@ -80,6 +80,12 @@ They are not drawn with **Relative Values** on. To change their look, use **Whis
 
 ![Error bars in a bar chart](img/bar-chart-error-bars.gif)
 
+### Bar order
+
+To sort the bars, set **Bar Sort Type** and **Bar Sort Order** in the **Y Axis** section of the
+**Context Panel**. With the *custom* sort type, **Category Order** in the **Data** section sets the
+order. For details, see [Category order](../table-view-1.md#category-order).
+
 ### Dates and years, quarters, months
 
 You can categorize DateTime columns using special functions, such as 'Year', 'Month', 'Quarter', '
@@ -99,26 +105,26 @@ Year - Month' and 'Year - Quarter':
 | **Data** | | |
 | Row Source | string | Determines the rows shown on the scatter plot. |
 | On Click | string | Determines what happens when you click on a bar. |
+| Category Order | string | How the categories are ordered under the *custom* sort type: by name, row count, an aggregated value, or manually; by default, in the column's own order. |
 | Filter | string | Formula that filters out rows to show. Examples: `${AGE}` > 20 or `${WEIGHT / 2)}` > 100, `${SEVERITY}` == 'Medium', `${RACE}`.endsWith('sian') |
-| Table | string |  |
-| Category Order | string | The custom order of the categories. See [Category order](../table-view-1.md#category-order). |
+| Table | string | A table this viewer is bound to |
 | **X Axis** | | |
-| Split Column Name | string | A categorical column to split data on (each bar represents a category) |
+| Split | string | A categorical column to split data on (each bar represents a category) |
 | Split Map | string | Time unit map function for *Split* (applicable to dates only). |
 | Show Category Values | boolean |  |
 | Show Values Instead Of Categories | boolean |  |
 | Show Category Selector | boolean |  |
 | **Y Axis** | | |
-| Value Column Name | string | Value column. See *Value Aggr Type* for aggregation options. |
+| Value | string | Value column. See *Value Aggr Type* for aggregation options. |
 | Value Aggr Type | string | Value aggregation. |
+| Whiskers Type | string | Error bars on each bar: the median with quartiles, or the average with the min and max, standard deviation, or standard error. Drawn when Value Aggr Type is the center the choice names (Avg or Med), not under Relative Values. |
 | Relative Values | boolean | When true, each outermost bar is of the same width. This mode is useful for comparing relative value frequency when the *Stack* column is specified. |
 | Include Nulls | boolean | Indicates whether the "no data" bar should appear when the *Split* value is not present. |
-| Bar Sort Type | string | Whether to sort bars *by category*, *by value*, or in a *custom* order. See also *Bar Sort Order* and [Category order](../table-view-1.md#category-order). |
+| Bar Sort Type | string | Whether to sort bars *by category*, *by value*, or in a *custom* order (see *Category Order*). See also *Bar Sort Order* |
 | Bar Sort Order | string | Whether the bars should be sorted in ascending or descending order. See also *Bar Sort Type*. |
-| Whiskers Type | string | Error bars on each bar: the median with quartiles, or the average with the min and max, standard deviation, or standard error. See [Error bars](#error-bars). |
 | Axis Type | string |  |
-| Value Min | number |  |
-| Value Max | number |  |
+| Min | number |  |
+| Max | number |  |
 | Show Value Axis | boolean |  |
 | Show Value Selector | boolean |  |
 | **General** | | |
@@ -141,23 +147,23 @@ Year - Month' and 'Year - Quarter':
 | Show Empty Bars | boolean | Indicates whether categories with no matching rows should appear as zero-height bars. |
 | Show Labels | string |  |
 | Allow Dynamic Menus | boolean |  |
-| Show Context Menu | boolean | Properties common for all viewers todo: use code generation |
+| Show Context Menu | boolean | Whether the context menu is shown |
 | Title | string |  |
 | Description | string | Viewer description that gets shown at the *Descriptor Position*. Markup is supported. |
 | Help | string | Help to be shown when user clicks on the '?' icon on top. Could either be in markdown, or a URL (starting with '/' or 'http'). |
 | Description Position | flexposition |  |
 | Description Visibility Mode | visibilitymode |  |
 | **Color** | | |
-| Color Column Name | string | Numerical column to be used for color-coding. The values in the bin get aggregated using the *Color Aggr Type* property. |
+| Color | string | Numerical column to be used for color-coding. The values in the bin get aggregated using the *Color Aggr Type* property. |
 | Color Aggr Type | string | Color aggregation type. |
 | Invert Color Scheme | boolean |  |
 | Linear Color Scheme | list |  |
 | **Stack** | | |
-| Stack Column Name | string | A categorical column to further split data on. Each category would become a part of the bar resulting from *Split*. Shows stacked bars only when *Value Aggr Type* is additive. |
+| Stack | string | A categorical column to further split data on. Each category would become a part of the bar resulting from *Split*. Shows stacked bars only when *Value Aggr Type* is additive. |
 | Stack Map | string | Time unit map function for *Stack* (applicable to dates only). |
 | Show Stack Selector | boolean |  |
 | Show Stack Value | string | Shows, inside each stack segment that fits the label, its share of the bar in percent or its aggregated value. See *Stack Value Format*. |
-| Stack Value Format | string | Number format for the stack values. *Auto* keeps two significant digits. |
+| Stack Value Format | string | Number format for the stack values. *Auto* keeps two significant digits, so large numbers read as whole (60%) and only small ones get the digits that tell them apart (0.00011%). |
 | **Selection** | | |
 | Show Selected Rows | boolean | Whether the selected rows are indicated. Only works for cumulative aggregations such as count. |
 | **Style** | | |
@@ -175,21 +181,23 @@ Year - Month' and 'Year - Quarter':
 | Axis Font | string |  |
 | Min Text Height | number |  |
 | Show Clipped Bar Indicators | boolean | When enabled, shows hatched areas and arrows on bars that are clipped by the value axis range. |
-| Whisker Color | number | Color of the error bars. See [Error bars](#error-bars). |
-| Whisker Width | number | Line width of the error bars. See [Error bars](#error-bars). |
+| Whisker Color | number | Color of the error bars. |
+| Whisker Width | number | Line width of the error bars. |
+| Controls Font | string | Viewer controls elements font. |
 | Annotation Font | string |  |
 | Formula Font | string |  |
-| Controls Font | string | Viewer controls elements font. |
-| **Annotations** | | |
-| Show Viewer Annotation Regions | boolean |  |
-| Show Dataframe Annotation Regions | boolean |  |
-| Show Viewer Formula Lines | boolean | Control the visibility of viewer-level formula lines. Edit formula lines by right-clicking and selecting "Tools \| Formula Lines" from the popup menu. Requires the PowerPack plugin. |
-| Show Dataframe Formula Lines | boolean | Control the visibility of dataframe-originated formula lines. Edit formula lines by right-clicking and selecting "Tools \| Formula Lines" from the popup menu. Requires the PowerPack plugin. |
 | **Legend** | | |
 | Legend Visibility | visibilitymode |  |
 | Legend Position | flexautoposition |  |
 | **Description** | | |
 | Show Title | boolean |  |
+| **Annotations** | | |
+| Show Viewer Annotation Regions | boolean |  |
+| Show Dataframe Annotation Regions | boolean |  |
+| Show Viewer Formula Lines | boolean | Control the visibility of viewer-level formula lines. Edit formula lines by right-clicking and selecting "Tools \| Formula Lines" from the popup menu. Requires the PowerPack plugin. |
+| Show Dataframe Formula Lines | boolean | Control the visibility of dataframe-originated formula lines. Edit formula lines by right-clicking and selecting "Tools \| Formula Lines" from the popup menu. Requires the PowerPack plugin. |
+
+For **Whiskers Type**, **Whisker Color** and **Whisker Width**, see [Error bars](#error-bars).
 
 See also:
 

@@ -73,9 +73,10 @@ The system provides interaction with files of the following extensions:
 | Property | Type | Description |
 |----------|------|-------------|
 | **General** | | |
-| Region Column Name | string |  |
-| Color Column Name | string |  |
+| Region | string |  |
+| Color | string |  |
 | Color Aggr Type | string |  |
+| Map | string |  |
 | Show Color Scale | boolean |  |
 | Show Color Selector | boolean |  |
 | Allow Pan Zoom | boolean |  |
@@ -83,7 +84,7 @@ The system provides interaction with files of the following extensions:
 | Categorical Color Scheme | list | Applies only to columns with 100+ categories; below that, the column's color coding is used. |
 | Row Source | string | Determines the rows shown on the plot. |
 | Allow Dynamic Menus | boolean |  |
-| Show Context Menu | boolean | Properties common for all viewers todo: use code generation |
+| Show Context Menu | boolean | Whether the context menu is shown |
 | Title | string |  |
 | Description | string | Viewer description that gets shown at the *Descriptor Position*. Markup is supported. |
 | Help | string | Help to be shown when user clicks on the '?' icon on top. Could either be in markdown, or a URL (starting with '/' or 'http'). |
@@ -91,7 +92,7 @@ The system provides interaction with files of the following extensions:
 | Description Visibility Mode | visibilitymode |  |
 | **Data** | | |
 | Filter | string | Formula that filters out rows to show. Examples: `${AGE}` > 20 or `${WEIGHT / 2)}` > 100, `${SEVERITY}` == 'Medium', `${RACE}`.endsWith('sian') |
-| Table | string |  |
+| Table | string | A table this viewer is bound to |
 | **Style** | | |
 | Controls Font | string | Viewer controls elements font. |
 | **Description** | | |

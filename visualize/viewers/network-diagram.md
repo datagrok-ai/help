@@ -41,25 +41,25 @@ General:
 | Property | Type | Description |
 |----------|------|-------------|
 | **General** | | |
-| Node1 Column Name | string |  |
-| Node2 Column Name | string |  |
-| Edge Color Column Name | string |  |
+| Node1 | string |  |
+| Node2 | string |  |
+| Edge Color Column | string |  |
 | Edge Color Aggr Type | string |  |
-| Edge Width Column Name | string |  |
+| Edge Width Column | string |  |
 | Edge Width Aggr Type | string |  |
-| Node1 Size Column Name | string |  |
+| Node1 Size | string |  |
 | Node1 Size Aggr Type | string |  |
-| Node2 Size Column Name | string |  |
+| Node2 Size | string |  |
 | Node2 Size Aggr Type | string |  |
-| Node1 Color Column Name | string |  |
+| Node1 Color Column | string |  |
 | Node1 Color Aggr Type | string |  |
-| Node2 Color Column Name | string |  |
+| Node2 Color Column | string |  |
 | Node2 Color Aggr Type | string |  |
-| Node1 Image Column Name | string |  |
-| Node2 Image Column Name | string |  |
-| Node1 Label Column Name | string |  |
-| Node2 Label Column Name | string |  |
-| Edge Label Column Name | string | Column whose value is shown on each edge, such as the type of a transformation. An edge whose filtered rows differ in the value shows a warning sign instead, and its tooltip lists the values. |
+| Node1 Image | string |  |
+| Node2 Image | string |  |
+| Node1 Label | string |  |
+| Node2 Label | string |  |
+| Edge Label | string | Column whose value is shown on each edge, such as the type of a transformation. An edge whose filtered rows differ in the value shows a warning sign instead, and its tooltip lists the values. |
 | Node1 Shape | shapetype |  |
 | Node1 Color | number |  |
 | Node1 Img | string | put url, or url with placeholders ... to apply individual img |
@@ -91,7 +91,7 @@ General:
 | Select Edges On Click | boolean |  |
 | On Node Expand Function | string | Loads external data; called when you double-click on a node. The specified function gets called with the node value as a single argument. Its signature: `dataframe expand(dynamic nodeId)`. |
 | Allow Dynamic Menus | boolean |  |
-| Show Context Menu | boolean | Properties common for all viewers todo: use code generation |
+| Show Context Menu | boolean | Whether the context menu is shown |
 | Title | string |  |
 | Description | string | Viewer description that gets shown at the *Descriptor Position*. Markup is supported. |
 | Help | string | Help to be shown when user clicks on the '?' icon on top. Could either be in markdown, or a URL (starting with '/' or 'http'). |
@@ -99,6 +99,8 @@ General:
 | Description Visibility Mode | visibilitymode |  |
 | **Style** | | |
 | Auto Layout | boolean |  |
+| Node Label Font | string | Font of the node labels. |
+| Edge Label Font | string | Font of the edge labels (see **Edge Label**). |
 | Edge Linear Color Scheme | list |  |
 | Edge Categorical Color Scheme | list |  |
 | Node1 Linear Color Scheme | list |  |
@@ -110,7 +112,7 @@ General:
 | **Description** | | |
 | Show Title | boolean |  |
 | **Data** | | |
-| Table | string |  |
+| Table | string | A table this viewer is bound to |
 
 
 See also:

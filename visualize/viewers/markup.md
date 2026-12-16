@@ -47,7 +47,7 @@ Here is how to embed iframes:
 | Mode | textinterpretationmode |  |
 | Markup Enabled | boolean | Whether the rendered html is passed through Grok's [Markup] engine (don't confuse it with the Markup that might be used for html rendering) |
 | Allow Dynamic Menus | boolean |  |
-| Show Context Menu | boolean | Properties common for all viewers todo: use code generation |
+| Show Context Menu | boolean | Whether the context menu is shown |
 | Title | string |  |
 | Description | string | Viewer description that gets shown at the *Descriptor Position*. Markup is supported. |
 | Help | string | Help to be shown when user clicks on the '?' icon on top. Could either be in markdown, or a URL (starting with '/' or 'http'). |
@@ -56,7 +56,7 @@ Here is how to embed iframes:
 | **Description** | | |
 | Show Title | boolean |  |
 | **Data** | | |
-| Table | string |  |
+| Table | string | A table this viewer is bound to |
 
 
 See also:

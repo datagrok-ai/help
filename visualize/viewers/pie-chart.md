@@ -32,6 +32,10 @@ Controls:
 | Alt+F         | Show in full screen |
 | Segment click | Select segment      |
 
+To order the slices, set **Pie Sort Type** and **Pie Sort Order** in the **Data** section of the
+**Context Panel**. With the *custom* sort type, **Category Order** sets the order. For details, see
+[Category order](../table-view-1.md#category-order).
+
 ## Videos
 
 [![Pie Chart](../../uploads/youtube/visualizations2.png "Open on Youtube")](https://www.youtube.com/watch?v=7MBXWzdC0-I&t=1486s)
@@ -42,10 +46,10 @@ Controls:
 | Property | Type | Description |
 |----------|------|-------------|
 | **General** | | |
-| Category Column Name | string |  |
-| Segment Angle Column Name | string |  |
+| Category | string |  |
+| Segment Angle | string |  |
 | Segment Angle Aggr Type | string |  |
-| Segment Length Column Name | string |  |
+| Segment Length | string |  |
 | Segment Length Aggr Type | string |  |
 | On Click | string | Action to be performed when you click on a pie |
 | Start Angle | number |  |
@@ -68,7 +72,7 @@ Controls:
 | Margin Bottom | number |  |
 | Row Source | string | Determines the rows shown on the plot. |
 | Allow Dynamic Menus | boolean |  |
-| Show Context Menu | boolean | Properties common for all viewers todo: use code generation |
+| Show Context Menu | boolean | Whether the context menu is shown |
 | Title | string |  |
 | Description | string | Viewer description that gets shown at the *Descriptor Position*. Markup is supported. |
 | Help | string | Help to be shown when user clicks on the '?' icon on top. Could either be in markdown, or a URL (starting with '/' or 'http'). |
@@ -76,11 +80,12 @@ Controls:
 | Description Visibility Mode | visibilitymode |  |
 | **Data** | | |
 | Category Map | string | Category time unit map function (applicable to dates only). |
-| Pie Sort Type | string | Sort by value, by category, or in a *custom* order. See [Category order](../table-view-1.md#category-order). |
+| Pie Sort Type | string | Determines pie sort type (by value, by category, or in a *custom* order - see *Category Order*). See also *Pie Sort Order* |
 | Pie Sort Order | string |  |
+| Category Order | string | How the categories are ordered under the *custom* sort type: by name, row count, an aggregated value, or manually; by default, in the column's own order. |
 | Include Nulls | boolean |  |
 | Filter | string | Formula that filters out rows to show. Examples: `${AGE}` > 20 or `${WEIGHT / 2)}` > 100, `${SEVERITY}` == 'Medium', `${RACE}`.endsWith('sian') |
-| Table | string |  |
+| Table | string | A table this viewer is bound to |
 | **Style** | | |
 | Mode | string | Pie or donut |
 | Show Center Label | boolean | Show text in the donut hole |

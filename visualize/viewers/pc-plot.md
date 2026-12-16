@@ -20,6 +20,9 @@ time, and therefore do not have a natural order. Therefore, different axis arran
 To change columns, set "Column Names" via the context panel. To rearrange columns, drag a column name to the desired
 location.
 
+The same "Column Names" property also sets which columns use a logarithmic axis. A log axis applies only to a
+column whose values are all positive.
+
 :::note developers
 
 To add the viewer from the console, use:
@@ -51,17 +54,16 @@ General:
 | Show Filtered Out Lines | boolean | Whether the filtered out values are shown. See also *Filtered Out Line Color* |
 | Transformation | string |  |
 | Filter | string | Formula that filters out rows to show. Examples: `${AGE}` > 20 or `${WEIGHT / 2)}` > 100, `${SEVERITY}` == 'Medium', `${RACE}`.endsWith('sian') |
-| Table | string |  |
+| Table | string | A table this viewer is bound to |
 | **Y Axis** | | |
 | Column Names | list | Columns to use |
-| Log Columns Column Names | list | Columns where logarithmic axis is used. Should be a subset of *Column Names*. |
 | Normalize Each Column | boolean | Determines the way a value is mapped to the vertical scale. TRUE: bottom is column minimum, top is column maximum. Use when columns contain values in different units FALSE: uses the same scale. This lets you compare values across columns if units are the same (for instance, use it for tracking change over time).' |
 | **Color** | | |
-| Color Column Name | string |  |
+| Color | string |  |
 | Color Map | string | Categorical coloring time unit map function (applicable to dates only). |
 | Show Color Selector | boolean |  |
 | Color Axis Type | string |  |
-| Invert Color Scheme | boolean |  |
+| Invert Color Scheme | boolean | Reverses the viewer's color scheme and the column's linear color-coding. Does not apply to the column's conditional or categorical color-coding. Affects this viewer only: the grid and other viewers keep their colors. |
 | Color Min | number |  |
 | Color Max | number |  |
 | **Box Plot** | | |
@@ -96,7 +98,7 @@ General:
 | Horz Margin | number |  |
 | Row Source | string | Determines the rows shown on the plot. |
 | Allow Dynamic Menus | boolean |  |
-| Show Context Menu | boolean | Properties common for all viewers todo: use code generation |
+| Show Context Menu | boolean | Whether the context menu is shown |
 | Title | string |  |
 | Description | string | Viewer description that gets shown at the *Descriptor Position*. Markup is supported. |
 | Help | string | Help to be shown when user clicks on the '?' icon on top. Could either be in markdown, or a URL (starting with '/' or 'http'). |

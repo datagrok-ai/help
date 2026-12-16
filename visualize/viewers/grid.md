@@ -757,13 +757,14 @@ or press Alt+C.
 | Add New Row On Last Row Edit | boolean | Automatically adds a new row in the end of the dataframe when the last row is edited The grid should also be in the editable mode |
 | Show Remove Row Icon | boolean | When [allowEditable] is true, allows user to remove the mouse over row. The grid should also be in the editable mode |
 | Filter | string | Formula that filters out rows to show. Examples: `${AGE}` > 20 or `${WEIGHT / 2)}` > 100, `${SEVERITY}` == 'Medium', `${RACE}`.endsWith('sian') |
-| Table | string |  |
+| Table | string | A table this viewer is bound to |
 | **Columns** | | |
 | Show Column Labels | boolean |  |
 | Col Header Height | number | Column header height. If not specified, it is calculated automatically. See also *Col Labels Orientation*, *Horz Col Labels Height* |
 | Vert Col Labels Height | number | Height of the column labels when the orientation is vertical, and *Col Header Height* is not specified. |
 | Horz Col Labels Height | number | Height of the column labels when the orientation is horizontal, and *Col Header Height* is not specified. |
 | Frozen Columns | number |  |
+| Columns | list |  |
 | Max Heatmap Columns | number | Heat map only: the number of columns shown, numerical first, then categorical, in table order. Hidden columns don't count. |
 | **General** | | |
 | Show Friendly Name | boolean | When checked, friendly name gets shown underneath the column name. |
@@ -806,16 +807,12 @@ or press Alt+C.
 | Row Header Back Color | number |  |
 | Global Color Scaling | boolean | true: colors are scaled based on the global min/max in all numerical columns false: colors are scaled based on the column min/max. Applicable only to heatmap. |
 | Heatmap Colors | boolean | Whether the heatmap should be color-coded (you might want to do it programmatically) See also [globalColorScaling] |
-| Margin Left | number |  |
-| Margin Top | number |  |
-| Margin Right | number |  |
-| Margin Bottom | number |  |
-| Allow Sticky Meta | allowstickymetatype |  |
+| Left | number |  |
+| Top | number |  |
+| Right | number |  |
+| Bottom | number |  |
+| Show Sticky Meta | allowstickymetatype |  |
 | Sync New Columns | boolean | Determines whether newly added columns are added to the grid |
-| Column Header Types | list |  |
-| Cell Style | gridcellstyle |  |
-| Current Row Cell Style | gridcellstyle |  |
-| Columns | list |  |
 | Is Heatmap | boolean |  |
 | Row Source | string | Determines the rows shown on the plot. |
 | Allow Dynamic Menus | boolean |  |
@@ -824,18 +821,6 @@ or press Alt+C.
 | Help | string | Help to be shown when user clicks on the '?' icon on top. Could either be in markdown, or a URL (starting with '/' or 'http'). |
 | Description Position | flexposition |  |
 | Description Visibility Mode | visibilitymode |  |
-| Horz Align | string |  |
-| Vert Align | string |  |
-| Tooltip | string | When defined, overrides the default cell tooltip |
-| Cursor | string |  |
-| Text Wrap | string |  |
-| Text Color | number |  |
-| Back Color | number |  |
-| Text Vertical | boolean |  |
-| Image Scale | number | Applies to image columns only |
-| Opacity | number | Applies to image columns only |
-| Element | element | For 'html' cell types only |
-| Choices | list | When defined, the cell editor becomes a combo box with the specified values |
 | **Rows** | | |
 | Row Height | number | Applicable only to grid |
 | **Selection** | | |
@@ -853,18 +838,13 @@ or press Alt+C.
 | Categorical Color Scheme | list | Applies only to columns with 100+ categories; below that, the column's color coding is used. |
 | **Tooltip** | | |
 | Show Tooltip | string | Controls grid tooltip visibility |
-| Show Labels | visibilitymode |  |
+| Show Column Names | visibilitymode |  |
 | Show Cell Tooltip | boolean |  |
 | Show Visible Columns In Tooltip | boolean | Include currently visible columns in a tooltip |
 | Show Column Tooltip | boolean |  |
 | Row Tooltip | string | Newline-separated list of column names to be used in a tooltip. Requires *showTooltip* to be enabled. |
 | **Description** | | |
 | Show Title | boolean |  |
-| **Margin** | | |
-| Margin Left | number |  |
-| Margin Right | number |  |
-| Margin Top | number |  |
-| Margin Bottom | number |  |
 
 ## Resources
 

@@ -35,11 +35,11 @@ change its columns, or reset the filters.
 | Property | Type | Description |
 |----------|------|-------------|
 | **General** | | |
-| X Column Name | string | Column to be put on the X axis |
-| Y Column Name | string | Column to be put on the Y axis |
+| X | string | Column to be put on the X axis |
+| Y | string | Column to be put on the Y axis |
 | Row Source | string | Determines the rows shown on the plot. |
 | Allow Dynamic Menus | boolean |  |
-| Show Context Menu | boolean | Properties common for all viewers todo: use code generation |
+| Show Context Menu | boolean | Whether the context menu is shown |
 | Title | string |  |
 | Description | string | Viewer description that gets shown at the *Descriptor Position*. Markup is supported. |
 | Help | string | Help to be shown when user clicks on the '?' icon on top. Could either be in markdown, or a URL (starting with '/' or 'http'). |
@@ -47,7 +47,7 @@ change its columns, or reset the filters.
 | Description Visibility Mode | visibilitymode |  |
 | **Data** | | |
 | Filter | string | Formula that filters out rows to show. Examples: `${AGE}` > 20 or `${WEIGHT / 2)}` > 100, `${SEVERITY}` == 'Medium', `${RACE}`.endsWith('sian') |
-| Table | string |  |
+| Table | string | A table this viewer is bound to |
 | **Style** | | |
 | Controls Font | string | Viewer controls elements font. |
 | **Description** | | |
