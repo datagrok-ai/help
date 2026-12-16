@@ -20,6 +20,9 @@ time, and therefore do not have a natural order. Therefore, different axis arran
 To change columns, set "Column Names" via the context panel. To rearrange columns, drag a column name to the desired
 location.
 
+The same "Column Names" property also sets which columns use a logarithmic axis. A log axis applies only to a
+column whose values are all positive.
+
 :::note developers
 
 To add the viewer from the console, use:
