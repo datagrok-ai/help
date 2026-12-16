@@ -32,6 +32,10 @@ Controls:
 | Alt+F         | Show in full screen |
 | Segment click | Select segment      |
 
+To order the slices, set **Pie Sort Type** and **Pie Sort Order** in the **Data** section of the
+**Context Panel**. With the *custom* sort type, **Category Order** sets the order. For details, see
+[Category order](../table-view-1.md#category-order).
+
 ## Videos
 
 [![Pie Chart](../../uploads/youtube/visualizations2.png "Open on Youtube")](https://www.youtube.com/watch?v=7MBXWzdC0-I&t=1486s)
@@ -76,7 +80,7 @@ Controls:
 | Description Visibility Mode | visibilitymode |  |
 | **Data** | | |
 | Category Map | string | Category time unit map function (applicable to dates only). |
-| Pie Sort Type | string |  |
+| Pie Sort Type | string | Determines pie sort type (by value, by category, or in a *custom* order - see *Category Order*). See also *Pie Sort Order* |
 | Pie Sort Order | string |  |
 | Category Order | string | How the categories are ordered under the *custom* sort type: by name, row count, an aggregated value, or manually; by default, in the column's own order. |
 | Include Nulls | boolean |  |

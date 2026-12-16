@@ -80,6 +80,12 @@ They are not drawn with **Relative Values** on. To change their look, use **Whis
 
 ![Error bars in a bar chart](img/bar-chart-error-bars.gif)
 
+### Bar order
+
+To sort the bars, set **Bar Sort Type** and **Bar Sort Order** in the **Y Axis** section of the
+**Context Panel**. With the *custom* sort type, **Category Order** in the **Data** section sets the
+order. For details, see [Category order](../table-view-1.md#category-order).
+
 ### Dates and years, quarters, months
 
 You can categorize DateTime columns using special functions, such as 'Year', 'Month', 'Quarter', '
@@ -111,7 +117,7 @@ Year - Month' and 'Year - Quarter':
 | **Y Axis** | | |
 | Value | string | Value column. See *Value Aggr Type* for aggregation options. |
 | Value Aggr Type | string | Value aggregation. |
-| Whiskers Type | string | Error bars on each bar, drawn when Value Aggr Type is the center the choice names (Avg or Med). Not drawn under Relative Values. |
+| Whiskers Type | string | Error bars on each bar: the median with quartiles, or the average with the min and max, standard deviation, or standard error. Drawn when Value Aggr Type is the center the choice names (Avg or Med), not under Relative Values. |
 | Relative Values | boolean | When true, each outermost bar is of the same width. This mode is useful for comparing relative value frequency when the *Stack* column is specified. |
 | Include Nulls | boolean | Indicates whether the "no data" bar should appear when the *Split* value is not present. |
 | Bar Sort Type | string | Whether to sort bars *by category*, *by value*, or in a *custom* order (see *Category Order*). See also *Bar Sort Order* |
@@ -175,8 +181,8 @@ Year - Month' and 'Year - Quarter':
 | Axis Font | string |  |
 | Min Text Height | number |  |
 | Show Clipped Bar Indicators | boolean | When enabled, shows hatched areas and arrows on bars that are clipped by the value axis range. |
-| Whisker Color | number |  |
-| Whisker Width | number |  |
+| Whisker Color | number | Color of the error bars. |
+| Whisker Width | number | Line width of the error bars. |
 | Controls Font | string | Viewer controls elements font. |
 | Annotation Font | string |  |
 | Formula Font | string |  |
@@ -190,6 +196,8 @@ Year - Month' and 'Year - Quarter':
 | Show Dataframe Annotation Regions | boolean |  |
 | Show Viewer Formula Lines | boolean | Control the visibility of viewer-level formula lines. Edit formula lines by right-clicking and selecting "Tools \| Formula Lines" from the popup menu. Requires the PowerPack plugin. |
 | Show Dataframe Formula Lines | boolean | Control the visibility of dataframe-originated formula lines. Edit formula lines by right-clicking and selecting "Tools \| Formula Lines" from the popup menu. Requires the PowerPack plugin. |
+
+For **Whiskers Type**, **Whisker Color** and **Whisker Width**, see [Error bars](#error-bars).
 
 See also:
 
