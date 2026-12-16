@@ -530,9 +530,8 @@ Drag any component's header to see
 highlighted drop zones, then dock it where you need it. You can: 
 
 * dock components into highlighted drop zones  
-* float panels or [info panes](#info-panes) as separate windows; drag a floating window near a
-  corner of its view and it sticks there, staying in the corner when the view resizes (in a Table
-  View, the corners keep the grid's header and scroll bars clear). Drag it away to free it  
+* float panels or [info panes](#info-panes) as separate windows; a floating window dragged into a
+  corner of its view sticks there  
 * stack components vertically or horizontally  
 * resize any docked area  
 * [split views](#views) to work side-by-side
@@ -558,12 +557,6 @@ components (e.g., viewers) inside the view without affecting the global layout.
 - Certain views (e.g., Table View) include their own `view.dockManager`  
 - Arranges viewers and UI components _within_ the view  
 - Nested components cannot undock to global workspace
-
-**Floating windows**  
-- `dockManager.autoStickToCorners` (on by default): windows dragged near a corner stick to it
-- `dockManager.stickInsets`: where the corners lie inside the host (Table View: top 24, right 16, bottom 16)
-- `dockManager.autoOpacity` (off by default): windows are half-transparent while the mouse is outside them;
-  saved with the layout
 
 </details>
 
