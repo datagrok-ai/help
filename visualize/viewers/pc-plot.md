@@ -54,10 +54,9 @@ General:
 | Table | string |  |
 | **Y Axis** | | |
 | Column Names | list | Columns to use |
-| Log Columns Column Names | list | Columns where logarithmic axis is used. Should be a subset of *Column Names*. |
 | Normalize Each Column | boolean | Determines the way a value is mapped to the vertical scale. TRUE: bottom is column minimum, top is column maximum. Use when columns contain values in different units FALSE: uses the same scale. This lets you compare values across columns if units are the same (for instance, use it for tracking change over time).' |
 | **Color** | | |
-| Color Column Name | string |  |
+| Color | string |  |
 | Color Map | string | Categorical coloring time unit map function (applicable to dates only). |
 | Show Color Selector | boolean |  |
 | Color Axis Type | string |  |

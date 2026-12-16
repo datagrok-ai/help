@@ -315,13 +315,13 @@ Youtube")](https://www.youtube.com/watch?v=7MBXWzdC0-I&t=214s)
 | Filter Out Invalid | boolean | Invalid are null values and not positive numbers if axis is logarithmic. |
 | Show Filtered Out Points | boolean | When true, filtered out points are rendered using *Filtered Out Rows Color*. |
 | Axes Follow Filter | boolean | When true, scatter plot will zoom to an area defined by the range filters for X and Y columns, even if *Zoom And Filter* property is not set to "Zoom by Filter". |
-| Zoom And Filter | string | Determines the relationship between table filter and scatter plot area: * No action: they are disconnected * Filter by zoom: scatter plot acts as a filter; as you zoom in, points get filtered out * Zoom by filter: scatter plot focuses on the filtered points as the filter changes * Pack and zoom by filter: removes filtered out categories and focuses on the filtered points as the filter changes. |
+| Zoom and Filter | string | Determines the relationship between table filter and scatter plot area: * No action: they are disconnected * Filter by zoom: scatter plot acts as a filter; as you zoom in, points get filtered out * Zoom by filter: scatter plot focuses on the filtered points as the filter changes * Pack and zoom by filter: removes filtered out categories and focuses on the filtered points as the filter changes. |
 | X Category Order | string | How the X axis categories are ordered: by name, row count, an aggregated value, or manually. |
 | Y Category Order | string | How the Y axis categories are ordered: by name, row count, an aggregated value, or manually. |
 | Filter | string | Formula that filters out rows to show. Examples: `${AGE}` > 20 or `${WEIGHT / 2)}` > 100, `${SEVERITY}` == 'Medium', `${RACE}`.endsWith('sian') |
 | Table | string |  |
 | **X Axis** | | |
-| X Column Name | string | A column to use on the X axis. Could be numerical or categorical. |
+| X | string | A column to use on the X axis. Could be numerical or categorical. |
 | X Map | string | Time unit map function for x column (applicable to dates only). |
 | X Axis Type | string |  |
 | Invert X Axis | boolean |  |
@@ -332,12 +332,12 @@ Youtube")](https://www.youtube.com/watch?v=7MBXWzdC0-I&t=214s)
 | Show X Selector | boolean |  |
 | Show X Histogram | boolean | Shows a distribution histogram along the X axis (at the top) |
 | Histogram Bins | number | Number of bins for axis histograms |
-| X Whisker Min Column Name | string | Point lower bound for x axis whiskers. Selecting it disables *X Whisker Range*. |
-| X Whisker Max Column Name | string | Point upper bound for x axis whiskers. Selecting it disables *X Whisker Range*. |
-| X Whisker Range Column Name | string | Point range for x axis whiskers. Applied only if *X Whisker Min* and *X Whisker Max* are not set. |
+| X Whisker Min | string | Point lower bound for x axis whiskers. Selecting it disables *X Whisker Range*. |
+| X Whisker Max | string | Point upper bound for x axis whiskers. Selecting it disables *X Whisker Range*. |
+| X Whisker Range | string | Point range for x axis whiskers. Applied only if *X Whisker Min* and *X Whisker Max* are not set. |
 | X Axis Label Orientation | string | *45 degrees* applies only to plain-text labels; molecules and other rendered labels are not rotated. |
 | **Y Axis** | | |
-| Y Column Name | string | A column to use on the Y axis. Could be numerical or categorical. |
+| Y | string | A column to use on the Y axis. Could be numerical or categorical. |
 | Y Map | string | Time unit map function for y column (applicable to dates only). |
 | Y Axis Type | string |  |
 | Invert Y Axis | boolean |  |
@@ -347,11 +347,11 @@ Youtube")](https://www.youtube.com/watch?v=7MBXWzdC0-I&t=214s)
 | Show Y Axis | boolean |  |
 | Show Y Selector | boolean |  |
 | Show Y Histogram | boolean | Shows a distribution histogram along the Y axis (on the right) |
-| Y Whisker Min Column Name | string | Point lower bound for y axis whiskers. Selecting it disables *Y Whisker Range*. |
-| Y Whisker Max Column Name | string | Point upper bound for y axis whiskers. Selecting it disables *Y Whisker Range*. |
-| Y Whisker Range Column Name | string | Point range for y axis whiskers. Applied only if *Y Whisker Min* and *Y Whisker Max* are not set. |
+| Y Whisker Min | string | Point lower bound for y axis whiskers. Selecting it disables *Y Whisker Range*. |
+| Y Whisker Max | string | Point upper bound for y axis whiskers. Selecting it disables *Y Whisker Range*. |
+| Y Whisker Range | string | Point range for y axis whiskers. Applied only if *Y Whisker Min* and *Y Whisker Max* are not set. |
 | **Color** | | |
-| Color Column Name | string | A column to be used for color-coding. Could be numerical or categorical. If not set, *Filtered Rows Color* is used for markers that pass the filter. Color palettes could defined either for columns in the column context panel, or via *Linear Color Scheme* and *Categorical Color Scheme* properties. |
+| Color | string | A column to be used for color-coding. Could be numerical or categorical. If not set, *Filtered Rows Color* is used for markers that pass the filter. Color palettes could defined either for columns in the column context panel, or via *Linear Color Scheme* and *Categorical Color Scheme* properties. |
 | Color Map | string | Categorical coloring time unit map function (applicable to dates only). |
 | Show Color Selector | boolean |  |
 | Color Axis Type | string |  |
@@ -359,12 +359,12 @@ Youtube")](https://www.youtube.com/watch?v=7MBXWzdC0-I&t=214s)
 | Color Min | number |  |
 | Color Max | number |  |
 | **Size** | | |
-| Size Column Name | string | A numerical column to use for size-coding markers. See also *Marker Min Size* and *Marker Max Size*. |
+| Size | string | A numerical column to use for size-coding markers. See also *Marker Min Size* and *Marker Max Size*. |
 | Show Size Selector | boolean |  |
 | Show Markers With Empty Size | boolean | When a *Size* column is set, show rows with empty values instead of hiding them. |
 | Marker Size Scaling | string | Linear or logarithmic scale for the *Size* column. |
 | **Marker** | | |
-| Markers Column Name | string | A categorical column that determines the shape of the markers. |
+| Markers | string | A categorical column that determines the shape of the markers. |
 | Markers Map | string | Marker category time unit map function (applicable to dates only). |
 | Marker Type | string |  |
 | Marker Default Size | number | By default - automatic sizing based on current dataframe |
@@ -375,17 +375,17 @@ Youtube")](https://www.youtube.com/watch?v=7MBXWzdC0-I&t=214s)
 | Marker Min Size | number |  |
 | Marker Max Size | number |  |
 | **Labels** | | |
-| Label Column Names | list | Label columns to show next to the markers. |
+| Label Columns | list | Label columns to show next to the markers. |
 | Show Labels For | string | Determines the rows shown on the scatter plot. In a trellis plot, labels are always shown for the selected rows. |
 | Display Labels | visibilitymode | Determines how to show marker label: * Always - show labels for all visible markers * Auto - show labels only for markers where enough space is available * Never - show no labels. |
 | Show Label Named Columns | visibilitymode | Determines whether to show column names next to label values. |
-| Use Label As Marker | boolean | If checked, display a label content as marker. |
-| Label Color As Marker | boolean | To display labels separately or as markers (works for non-text labels). |
-| Label As Marker Size | number | Marker size in which label is inscribed. |
+| Use Label as Marker | boolean | If checked, display a label content as marker. |
+| Label Color as Marker | boolean | To display labels separately or as markers (works for non-text labels). |
+| Label as Marker Size | number | Marker size in which label is inscribed. |
 | Label Content Size | number | Label inner content size. |
 | **Lines** | | |
-| Lines Order Column Name | string | When defined, a line would be drawn for each series (defined by the categorical color column) using the order specified by "Lines Order" |
-| Lines By Column Name | string | When defined, lines are split into separate series by this categorical column instead of the color column. |
+| Lines Order | string | When defined, a line would be drawn for each series (defined by the categorical color column) using the order specified by "Lines Order" |
+| Lines By | string | When defined, lines are split into separate series by this categorical column instead of the color column. |
 | Lines Width | number | Defines the width of the lines connecting the markers. See **Lines Width**. |
 | **Selection** | | |
 | Show Current Point | boolean | Controls the indication of the current row |
@@ -453,9 +453,9 @@ Youtube")](https://www.youtube.com/watch?v=7MBXWzdC0-I&t=214s)
 | Show Mean Absolute Error | boolean |  |
 | Show Root Mean Square Error | boolean |  |
 | Regression Per Category | boolean | Splits the regression by category. Supports up to 20 categories; otherwise, a common regression line is shown. |
-| Regression Zero Intercept | boolean | Forces the line through the origin (y = a·x). r² is then computed against the uncentered total sum of squares (Σy²) and is not comparable with the free-intercept r². |
-| Regression Common Slope | boolean | Gives all category lines the same slope, with a confidence band. Fitted by ANCOVA. Needs numerical X and Y. |
-| Regression Confidence Level | number | Confidence level (%) of the band around each common-slope line. |
+| Zero Intercept | boolean | Forces the line through the origin (y = a·x). r² is then computed against the uncentered total sum of squares (Σy²) and is not comparable with the free-intercept r². |
+| Common Slope | boolean | Gives all category lines the same slope, with a confidence band. Fitted by ANCOVA. Needs numerical X and Y. |
+| Confidence Band | number | Confidence level (%) of the band around each common-slope line. |
 | Show Moving Average Line | boolean | Moving (rolling) average line visibility. |
 | Moving Average Window | number | Trailing window size, interpreted per *Moving Average Window Unit*: a count of *Points*, an *Absolute* width in X-axis units, or that many time periods (e.g. 30 *Days*, 3 *Months*). |
 | Moving Average Window Unit | string | Window unit (*Points*, a row count, by default): * *Absolute* — a width in X-axis units, for a numeric X axis. * *Days*, *Weeks*, *Months*, *Quarters*, *Years* — a fixed time period, for a datetime X axis (falls back to *Points* when X is not datetime). |

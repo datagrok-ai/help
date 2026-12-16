@@ -37,7 +37,6 @@ The results include a set of frequently used statistics, among them the measures
 |----------|------|-------------|
 | **General** | | |
 | Column Names | list |  |
-| Stats | list |  |
 | Back Color | number |  |
 | Row Source | string | Determines the rows shown on the plot. |
 | Allow Dynamic Menus | boolean |  |

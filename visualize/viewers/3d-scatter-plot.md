@@ -44,24 +44,24 @@ Controls:
 | Filter | string | Formula that filters out rows to show. Examples: `${AGE}` > 20 or `${WEIGHT / 2)}` > 100, `${SEVERITY}` == 'Medium', `${RACE}`.endsWith('sian') |
 | Table | string |  |
 | **X Axis** | | |
-| X Column Name | string |  |
+| X | string |  |
 | X Axis Type | string |  |
 | Show X Selector | boolean |  |
 | **Y Axis** | | |
-| Y Column Name | string |  |
+| Y | string |  |
 | Y Axis Type | string |  |
 | Show Y Selector | boolean |  |
 | **Z Axis** | | |
-| Z Column Name | string |  |
+| Z | string |  |
 | Z Axis Type | string |  |
 | Show Z Selector | boolean |  |
 | **Color** | | |
-| Color Column Name | string |  |
+| Color | string |  |
 | Show Color Selector | boolean |  |
 | Linear Color Scheme | list |  |
 | Categorical Color Scheme | list | Applies only to columns with 100+ categories; below that, the column's color coding is used. |
 | **Size** | | |
-| Size Column Name | string |  |
+| Size | string |  |
 | Marker Size Scaling | string | Linear or logarithmic scale for the *Size* column. |
 | **General** | | |
 | Marker Type | string |  |
@@ -84,7 +84,7 @@ Controls:
 | Description Position | flexposition |  |
 | Description Visibility Mode | visibilitymode |  |
 | **Labels** | | |
-| Label Column Name | string |  |
+| Label | string |  |
 | **Selection** | | |
 | Show Mouse Over Row Group | boolean | Highlight 'mouse-over' rows (such as the ones that fall into a histogram bin that the mouse is currently hovering over). |
 | Show Selected Rows | boolean | When checked, selected markers are highlighted using the selected rows color. When unchecked, selected markers use their regular color coding. |

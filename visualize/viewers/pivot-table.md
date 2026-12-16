@@ -34,11 +34,9 @@ For general viewer controls and interactions, see the [Table View](../table-view
 | **General** | | |
 | Show Header | boolean |  |
 | Show Command Bar | boolean |  |
-| Pivot Column Names | list |  |
-| Group By Column Names | list |  |
-| Aggregate Column Names | list |  |
-| Aggregate Agg Types | list |  |
-| Viewer Settings | list |  |
+| Pivot | list |  |
+| Group By | list |  |
+| Aggregate | list |  |
 | Filtering Enabled | boolean | Filters dataframe based on current row. works only if rowSource is set to All. See also "rowSource". |
 | Row Source | string | Determines the rows shown on the plot. |
 | Allow Dynamic Menus | boolean |  |

@@ -807,15 +807,12 @@ or press Alt+C.
 | Row Header Back Color | number |  |
 | Global Color Scaling | boolean | true: colors are scaled based on the global min/max in all numerical columns false: colors are scaled based on the column min/max. Applicable only to heatmap. |
 | Heatmap Colors | boolean | Whether the heatmap should be color-coded (you might want to do it programmatically) See also [globalColorScaling] |
-| Margin Left | number |  |
-| Margin Top | number |  |
-| Margin Right | number |  |
-| Margin Bottom | number |  |
-| Allow Sticky Meta | allowstickymetatype |  |
+| Left | number |  |
+| Top | number |  |
+| Right | number |  |
+| Bottom | number |  |
+| Show Sticky Meta | allowstickymetatype |  |
 | Sync New Columns | boolean | Determines whether newly added columns are added to the grid |
-| Column Header Types | list |  |
-| Cell Style | gridcellstyle |  |
-| Current Row Cell Style | gridcellstyle |  |
 | Is Heatmap | boolean |  |
 | Row Source | string | Determines the rows shown on the plot. |
 | Allow Dynamic Menus | boolean |  |
@@ -841,7 +838,7 @@ or press Alt+C.
 | Categorical Color Scheme | list | Applies only to columns with 100+ categories; below that, the column's color coding is used. |
 | **Tooltip** | | |
 | Show Tooltip | string | Controls grid tooltip visibility |
-| Show Labels | visibilitymode |  |
+| Show Column Names | visibilitymode |  |
 | Show Cell Tooltip | boolean |  |
 | Show Visible Columns In Tooltip | boolean | Include currently visible columns in a tooltip |
 | Show Column Tooltip | boolean |  |

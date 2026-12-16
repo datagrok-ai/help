@@ -74,7 +74,6 @@ Field color-coding and format are picked up from the corresponding grid, if poss
 | Show Column Selector | boolean |  |
 | Show Save File | boolean |  |
 | Show Open File | boolean |  |
-| Sketch State | map |  |
 | Allow Dynamic Menus | boolean |  |
 | Show Context Menu | boolean | Whether the context menu is shown |
 | Title | string |  |

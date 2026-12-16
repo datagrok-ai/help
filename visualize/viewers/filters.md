@@ -362,7 +362,6 @@ Drag-and-drop columns right from the grid to add the corresponding filters:
 | Property | Type | Description |
 |----------|------|-------------|
 | **General** | | |
-| Histogram Look | histogramlook |  |
 | Show Filter Counts Indication | boolean |  |
 | Show Filter Indication | boolean |  |
 | Show Selection Indication | boolean | Indicate the proportion of the selected rows inside each category. |
@@ -375,7 +374,6 @@ Drag-and-drop columns right from the grid to add the corresponding filters:
 | Show Mouse Over Group Row | boolean | shouws the mouse over group porportion in the filter (similar to how selection proportion is shown). |
 | Show Bool Combined Filter | boolean | Show a filter that represents all boolean columns in the table. |
 | Column Names | list |  |
-| Filters | list |  |
 | Allow Dynamic Menus | boolean |  |
 | Show Context Menu | boolean | Whether the context menu is shown |
 | Title | string |  |

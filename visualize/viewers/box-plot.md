@@ -72,9 +72,9 @@ For instance, you would get the upper whisker inverted on the following data: [0
 | Property | Type | Description |
 |----------|------|-------------|
 | **Data** | | |
-| Category1 Column Name | string | If *Category 2* is not defined, sets *Markers Color* the same as the currently selected column. |
+| Category1 | string | If *Category 2* is not defined, sets *Markers Color* the same as the currently selected column. |
 | Category1 Map | string | Time unit map function for *Category 1 Column Names* (applicable to dates only). |
-| Category2 Column Name | string | If defined, sets *Markers Color* the same as the currently selected column. |
+| Category2 | string | If defined, sets *Markers Color* the same as the currently selected column. |
 | Category2 Map | string | Time unit map function for *Category 2 Column Names* (applicable to dates only). |
 | Category Order | string | How the categories are ordered: by name, row count, an aggregated value, or manually. |
 | Filter | string | Formula that filters out rows to show. Examples: `${AGE}` > 20 or `${WEIGHT / 2)}` > 100, `${SEVERITY}` == 'Medium', `${RACE}`.endsWith('sian') |
@@ -85,20 +85,20 @@ For instance, you would get the upper whisker inverted on the following data: [0
 | Label Orientation | textorientation |  |
 | Show Minor Categories | boolean | Display subcategories - category combinations in the x axis table. |
 | **Y Axis** | | |
-| Value Column Name | string |  |
+| Value | string |  |
 | Axis Type | string |  |
-| Value Min | number |  |
-| Value Max | number |  |
+| Min | number |  |
+| Max | number |  |
 | Invert Y Axis | boolean |  |
 | Show Value Axis | boolean |  |
 | Show Value Selector | boolean |  |
 | Zoom Values By Filter | boolean | If checked, focuses on filtered points (on value axis) as the filter changes. If current value column is filtered, zoom is not applied. |
 | Show Empty Categories | boolean | Include plots, which are empty or have null values. |
 | **Color** | | |
-| Bin Color Column Name | string | Column to color-code boxes (Q2-Q3 region) or inner violin shapes. See also *Bin Color Aggr Type*. |
+| Bin Color | string | Column to color-code boxes (Q2-Q3 region) or inner violin shapes. See also *Bin Color Aggr Type*. |
 | Bin Color Aggr Type | string | Aggregation function for color-coding. See also *Bin Color*. |
 | Show Color Selector | boolean |  |
-| Marker Color Column Name | string | Column to color-code markers. Changing *Category 1* or *Category 2* sets the color scheme to categorical (same as selected category column). |
+| Marker Color | string | Column to color-code markers. Changing *Category 1* or *Category 2* sets the color scheme to categorical (same as selected category column). |
 | Marker Color Map | string | Categorical coloring time unit map function (applicable to dates only). |
 | Color Axis Type | string |  |
 | Invert Color Scheme | boolean | Reverses the viewer's color scheme and the column's linear color-coding. Does not apply to the column's conditional or categorical color-coding. Affects this viewer only: the grid and other viewers keep their colors. |
@@ -106,11 +106,11 @@ For instance, you would get the upper whisker inverted on the following data: [0
 | Color Max | number |  |
 | **Size** | | |
 | Show Size Selector | boolean |  |
-| Marker Size Column Name | string |  |
+| Marker Size Column | string |  |
 | Marker Size Scaling | string | Linear or logarithmic scale for the *Marker Size Column*. |
 | **Marker** | | |
 | Show Markers | boolean | Show individual data point markers. When off, only the box / violin shapes are drawn. |
-| Markers Column Name | string |  |
+| Markers | string |  |
 | Markers Map | string | Marker category time unit map function (applicable to dates only). |
 | Marker Min Size | number |  |
 | Marker Max Size | number |  |
@@ -128,7 +128,6 @@ For instance, you would get the upper whisker inverted on the following data: [0
 | Show P Value | boolean | Show p-value. Press T to toggle. Welch's t-test for two categories, Alexander and Govern's test for three or more. |
 | Show Mouse Over Point | boolean |  |
 | Show Mouse Over Row Group | boolean |  |
-| Statistics | list |  |
 | Back Color | number |  |
 | Filtered Rows Color | number |  |
 | Filtered Out Rows Color | number |  |
@@ -148,8 +147,8 @@ For instance, you would get the upper whisker inverted on the following data: [0
 | Show Comparison Controls | boolean | Show the on-chart group-comparison controls (method, control comparisons, control group); with *Auto Layout* they are also hidden when the viewer is small. |
 | Show Assumption Checks | boolean | Show the ANOVA/t-test assumption checks under the p-value: per-group normality (Shapiro-Wilk) and equal variances (Brown-Forsythe). Diagnostics only — they never change the test. |
 | Alpha | number | Significance level for the group comparison (0 < alpha < 1). |
-| Covariate Column Name | string | Numeric covariate to adjust the value by before comparing groups (e.g. organ weight by body weight). See *Adjustment* for the transform. Single category column only. |
-| Adjustment Mode | string | How the *Adjust By* covariate transforms the plotted value: * ratio — plot value / covariate * regressOut — plot the value residualized on the covariate ANCOVA (a *method* choice) handles the covariate inside the test instead. |
+| Adjust By | string | Numeric covariate to adjust the value by before comparing groups (e.g. organ weight by body weight). See *Adjustment* for the transform. Single category column only. |
+| Adjustment | string | How the *Adjust By* covariate transforms the plotted value: * ratio — plot value / covariate * regressOut — plot the value residualized on the covariate ANCOVA (a *method* choice) handles the covariate inside the test instead. |
 | Show Statistics | boolean |  |
 | Statistics Format | string | Format for the statistics table values (p-values and comparison statistics use fixed formats). |
 | Show Total Count | boolean |  |
@@ -187,7 +186,7 @@ For instance, you would get the upper whisker inverted on the following data: [0
 | Formula Font | string |  |
 | **Tooltip** | | |
 | Show Tooltip | string | Controls box plot tooltip visibility |
-| Show Labels | visibilitymode |  |
+| Show Column Names | visibilitymode |  |
 | Row Tooltip | string | Newline-separated list of column names to be used in a tooltip. Requires *showTooltip* to be enabled. |
 | **Legend** | | |
 | Legend Visibility | visibilitymode |  |

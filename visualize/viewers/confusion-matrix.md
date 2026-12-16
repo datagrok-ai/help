@@ -35,8 +35,8 @@ change its columns, or reset the filters.
 | Property | Type | Description |
 |----------|------|-------------|
 | **General** | | |
-| X Column Name | string | Column to be put on the X axis |
-| Y Column Name | string | Column to be put on the Y axis |
+| X | string | Column to be put on the X axis |
+| Y | string | Column to be put on the Y axis |
 | Row Source | string | Determines the rows shown on the plot. |
 | Allow Dynamic Menus | boolean |  |
 | Show Context Menu | boolean | Whether the context menu is shown |

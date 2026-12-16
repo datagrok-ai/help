@@ -46,7 +46,7 @@ filters.
 | Property | Type | Description |
 |----------|------|-------------|
 | **General** | | |
-| Date Column Name | string |  |
+| Date | string |  |
 | Show Header | boolean |  |
 | Red Weekends | boolean |  |
 | Show Filtered Only | boolean |  |

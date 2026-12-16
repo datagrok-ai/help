@@ -109,9 +109,8 @@ Toggle each component on/off independently in the **Context Panel** to focus on 
 | Property | Type | Description |
 |----------|------|-------------|
 | **Data** | | |
-| Split Column Names | list | A categorical column by which lines are split |
-| Overview Column Name | string | Defines a Y column for the chart on the bottom used for zooming |
-| Y Aggr Types | list | Aggregation types for all columns |
+| Split | list | A categorical column by which lines are split |
+| Overview | string | Defines a Y column for the chart on the bottom used for zooming |
 | Axes Follow Filter | boolean | When true, X axis is synchronized with the corresponding filter's range values. Otherwise, when the filter is changed points are filtered out on a chart but the min-max stays. |
 | Multi Axis | boolean | When true, multiple *Y Columns* charts get rendered on top of each other, otherwise they are stacked |
 | X Category Order | string | How the X axis categories are ordered: by name, row count, an aggregated value, or manually. |
@@ -124,7 +123,6 @@ Toggle each component on/off independently in the **Context Panel** to focus on 
 | Overview Aggr Type | string |  |
 | Overview Type | string |  |
 | Left Panel | string | Show additional chart on the left |
-| Chart Types | list |  |
 | Line Color | number |  |
 | Back Color | number |  |
 | Axis Line Color | number |  |
@@ -149,10 +147,10 @@ Toggle each component on/off independently in the **Context Panel** to focus on 
 | Description Position | flexposition |  |
 | Description Visibility Mode | visibilitymode |  |
 | **X Axis** | | |
-| X Column Name | string | Column to be used on the X axis |
+| X | string | Column to be used on the X axis |
 | X Map | string | Time unit map function for x column (applicable to dates only). |
 | X Axis Type | string |  |
-| Segment Column Name | string | When defined, background is colored according to the segment column. Example: time series data with the "stimuli" column |
+| Segment | string | When defined, background is colored according to the segment column. Example: time series data with the "stimuli" column |
 | Invert X Axis | boolean |  |
 | Show X Axis | boolean |  |
 | Show X Selector | boolean |  |
@@ -161,11 +159,10 @@ Toggle each component on/off independently in the **Context Panel** to focus on 
 | X Axis Tickmarks Mode | axistickmarksmode |  |
 | X Min | number |  |
 | X Max | number |  |
-| X Axis Custom Tickmarks | list |  |
 | **Y Axis** | | |
 | Y Min | number |  |
 | Y Max | number |  |
-| Y Column Names | list | Numerical columns to be used on Y axes. Depending on the * |
+| Y | list | Numerical columns to be used on Y axes. Depending on the * |
 | Y Axis Type | string |  |
 | Show Y Axis | boolean |  |
 | Y Global Scale | boolean |  |
@@ -176,18 +173,17 @@ Toggle each component on/off independently in the **Context Panel** to focus on 
 | Show Y Selectors | boolean |  |
 | Show Aggr Selectors | boolean |  |
 | Show Split Selector | boolean |  |
-| Y Axis Custom Tickmarks | list |  |
 | **Size** | | |
-| Markers Size Column Name | string |  |
-| Markers Size Aggr Type | string |  |
-| Marker Size Scaling | string | Linear or logarithmic scale for the marker *Size* column. |
+| Size | string |  |
+| Size Aggr Type | string |  |
+| Size Scaling | string | Linear or logarithmic scale for the marker *Size* column. |
 | **Marker** | | |
-| Markers Column Name | string | A categorical column that determines the shape of the markers. |
+| Markers | string | A categorical column that determines the shape of the markers. |
 | Markers Map | string | Marker category time unit map function (applicable to dates only). |
 | Marker Type | string |  |
 | Marker Size | number |  |
 | Show Markers | visibilitymode | A boolean column that determines whether to show markers. |
-| Markers Visibility Column Name | string |  |
+| Markers Visibility | string |  |
 | **Lines** | | |
 | Line Width | number |  |
 | Line Coloring Type | string |  |
@@ -238,7 +234,7 @@ Toggle each component on/off independently in the **Context Panel** to focus on 
 | Formula Font | string |  |
 | **Tooltip** | | |
 | Show Tooltip | string | Controls scatter plot tooltip visibility |
-| Show Labels | visibilitymode |  |
+| Show Column Names | visibilitymode |  |
 | Row Tooltip | string | Newline-separated list of column names to be used in a tooltip. Requires *showTooltip* to be enabled. |
 | Row Group Tooltip | string |  |
 | **Legend** | | |
@@ -262,7 +258,7 @@ Toggle each component on/off independently in the **Context Panel** to focus on 
 | Show Mean Absolute Error | boolean |  |
 | Show Root Mean Square Error | boolean |  |
 | Regression Per Category | boolean | Splits the regression by category. Supports up to 20 categories; otherwise, a common regression line is shown. |
-| Regression Zero Intercept | boolean | Forces the line through the origin (y = a·x). r² is then computed against the uncentered total sum of squares (Σy²) and is not comparable with the free-intercept r². |
+| Zero Intercept | boolean | Forces the line through the origin (y = a·x). r² is then computed against the uncentered total sum of squares (Σy²) and is not comparable with the free-intercept r². |
 | Show Moving Average Line | boolean | Moving (rolling) average line visibility. |
 | Moving Average Window | number | Trailing window size, interpreted per *Moving Average Window Unit*: a count of *Points*, an *Absolute* width in X-axis units, or that many time periods (e.g. 30 *Days*, 3 *Months*). |
 | Moving Average Window Unit | string | Window unit (*Points*, a row count, by default): * *Absolute* — a width in X-axis units, for a numeric X axis. * *Days*, *Weeks*, *Months*, *Quarters*, *Years* — a fixed time period, for a datetime X axis (falls back to *Points* when X is not datetime). |

@@ -76,15 +76,15 @@ Distribution lines help visualize and compare the distribution patterns across d
 | Filter | string | Formula that filters out rows to show. Examples: `${AGE}` > 20 or `${WEIGHT / 2)}` > 100, `${SEVERITY}` == 'Medium', `${RACE}`.endsWith('sian') |
 | Table | string |  |
 | **X Axis** | | |
-| Value Column Name | string | A numerical column used to calculate the distribution of values. |
+| Value | string | A numerical column used to calculate the distribution of values. |
 | Show X Axis | boolean |  |
 | Allow Column Selection | boolean |  |
 | Show Bin Selector | boolean | Show bin selector in the left top panel when the mouse is over the histogram |
 | Show Values | boolean | Show bin values on top of the bars |
 | Bins | number | Number of bins on the histogram |
 | X Axis Type | string | Spreads the bins evenly on the logarithmic scale. |
-| Value Min | number |  |
-| Value Max | number |  |
+| Min | number |  |
+| Max | number |  |
 | **Y Axis** | | |
 | Show Y Axis | boolean |  |
 | Y Axis Type | string | Scale of the vertical (bin count) axis. On the logarithmic scale, bins with 0 and 1 rows are drawn at the baseline. |
@@ -92,12 +92,12 @@ Distribution lines help visualize and compare the distribution patterns across d
 | Y Max | number | Upper bound of the vertical axis. Empty means the biggest bin count. Bins that do not fit are clipped. |
 | Show Clipped Bin Indicators | boolean | When enabled, shows wavy breaks and arrows on the bins that are clipped by the vertical axis range. |
 | **Color** | | |
-| Color Column Name | string | Numerical column to be used for color-coding. The values in the bin get aggregated using the *Color Aggr Type* property. |
+| Color | string | Numerical column to be used for color-coding. The values in the bin get aggregated using the *Color Aggr Type* property. |
 | Color Aggr Type | string |  |
 | Invert Color Scheme | boolean |  |
 | Linear Color Scheme | list |  |
 | **Category** | | |
-| Split Column Name | string | A categorical column to split data on (each bar represents a category) |
+| Split | string | A categorical column to split data on (each bar represents a category) |
 | Normalize Values | boolean | Whether the values should be normalized when multiple histograms are shown. If true, you are comparing distributions; if false, you are comparing absolute values. Requires *Split Column Name* to be set. |
 | Split Stack | boolean | If true, split are shown as stacked bins |
 | Spline Tension | number | Spline tension in case multiple histograms are shown. Requires *Split Column Name* to be set. |

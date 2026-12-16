@@ -42,10 +42,10 @@ Controls:
 | Property | Type | Description |
 |----------|------|-------------|
 | **General** | | |
-| Category Column Name | string |  |
-| Segment Angle Column Name | string |  |
+| Category | string |  |
+| Segment Angle | string |  |
 | Segment Angle Aggr Type | string |  |
-| Segment Length Column Name | string |  |
+| Segment Length | string |  |
 | Segment Length Aggr Type | string |  |
 | On Click | string | Action to be performed when you click on a pie |
 | Start Angle | number |  |

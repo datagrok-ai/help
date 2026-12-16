@@ -91,17 +91,16 @@ When **Show Range Sliders** is enabled, interactive sliders appear on the inner 
 | Property | Type | Description |
 |----------|------|-------------|
 | **General** | | |
-| X Column Names | list |  |
-| Y Column Names | list |  |
+| X | list |  |
+| Y | list |  |
 | Allow Viewer Full Screen | boolean | if false, full screen icon will not be shown on inner viewer hover |
 | Category Label Font | string |  |
-| Inner Viewer Look | lookandfeel |  |
 | Show Gridlines | string |  |
 | Show Control Panel | boolean |  |
 | Sync Mouse Over Row | boolean |  |
 | On Click | string | Action to be performed when you click on a trellis cell |
 | Pack Categories | boolean |  |
-| Use Tiled View | boolean |  |
+| Tiles | boolean |  |
 | Tiles Per Row | number |  |
 | Back Color | number |  |
 | Row Source | string | Determines the rows shown on the plot. |

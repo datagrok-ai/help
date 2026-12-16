@@ -69,10 +69,10 @@ example, you can:
 | Property | Type | Description |
 |----------|------|-------------|
 | **General** | | |
-| Split By Column Names | list |  |
-| Color Column Name | string |  |
+| Split By | list |  |
+| Color | string |  |
 | Color Aggr Type | string |  |
-| Size Column Name | string |  |
+| Size | string |  |
 | Size Aggr Type | string |  |
 | Default Color | number |  |
 | Show Column Selection Panel | boolean |  |

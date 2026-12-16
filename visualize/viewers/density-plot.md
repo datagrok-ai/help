@@ -41,8 +41,8 @@ the **Context Panel**. To highlight thresholds and areas of interest, add
 |----------|------|-------------|
 | **General** | | |
 | Bin Shape | string |  |
-| X Column Name | string | Columns to be put on the X axis |
-| Y Column Name | string | Columns to be put on the Y axis |
+| X | string | Columns to be put on the X axis |
+| Y | string | Columns to be put on the Y axis |
 | Allow Zoom | boolean |  |
 | Bin To Range | boolean |  |
 | Show Bin Selector | boolean |  |

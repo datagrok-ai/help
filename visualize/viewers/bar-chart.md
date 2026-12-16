@@ -103,13 +103,13 @@ Year - Month' and 'Year - Quarter':
 | Filter | string | Formula that filters out rows to show. Examples: `${AGE}` > 20 or `${WEIGHT / 2)}` > 100, `${SEVERITY}` == 'Medium', `${RACE}`.endsWith('sian') |
 | Table | string |  |
 | **X Axis** | | |
-| Split Column Name | string | A categorical column to split data on (each bar represents a category) |
+| Split | string | A categorical column to split data on (each bar represents a category) |
 | Split Map | string | Time unit map function for *Split* (applicable to dates only). |
 | Show Category Values | boolean |  |
 | Show Values Instead Of Categories | boolean |  |
 | Show Category Selector | boolean |  |
 | **Y Axis** | | |
-| Value Column Name | string | Value column. See *Value Aggr Type* for aggregation options. |
+| Value | string | Value column. See *Value Aggr Type* for aggregation options. |
 | Value Aggr Type | string | Value aggregation. |
 | Whiskers Type | string | Error bars on each bar, drawn when Value Aggr Type is the center the choice names (Avg or Med). Not drawn under Relative Values. |
 | Relative Values | boolean | When true, each outermost bar is of the same width. This mode is useful for comparing relative value frequency when the *Stack* column is specified. |
@@ -117,8 +117,8 @@ Year - Month' and 'Year - Quarter':
 | Bar Sort Type | string | Whether to sort bars *by category*, *by value*, or in a *custom* order (see *Category Order*). See also *Bar Sort Order* |
 | Bar Sort Order | string | Whether the bars should be sorted in ascending or descending order. See also *Bar Sort Type*. |
 | Axis Type | string |  |
-| Value Min | number |  |
-| Value Max | number |  |
+| Min | number |  |
+| Max | number |  |
 | Show Value Axis | boolean |  |
 | Show Value Selector | boolean |  |
 | **General** | | |
@@ -148,12 +148,12 @@ Year - Month' and 'Year - Quarter':
 | Description Position | flexposition |  |
 | Description Visibility Mode | visibilitymode |  |
 | **Color** | | |
-| Color Column Name | string | Numerical column to be used for color-coding. The values in the bin get aggregated using the *Color Aggr Type* property. |
+| Color | string | Numerical column to be used for color-coding. The values in the bin get aggregated using the *Color Aggr Type* property. |
 | Color Aggr Type | string | Color aggregation type. |
 | Invert Color Scheme | boolean |  |
 | Linear Color Scheme | list |  |
 | **Stack** | | |
-| Stack Column Name | string | A categorical column to further split data on. Each category would become a part of the bar resulting from *Split*. Shows stacked bars only when *Value Aggr Type* is additive. |
+| Stack | string | A categorical column to further split data on. Each category would become a part of the bar resulting from *Split*. Shows stacked bars only when *Value Aggr Type* is additive. |
 | Stack Map | string | Time unit map function for *Stack* (applicable to dates only). |
 | Show Stack Selector | boolean |  |
 | Show Stack Value | string | Shows, inside each stack segment that fits the label, its share of the bar in percent or its aggregated value. See *Stack Value Format*. |

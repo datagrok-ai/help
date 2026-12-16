@@ -37,13 +37,12 @@ General:
 | Property | Type | Description |
 |----------|------|-------------|
 | **General** | | |
-| X Column Names | list | Columns to use on the X axis |
-| Y Column Names | list | Column to use on the Y axis |
+| X | list | Columns to use on the X axis |
+| Y | list | Column to use on the Y axis |
 | Cell Plot Type | string |  |
 | Show X Axes | boolean |  |
 | Show Y Axes | boolean |  |
 | Back Color | number |  |
-| Inner Viewer Look | lookandfeel |  |
 | Row Source | string | Determines the rows shown on the plot. |
 | Allow Dynamic Menus | boolean |  |
 | Show Context Menu | boolean | Whether the context menu is shown |

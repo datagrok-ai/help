@@ -73,8 +73,8 @@ The system provides interaction with files of the following extensions:
 | Property | Type | Description |
 |----------|------|-------------|
 | **General** | | |
-| Region Column Name | string |  |
-| Color Column Name | string |  |
+| Region | string |  |
+| Color | string |  |
 | Color Aggr Type | string |  |
 | Map | string |  |
 | Show Color Scale | boolean |  |

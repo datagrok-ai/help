@@ -24,11 +24,10 @@ To edit the form, right-click and select "Edit form...".
 | Property | Type | Description |
 |----------|------|-------------|
 | **General** | | |
-| Lanes Column Name | string |  |
+| Lanes | string |  |
 | Card Markup | string |  |
 | Allow Drag Between Lanes | boolean |  |
 | Auto Generate | boolean | Whether the form auto-generates whenever columns change |
-| Lanes | list |  |
 | Row Source | string | Determines the rows shown on the plot. |
 | Allow Dynamic Menus | boolean |  |
 | Show Context Menu | boolean | Whether the context menu is shown |
