@@ -355,7 +355,7 @@ Parameters:
     Type: String
   GrokPipeVersion:
     AllowedPattern: ([0-9]+\.[0-9]+\.[0-9]+)|latest|bleeding-edge
-    Default: 1.22.4
+    Default: 1.22.5
     Description: Enter Grok Pipe docker image version.
     Type: String
   GrokRegistryProxyVersion:
@@ -365,7 +365,7 @@ Parameters:
     Type: String
   GrokSpawnerVersion:
     AllowedPattern: ([0-9]+\.[0-9]+\.[0-9]+)|latest|bleeding-edge
-    Default: 2.27.1
+    Default: 2.27.2
     Description: Enter Grok Spawner docker image version.
     Type: String
   InternetIngressAccess:
