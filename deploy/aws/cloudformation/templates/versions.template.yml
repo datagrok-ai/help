@@ -37,7 +37,7 @@ Parameters:
     Description: Enter Datagrok docker image version.
   GrokConnectVersion:
     Type: String
-    Default: 3.0.0
+    Default: 3.0.1
     AllowedPattern: "([0-9]+\\.[0-9]+\\.[0-9]+)|latest|bleeding-edge"
     Description: Enter Grok Connect docker image version.
   GrokPipeVersion:
