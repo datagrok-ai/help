@@ -530,7 +530,8 @@ Drag any component's header to see
 highlighted drop zones, then dock it where you need it. You can: 
 
 * dock components into highlighted drop zones  
-* float panels or [info panes](#info-panes) as separate windows  
+* float panels or [info panes](#info-panes) as separate windows; a floating window dragged into a
+  corner of its view sticks there  
 * stack components vertically or horizontally  
 * resize any docked area  
 * [split views](#views) to work side-by-side
