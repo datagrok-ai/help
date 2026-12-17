@@ -420,22 +420,22 @@ Parameters:
     Type: String
   GrokConnectVersion:
     AllowedPattern: ([0-9]+\.[0-9]+\.[0-9]+)|latest|bleeding-edge
-    Default: 3.0.1
+    Default: 3.0.2
     Description: Enter Grok Connect docker image version.
     Type: String
   GrokPipeVersion:
     AllowedPattern: ([0-9]+\.[0-9]+\.[0-9]+)|latest|bleeding-edge
-    Default: 1.22.5
+    Default: 1.22.6
     Description: Enter Grok Pipe docker image version.
     Type: String
   GrokRegistryProxyVersion:
     AllowedPattern: ([0-9]+\.[0-9]+\.[0-9]+)|latest|bleeding-edge
-    Default: 1.31.3
+    Default: 1.31.4
     Description: Enter Grok Registry Proxy docker image version.
     Type: String
   GrokSpawnerVersion:
     AllowedPattern: ([0-9]+\.[0-9]+\.[0-9]+)|latest|bleeding-edge
-    Default: 2.27.2
+    Default: 2.27.3
     Description: Enter Grok Spawner docker image version.
     Type: String
   HelmChartVersion:
