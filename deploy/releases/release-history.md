@@ -37,6 +37,12 @@ See also:
 - [Versioning policy](../../develop/dev-process/versioning-policy.md)
 - [Docker-Compose](../../deploy/docker-compose/docker-compose.mdx)
 
+## 2026-12-19 Datagrok 1.28.4 release
+
+### Fixed:
+
+* Message queue: Fixed queued task failures on long-running servers
+
 ## 2026-12-14 Datagrok 1.28.3 release
 
 ### Fixed:
