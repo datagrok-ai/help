@@ -106,14 +106,35 @@ ID, follow the link.
 | [Anthropic](https://hermes-agent.nousresearch.com/docs/integrations/providers#anthropic-native) | Nothing else |
 | [OpenAI](https://hermes-agent.nousresearch.com/docs/integrations/providers#inference-providers) | `baseUrl`, only for a data residency project |
 | [OpenRouter](https://hermes-agent.nousresearch.com/docs/integrations/providers#inference-providers) | Nothing else |
-| [Azure](https://hermes-agent.nousresearch.com/docs/integrations/providers#inference-providers) | `baseUrl`: your Azure resource |
-| [Bedrock](https://hermes-agent.nousresearch.com/docs/integrations/providers#aws-bedrock) | `region`: the AWS region of the key |
+| [Azure](https://hermes-agent.nousresearch.com/docs/integrations/providers#inference-providers) | `baseUrl`: your Azure resource, or a gateway in front of it |
+| [Bedrock](https://hermes-agent.nousresearch.com/docs/integrations/providers#aws-bedrock) | `region`: the AWS region of the key. Or `baseUrl`: a VPC endpoint or a gateway in front of Bedrock |
 | [Databricks](https://docs.databricks.com/aws/en/machine-learning/foundation-model-apis/) | `baseUrl`: your workspace |
 | [Custom](https://hermes-agent.nousresearch.com/docs/integrations/providers#custom--self-hosted-llm-providers) | `baseUrl` and `apiFormat` |
 
 For `Custom`, set `apiFormat` to `anthropic-messages`, `openai-responses`, or
 `openai-chat-completions`. For `Databricks`, you can also set `service` to call the model through a
 model service.
+
+</details>
+
+<details>
+<summary>Gateways</summary>
+
+If your company reaches the model through a gateway or proxy, such as Azure API Management,
+Cloudflare AI Gateway, Portkey, LiteLLM, or a VPC endpoint, add the credentials the gateway needs.
+The `Anthropic`, `Azure`, `Bedrock`, and `Custom` providers take a gateway's `baseUrl`. The other
+credentials work with every provider.
+
+| Credential | Value |
+|:-----------|:-----------|
+| `baseUrl` | The gateway URL. The gateway must serve the provider's own paths under it. A query in the URL, such as `?api-version=2025-04-01-preview`, goes with every request |
+| `header.<name>` | A header to send with every model request, such as `header.cf-aig-authorization` for Cloudflare or `header.x-portkey-provider` for Portkey |
+| `apiKeyHeader` | The header that carries `apiKey` when the gateway doesn't take it as `x-api-key` or `Authorization: Bearer`, such as `api-key`, `Ocp-Apim-Subscription-Key`, or `x-litellm-api-key` |
+| `baseModel` | The model behind the gateway's alias or your deployment's name, such as `claude-sonnet-5-5` when `model` is `sonnet-prod`. Grokky picks the API format and the model's settings by it, and still sends `model` |
+
+Grokky can't sign in with keys that expire, such as OAuth or Entra ID tokens. It doesn't support
+Vertex AI, client certificates, outbound proxies, or a gateway whose certificate comes from a
+private authority.
 
 </details>
 
