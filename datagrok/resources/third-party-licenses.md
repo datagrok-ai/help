@@ -161,6 +161,32 @@ text in [Section 5](#apache-license-version-20)).
 | wu.js                            | 2.x     | MIT          | <https://github.com/fitzgen/wu.js>                  |
 
 
+## Crux ddt library (Rust)
+
+Fast CSV and compressed string columns run Rust code from Datagrok's Crux (`crates/ddt-ffi`), shipped as
+`crux_ddt.wasm` with the client and `libcrux_ddt.so` with the server (core
+`core/docs/features/ddt/fast-csv/`). It includes code ported from, and links, the components below; crates
+used only to build it (procedural macros) are not shipped and not listed. Where a component offers MIT or
+Apache-2.0, Datagrok uses it under the MIT License. License texts: [Section 5](#5-full-license-texts).
+
+| Component                     | Version | License                            | Author(s) / upstream                                      |
+|-------------------------------|---------|------------------------------------|-----------------------------------------------------------|
+| zsv (ported: the CSV scanner) | 1.4.3   | MIT                                | Guarnerix Inc dba Liquidaty, <https://github.com/liquidaty/zsv> |
+| onpair (ported: dictionary training and parsing) | 0.4.1 | Apache-2.0 | the onpair authors, <https://github.com/spiraldb/onpair> |
+| serde, serde_core, serde_json | 1.0     | MIT                                | Erick Tryzelaar, David Tolnay                             |
+| itoa, zmij                    | 1.0     | MIT                                | David Tolnay                                              |
+| memchr                        | 2.8     | MIT                                | Andrew Gallant, bluss                                     |
+| regex-lite                    | 0.1     | MIT                                | The Rust Project Developers, Andrew Gallant               |
+| rustc-hash                    | 2.1     | MIT                                | The Rust Project Developers                               |
+| rayon, rayon-core (server)    | 1.12, 1.13 | MIT                             | the Rayon developers, <https://github.com/rayon-rs/rayon> |
+| crossbeam-deque, -epoch, -utils (server) | 0.8, 0.9 | MIT                   | the Crossbeam developers, <https://github.com/crossbeam-rs/crossbeam> |
+| either (server)               | 1.15    | MIT                                | bluss                                                     |
+| libc (server)                 | 0.2     | MIT                                | The Rust Project Developers                               |
+| memmap2 (server)              | 0.9     | MIT                                | Dan Burkert, Yevhenii Reizner and contributors            |
+| Rust standard library         | 1.95    | MIT                                | The Rust Project Developers                               |
+
+---
+
 ## 5. Full License Texts
 
 ### BSD 3-Clause License
