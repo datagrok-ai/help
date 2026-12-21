@@ -117,6 +117,12 @@ model service.
 
 </details>
 
+### External access
+
+By default, the assistant can search the web and read web pages, which sends its queries to
+third-party search services. To turn both off, open the Grokky plugin's settings in the
+**Context Panel** and select **Restrict external access**.
+
 ### Usage and cost
 
 Datagrok records every AI request: who sent it, from which feature, on which model, the tokens it
