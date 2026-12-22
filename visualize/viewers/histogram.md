@@ -100,14 +100,14 @@ Distribution lines help visualize and compare the distribution patterns across d
 | Split | string | A categorical column to split data on (each bar represents a category) |
 | Normalize Values | boolean | Whether the values should be normalized when multiple histograms are shown. If true, you are comparing distributions; if false, you are comparing absolute values. Requires *Split Column Name* to be set. |
 | Split Stack | boolean | If true, split are shown as stacked bins |
-| Spline Tension | number | Spline tension in case multiple histograms are shown. Requires *Split Column Name* to be set. |
-| Show Markers | boolean | Whether markers should be drown when multiple histograms are shown. Requires *Split Column Name* to be set. |
+| Spline Tension | number | Spline tension. Requires *Spline* to be turned on or *Split Column Name* to be set; does not apply to stacked bars (*Split Stack*). |
+| Show Markers | boolean | Whether the splines have markers. Requires *Spline* to be turned on or *Split Column Name* to be set; does not apply to stacked bars (*Split Stack*). |
 | **General** | | |
 | Zoom To Range | boolean | Whether the horizontal axis should be zoomed to the range of the visible bins. |
 | Normalize To Filter | boolean | Whether the values should be normalized to the filter or globally. |
 | Bin To Range | boolean | Bin the values that are in the filter range. |
 | Spline | boolean | Whether the distribution should be rendered as bars or as a spline. When *Split* is defined, histogram always shows splines. |
-| Fill Spline | boolean | Whether the area below the spline should be filled with the corresponding color. Only applicable when *spline* is true and *split* is empty |
+| Fill Spline | boolean | Whether the area below the spline should be filled with the corresponding color. Requires *Spline* to be turned on or *Split Column Name* to be set; does not apply to stacked bars (*Split Stack*). |
 | Show Column Selector | boolean |  |
 | Show Split Selector | boolean |  |
 | Show Range Slider | boolean |  |
