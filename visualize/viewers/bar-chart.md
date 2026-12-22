@@ -138,7 +138,6 @@ Year - Month' and 'Year - Quarter':
 | Category Color | number |  |
 | Value Text Color | number |  |
 | Bar Border Line Mouse Over Color | number |  |
-| Bar Border Line Filtered Color | number |  |
 | Bar Border Line Color | number |  |
 | Outer Margin Left | number |  |
 | Outer Margin Right | number |  |
