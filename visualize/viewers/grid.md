@@ -803,7 +803,6 @@ or press Alt+C.
 | Col Header Back Color | number |  |
 | Col Header Mouse Over Text Color | number |  |
 | Cell Text Color | number |  |
-| Current Cell Text Color | number |  |
 | Row Header Back Color | number |  |
 | Global Color Scaling | boolean | true: colors are scaled based on the global min/max in all numerical columns false: colors are scaled based on the column min/max. Applicable only to heatmap. |
 | Heatmap Colors | boolean | Whether the heatmap should be color-coded (you might want to do it programmatically) See also [globalColorScaling] |

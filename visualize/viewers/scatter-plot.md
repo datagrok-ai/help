@@ -421,7 +421,6 @@ Youtube")](https://www.youtube.com/watch?v=7MBXWzdC0-I&t=214s)
 | Whisker Color | number |  |
 | Linear Color Scheme | list |  |
 | Categorical Color Scheme | list | Applies only to columns with 100+ categories; below that, the column's color coding is used. |
-| Axes Use Column Format | boolean | Determines whether the axes should follow the non-precision-related format (such as "money") set for the corresponding column. |
 | Auto Axis Size | boolean | If true, *X Axis Height* and *Y Axis Width* are calculated automatically to fit the required precision. If false, the specified *X Axis Height* and *Y Axis Width* properties are used. |
 | X Axis Height | number | Requires *Auto Axis Size* to be turned off. |
 | Y Axis Width | number | Requires *Auto Axis Size* to be turned off. |
@@ -438,7 +437,6 @@ Youtube")](https://www.youtube.com/watch?v=7MBXWzdC0-I&t=214s)
 | Data Values | string | Controls whether columns on X and Y axes are displayed in tooltip * Do not add: they are not shown * Data values only: only they are shown * Merge: standard behavior |
 | Row Tooltip | string | Newline-separated list of column names to be used in a tooltip. Requires *showTooltip* to be enabled. |
 | Tooltip Delay | number | Delay in milliseconds before showing row tooltip |
-| Row Group Tooltip | string |  |
 | **Legend** | | |
 | Legend Visibility | visibilitymode |  |
 | Legend Position | flexautoposition |  |

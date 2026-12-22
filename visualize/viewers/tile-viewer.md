@@ -25,7 +25,6 @@ To edit the form, right-click and select "Edit form...".
 |----------|------|-------------|
 | **General** | | |
 | Lanes | string |  |
-| Card Markup | string |  |
 | Allow Drag Between Lanes | boolean |  |
 | Auto Generate | boolean | Whether the form auto-generates whenever columns change |
 | Row Source | string | Determines the rows shown on the plot. |

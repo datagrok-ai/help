@@ -236,7 +236,6 @@ Toggle each component on/off independently in the **Context Panel** to focus on 
 | Show Tooltip | string | Controls scatter plot tooltip visibility |
 | Show Column Names | visibilitymode |  |
 | Row Tooltip | string | Newline-separated list of column names to be used in a tooltip. Requires *showTooltip* to be enabled. |
-| Row Group Tooltip | string |  |
 | **Legend** | | |
 | Add Y Columns To Legend | boolean | When selected, column names are added to the legend. Requires *Multi Axis* to be enabled. |
 | Legend Visibility | visibilitymode |  |
