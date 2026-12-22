@@ -88,17 +88,15 @@ itself, up to 250,000 of them:
 
 * A scatter plot, histogram, pie chart, bar chart, box plot, line chart, or density plot inside draws itself in each
   cell, without its axes, selectors, or legend. It follows the inner viewer's settings, such as its colors, marker
-  shapes, split, and aggregation. Scatter, density, and box plots use one range across the cells in view.
+  shapes, split, and aggregation. Bar charts, box plots, line charts, and density plots share one scale across the
+  cells with **Global Scale** on; with it off, each cell has its own.
 * Any other inner viewer, and any cell smaller than 8 pixels, becomes a heat map cell: its color shows the cell's row
-  count, and a strip at the foot shows the share of selected rows. Set the colors in **Style** > **Heat Map Color
-  Scheme**.
+  count, and a strip at the foot shows the share of selected rows. So do the cells of a viewer whose settings can't be
+  drawn this way, such as a stacked bar chart or a box plot with two category columns.
 
 Painted cells work like inner viewers. Hover over a cell to see what's under the pointer, such as a marker's values, a
 bin's range, or a slice's category with its row count. Click it to select those rows. Hover over or click a heat map
 cell to see or select all its rows. The arrow keys, filters, and selection work the same way.
-
-To paint the cells even where inner viewers fit, check **Style** > **Paint Cells**. Painting is much faster than inner
-viewers when the cells are many or the data is large.
 
 ## Videos
 
@@ -146,8 +144,6 @@ viewers when the cells are many or the data is large.
 | Show Range Sliders | boolean | Shows range sliders for inner viewer axis. Available only if corresponding axes (X or Y) are shown. |
 | **Style** | | |
 | Auto Layout | boolean |  |
-| Paint Cells | boolean | Paints the cells on the trellis's canvas even where inner viewers fit, for an inner viewer that draws cells. |
-| Heat Map Color Scheme | list | Colours the heat map cells by row count: painted cells under 8 px, and the cells of an inner viewer that draws none. |
 | Controls Font | string | Viewer controls elements font. |
 | **Legend** | | |
 | Legend Visibility | visibilitymode |  |
