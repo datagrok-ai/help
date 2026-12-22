@@ -142,28 +142,29 @@ same way you add a table.
 To save, click the **SAVE** button at the top of the screen. This opens the
 **Save project** dialog.
 
-For a new dashboard, enter a name and, optionally, a description.
+For a new dashboard, enter a name. To add a description, click **+ Add
+description**. Under **Contents**, choose which tables to include and how they
+load when the dashboard opens. See [Choosing what to save](#choosing-what-to-save).
 
 ### Saving to a space
 
-To save the dashboard to a [space](space.md), click the **Save to a space**
-(optional) field below the description and select a space. Type to search,
-or select a recently used space under **Recent**. Users who have access to the
-space get the same access to the dashboard.
+To save the dashboard to a [space](space.md), click the **Location** field
+below the name and select a space. Type to search, or select a recently used
+space under **Recent**. Users who have access to the space get the same access
+to the dashboard.
 
 To create a new space, click **+** next to **Spaces**. To create a
 [nested space](space.md#spaces-hierarchy), hover over an existing space and
 click its **+**.
 
-If you leave the **Save to a space** field empty, the dashboard is saved to
-your personal space under **My stuff** in
+If you leave the **Location** field empty, the dashboard is saved to your
+personal space under **My stuff** in
 [Browse](../../navigation/views/browse.md). It is visible only to you until
 you share it.
 
-When you save a dashboard that is already in a space, the **Save to a space**
-field shows its current space. To put the dashboard in another
-space, select the target space, then choose **Move** or **Link** next to the
-field.
+When you save a dashboard that is already in a space, the **Location** field
+shows its current space. To put the dashboard in another space, select the
+target space, then choose **Move** or **Link** next to the field.
 
 * **Move** moves the dashboard to the selected space.
 * **Link** keeps the dashboard in its current space and adds a link to it in
@@ -173,46 +174,76 @@ If the selected space already contains a project with the same name, rename
 the dashboard or choose another space. To learn more, see
 [Moving entities between spaces](space.md#moving-entities-between-spaces).
 
+### Choosing what to save
+
+Under **Contents**, the dialog lists the dashboard's tables. Tables that share
+a source, such as a query or a file share, are grouped in one card. Under each
+table, the dialog shows its data source, such as the path of a file, or the
+names of a query and its connection. For snapshots and tables without a source,
+it shows the number of rows and columns.
+
+For each table, you can:
+
+* **Include or exclude the table**: select or clear its checkbox.
+* **Choose how the table loads**: for a table with a creation script, select
+  **Live** or **Snapshot**. **Live** re-runs the creation script each time the
+  dashboard opens. **Snapshot** saves the current data with the dashboard. If
+  the script uses a table that isn't saved with the dashboard, only
+  **Snapshot** is available. To learn more, see [Data sync](#data-sync).
+* **View or edit its creation script**: hover over the **Creation script** (![](../../../uploads/icons/code-icon.png)) icon to
+  view the script, or click the icon to edit it. If the edited script contains
+  an error, the field is outlined in red and **OK** is disabled.
+* **Choose URL parameters**: for a live table, click the **URL parameters** (![](../../../uploads/icons/sliders-icon.png)) icon
+  next to the **Creation script** icon. Select the parameters to include in the dashboard link and,
+  optionally, enter an alias to use in the link instead of the parameter name.
+
+The resources required by live tables, such as queries, database connections,
+and file shares, are listed under **Depends on**. These resources are shared
+with the dashboard by default, allowing users with access to the dashboard to
+load its live tables. To prevent a resource from being shared with the
+dashboard, clear its checkbox. It is then marked **Not shared**, and users can
+access it only if they already have their own permissions.
+
+If a live table has URL parameters, a copy (![](../../../uploads/icons/copy-icon.png)) icon appears at the bottom of the
+dialog. Click it to copy the dashboard link with these parameters.
+
 ### Save options
 
-For an existing dashboard, the dialog lists all open tables. Remove the ones
-you don't want in the project, and then choose how to save:
+For an existing dashboard, choose how to save:
 
-* **Save original project**: Overwrites the project on the server. Choose it
-  when you own the dashboard and want to publish the change to everyone.
-* **Save a copy**: Creates a new project. For each table, you choose whether
-  to **Move** it, **Link** it if the copy should keep showing the same data as
-  the original, or, for a table that is already on the server, **Clone** it to
-  make the copy independent. Choose this option when you want a variant, a
-  "version", or when you don't have the privilege to edit the original.
+* **Save original project**: Overwrites the project on the server. Choose this
+  option to publish your changes to everyone.
+* **Save a copy**: Creates a new project. For each table, choose one of the
+  following:
+  * **Move**: Moves the table to the new project.
+  * **Link**: Keeps the table linked to the original, so both projects show the
+    same data.
+  * **Clone**: Creates an independent copy of a table already stored on the
+    server.
+
+  Use this option to create a project variant or when you don't have
+  permission to edit the original.
 * **Save personal view customizations**: Saves your layout changes for you
-  only. The layout others see doesn't change. Choose it when you want a
-  different arrangement of viewers without affecting the team.
+  only. Other users' layouts remain unchanged. Choose this option to arrange
+  viewers differently without affecting the team.
 
 :::note
 
-Without the privilege to edit the dashboard, you can't save the original
-project, but you can still save a copy under your own name or keep personal
-view customizations that nobody else sees.
+If you don't have permission to edit the dashboard, you can't save the
+original project. You can still save a copy or save personal view
+customizations that nobody else sees.
 
 :::
 
-When you save the original project or a copy, the dialog offers two more
-settings:
-
-* **Data sync**, set per table, decides where the data comes from when the
-  dashboard opens. When it is on, the table's creation script runs again.
-  When it is off, the dashboard shows the snapshot saved with it. New
-  dashboards have Data sync on for every table that has a creation script,
-  so turn it off for a table that should keep a snapshot. See [Data sync](#data-sync).
-* **Presentation mode** hides the sidebar, menus, ribbons, toolbox, and
-  status bar when the dashboard opens. Use it for dashboards meant for data consumers
-  rather than analysts. A viewer can switch back by clicking the **Design
-  mode** link at the top right.
+When saving the original project or a copy, you can also set **Presentation
+mode** at the bottom of the dialog. It hides the sidebar, menus, ribbons,
+toolbox, and status bar when the dashboard opens. Use it for dashboards
+intended for data consumers rather than analysts. Users can switch back by
+clicking the **Design mode** link at the top right.
 
 After a successful save, the **SAVE** button turns grey, indicating that there
 are no unsaved changes. You can still click it to open the dialog again, for
-example to save a copy or personal customizations.
+example, to save a copy or personal customizations.
 
 ![Save project dialog](img/dashboard-save-modes.gif)
 
@@ -230,10 +261,11 @@ Datagrok also warns you before closing a table that other open tables depend on,
 
 Tables created by functions that return dataframes, such as queries and
 scripts, or opened from files on a file share have a _creation script_ that
-records how the table was created and what was done to it afterwards. You can
-see it in the **Save project** dialog under **CREATION SCRIPT**. With the edit
-privilege, you can view and edit the script in the **Context Panel** >
-**Advanced** > **Creation scripts**.
+records how the table was created and what was done to it afterwards. The
+creation script is indicated by the **Creation script** (![](../../../uploads/icons/code-icon.png)) icon next to the table in the
+**Save project** dialog. Hover over the icon to preview the script, or click it
+to open the script for editing. With the edit privilege, you can view and edit
+the script in **Context Panel** > **Advanced** > **Creation scripts**.
 
 :::note
 
@@ -242,11 +274,19 @@ that the dashboard can be opened.
 
 :::
 
-**Data sync** determines whether the creation script is run when the
-dashboard opens. When enabled, the dashboard stores the script and runs it
-each time, so the data can be refreshed from the source (a dynamic
-dashboard). When disabled, the dashboard stores the current data instead and
-does not need access to the source when opened (a static dashboard).
+_Data sync_ determines whether the creation script is run when the
+dashboard opens. In the **Save project** dialog, you set it for each table
+with **Live** and **Snapshot**:
+
+* **Live** turns data sync on. The dashboard stores the script and runs it
+  each time, so the data can be refreshed from the source (a dynamic
+  dashboard).
+* **Snapshot** turns data sync off. The dashboard stores the current data
+  instead and does not need access to the source when opened (a static
+  dashboard).
+
+By default, new dashboards save every table that has a creation script as
+**Live**.
 
 :::note
 
@@ -258,8 +298,8 @@ source:
   dataframes.
 * Tables opened from files on a file share.
 * Tables made from such tables, for example an aggregation, if the project also
-  saves the source table. If it doesn't, hover over the **Data sync** switch to
-  see which source table is missing.
+  saves the source table. If it doesn't, the table is saved as a snapshot.
+  Hover over **Live** and **Snapshot** to see which source table is missing.
 
 Other tables, such as a table opened from a local file on your computer, are
 saved with their current data. To sync data from a local file, put the file on
@@ -271,7 +311,7 @@ as a file share. The dashboard then opens only while that computer is online.
 <details>
 <summary>Static and dynamic dashboards compared</summary>
 
-| | Data sync **off** (static) | Data sync **on** (dynamic) |
+| | **Snapshot** (static) | **Live** (dynamic) |
 |---|---|---|
 | What is stored | The data itself. The creation script is dropped | The creation script only. No data is uploaded |
 | What happens on open | Opens immediately with the data as of the last save | Runs the creation script, then applies the layout to the fresh result |
@@ -279,9 +319,9 @@ as a file share. The dashboard then opens only while that computer is online.
 | Open time | Fast | Depends on the query and the database |
 | Works if the source is unavailable | Yes | No. The dashboard stays on the loading spinner or fails to open |
 | Parameters | Fixed at save time | Users can change query parameters under **Toolbox** > **Source** and refresh |
-| What recipients need | Access to the dashboard | Access to the dashboard and to the database connection behind the query |
+| What recipients need | Access to the dashboard | Access to the dashboard and to its sources. The **Save project** dialog shares them with the dashboard by default |
 
-Because the switch is per table, one dashboard can combine both modes, for
+Because you choose for each table, one dashboard can combine both modes, for
 example a live query table joined to a static reference table.
 
 </details>
@@ -312,17 +352,17 @@ update the group instead of re-sharing every dashboard.
 ### What recipients get
 
 Sharing a dashboard gives recipients access to everything saved with it:
-the tables, the layout, and, for a dashboard saved with Data sync on, the
-queries and scripts used to load its tables, as well as the file connections
-they depend on. Recipients can re-run a query or script or re-read a file
-through the dashboard without separate permissions. These dependencies don't
-appear as separately shared entities in Browse.
+the tables, the layout, and, for live tables, the sources listed in
+**Depends on** in the **Save project** dialog, such as queries, scripts,
+database connections, and file shares. Recipients can re-run a query or
+script or re-read a file through the dashboard without separate permissions.
+These dependencies don't appear as separately shared entities in Browse.
 
-Database connections work differently. The query is saved with the
-dashboard, but the database connection it uses is not. Recipients must have
-**View and use** permission on the connection to run the query. Demo and
-team connections are usually shared already. A private connection must be
-shared separately.
+If you clear the checkbox for a source listed under **Depends on** when
+saving, the source isn't shared with the dashboard. Recipients who already
+have their own access to the source can open the dashboard as usual, and its
+live tables load using their own permissions. Recipients without access get a
+data loading error, and the live tables that depend on the source don't load.
 
 <!-- GIF TODO: img/dashboard-share-sources.gif
 Two browser windows side by side. Left: the author shares a dashboard built on a query
@@ -347,6 +387,11 @@ includes the current parameter values. Change the values in **Toolbox** >
 **Source**, then copy the updated URL to share that configuration. The
 recipient opens the same dashboard with those parameter values, so you can
 share different configurations without creating copies.
+
+To choose which URL parameters the link carries, use the **URL parameters** (![](../../../uploads/icons/sliders-icon.png)) icon next to
+a live table in the **Save project** dialog. To copy the link with these parameters,
+click the copy (![](../../../uploads/icons/copy-icon.png)) icon at the bottom of the dialog. See
+[Choosing what to save](#choosing-what-to-save).
 
 :::note developers
 

@@ -100,7 +100,7 @@ To analyze or visualize a filtered subset with grids, viewers, and scripts, open
 regular Datagrok table: in the table view, click **Open in Table View** on the ribbon.
 Datagrok records the query as a `DomainQuery` function call, so the resulting table knows how
 to reproduce itself. Save it in a [project](../../datagrok/concepts/project/dashboard.md) with
-**Data sync** enabled, and reopening the project re-runs the query against the current data —
+the table set to **Live**, and reopening the project re-runs the query against the current data —
 with the access rights of whoever opens it applied at that moment.
 
 When the filter matches more rows than the view has loaded, a dialog offers three choices:

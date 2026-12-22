@@ -63,15 +63,15 @@ To save:
 1. At the top of your screen, click the **SAVE** button top open the **Save project** dialog.
 1. In the dialog:
    * **For new entities**: Enter a name and, optionally, a
-      description for your project. By default, new entities are saved to your personal project under **My stuff**. 
-   * **For existing (modified) entities**: Remove any tables you don't want to save. By default, all open tables are included. Select one of the following: 
+      description for your project. By default, new entities are saved to your personal project under **My stuff**. To save to a space, select it in **Location**.
+   * **For existing (modified) entities**: Clear the checkboxes of the tables you don't want to save. By default, all open tables are included. Select one of the following: 
       * **Save original project**: Updates the original project.
       * **Save a copy**: Useful when you want to edit the project, but don't have the privilege to modify the original one. If you choose this option, you must also decide what happens to each table included in your new project:
           * **Clone**: Creates a copy of the table in your new project.
           * **Link**: Creates a read-only linked copy of the original table in your project. Changes to the table in the original project are automatically reflected in the linked table in your project.
       * **Personal view customizations**: Saves personalized layout changes visible to you only, without changing the layout seen by others.
    * Optional:
-      * To update the data every time you open a project, toggle **Data sync**.
+      * To update the data every time you open a project, click **Live** next to the table. To save the data as it is now, click **Snapshot**.
          This feature is commonly used to create [dynamic dashboards](../../../access/databases/databases.md#creating-dynamic-dashboards-for-query-results)
          or when tables link to different projects.
       * To save your project in a presentation mode, toggle **Presentation mode**. Useful for sharing with data consumers. Toolboxes, status bars, menus, ribbons, context panels will not be shown, letting users focus on the data and visualizations you have created.
@@ -95,7 +95,7 @@ several purposes:
 * Lets you refresh data on demand
 * Lets you publish [dynamic dashboards](../../../access/databases/databases.md#creating-dynamic-dashboards-for-query-results)
 
-When you upload a table with a creation script, you can activate the **Data sync** option. This saves the table as a creation script instead of a static snapshot. Enabling data sync means that the function behind the table will automatically re-execute each time the project is opened. Additionally, you can refresh the table manually or change the query parameters as needed (**Toolbox** > **Source**).
+When you save a table with a creation script, you can choose **Live** for it in the **Save project** dialog. This saves the table as a creation script instead of a static snapshot, enabling data sync. This means that the function behind the table automatically re-executes each time the project is opened. Additionally, you can refresh the table manually or change the query parameters as needed (**Toolbox** > **Source**).
 
 ![project-upload-data-sync](img/project-upload-data-sync.png)
 
