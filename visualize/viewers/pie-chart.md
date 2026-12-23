@@ -50,7 +50,7 @@ To order the slices, set **Pie Sort Type** and **Pie Sort Order** in the **Data*
 | Segment Angle | string |  |
 | Segment Angle Aggr Type | string |  |
 | Segment Length | string |  |
-| Segment Length Aggr Type | string |  |
+| Segment Length Aggr Type | string | Aggregation to be used for determining the length of the segment. See also *Segment Length Column*. |
 | On Click | string | Action to be performed when you click on a pie |
 | Start Angle | number |  |
 | Max Radius | number |  |

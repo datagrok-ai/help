@@ -192,6 +192,19 @@ To reuse the current layout configuration and viewer arrangement, clone the exis
 
 ![Add view and clone view](viewers/img/add-vew-clone-vew.gif)
 
+### Open in a new window
+
+To use several monitors, open a view or a single viewer in its own browser window:
+
+* For a view, open the view menu (**≡**) and select **Open in New Window**.
+* For a viewer, right-click it and select **General** > **Open in New Window**.
+
+If you have more than one monitor, the window opens on another monitor. The browser asks for permission the first time. If you decline, or the browser can't place windows, the window opens on the current monitor.
+
+A viewer window shows only the viewer. To get the ribbon and the viewer header back, press **F7**.
+
+You can open any number of windows. They all share selection, filter, current row, mouse-over highlighting, and data edits. The windows depend on the original view: if you close it, an open window keeps its data but can't be reloaded.
+
 ## Tooltips
 
 By default, Datagrok shows tooltips for columns, rows, and data visualized in
@@ -642,6 +655,7 @@ General commands available under the **General** submenu:
 |-----------------|------------------------------------------------------------------------|
 | Clone           | Create a copy of the viewer                                            |
 | Full Screen (**Alt+F**) | Show in full screen                                         |
+| Open in New Window | [Open the viewer in its own browser window](#open-in-a-new-window), on another monitor if there is one |
 | Close           | Close the viewer                                                       |
 | Use in Trellis  | Add a [trellis plot](viewers/trellis-plot.md), using this viewer as a renderer |
 | Save to Gallery | Saves this layout to a [gallery](view-layout.md#layout-suggestions) |
