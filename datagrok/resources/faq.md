@@ -515,7 +515,7 @@ different table or dataset.
 
 ##### <b>Q: Data sync: should I turn it on?</b>
 
-Turn it on when the dashboard must show current data and its audience has access to the database connection behind it. Turn it off for reports and snapshots that must stay as they were, or when the audience can't be given access to the source. See the comparison in [Data sync](../concepts/project/dashboard.md#data-sync).
+In the **Save project** dialog, select **Live** next to a table when the dashboard must show current data, or **Snapshot** when the data must stay as it was saved or the audience shouldn't access the source. See [Data sync](../concepts/project/dashboard.md#data-sync).
 
 ##### <b>Q: How do I make a "version" of a dashboard before changing it?</b>
 

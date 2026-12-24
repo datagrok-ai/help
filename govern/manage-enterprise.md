@@ -241,7 +241,7 @@ Datagrok doesn't keep a version history for dashboards created in the UI.
 Saving over the original replaces it for everyone. Set expectations with
 authors and follow the
 [versioning practices](../datagrok/concepts/project/dashboard.md#versioning):
-save a copy before a risky change, save reproducible reports with Data sync off,
+save a copy before a risky change, save reproducible reports with tables saved as **Snapshot**,
 and keep important layouts in the gallery.
 
 For dashboards that must be versioned, reviewed, and released like software,

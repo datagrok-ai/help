@@ -213,9 +213,9 @@ History of all modifications applied to that table. Applies to tables.
 a [database query](../../access/access.md#data-query), from a web service, from a file share, or using any
 other [function](../../datagrok/concepts/functions/functions.md) that returns a [table](../../datagrok/concepts/table.md).
 
-If this tag is present in a table, a "data sync" option appears next to this table in the
-"Upload table" dialog. If the option is checked, the table will not be uploaded to the server. Instead, the script will
-get re-executed when user opens this project next time.
+If this tag is present in a table, **Live** and **Snapshot** appear next to this table in the
+**Save project** dialog. If **Live** is selected, the table is not uploaded to the server. Instead, the script
+is re-executed when a user opens this project next time.
 
 Applies to tables.
 

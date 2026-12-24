@@ -180,9 +180,10 @@ type in **Browse** > **Databases**.
    `products` and **Row Source** to **Filtered**, and split it by `categoryid`.
 1. Click an order. The details grid shows its line items, and the bar chart
    shows the categories of the products in it.
-1. Click **SAVE**. Keep **Data sync** on for all three tables, so that the
-   dashboard re-runs the three queries on every open, and share the
-   dashboard and the Northwind connection with your team. See
+1. Click **SAVE**. Keep all three tables **Live**, so that the dashboard
+   re-runs the three queries on every open. The Northwind connection is
+   listed in **Depends on** and shared with the dashboard by default. Share
+   the dashboard with your team. See
    [What recipients get](../datagrok/concepts/project/dashboard.md#what-recipients-get).
 
 For a smaller live example that needs no database, open the **Table Linking**
@@ -211,7 +212,7 @@ choose the target table. See
 ## Links in projects
 
 Links are saved with the dashboard
-and re-established when it opens. If a linked table is dynamic (Data sync on)
+and re-established when it opens. If a linked table is dynamic (saved as **Live**)
 and its key column is renamed in the source query, the link stops matching,
 so keep key column names stable. For what else to check when saving a
 dashboard with several tables, see

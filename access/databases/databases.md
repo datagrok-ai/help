@@ -90,8 +90,8 @@ options).
 
 Query results are snapshots taken when the query runs. To get current data,
 refresh the query in **Toolbox** > **Source**, or re-run it. For dashboards,
-the **Data sync** switch determines whether the query re-runs each time the
-dashboard is opened.
+**Live** and **Snapshot** in the **Save project** dialog determine whether the
+query is re-run each time the dashboard is opened.
 
 You can also cache query results to improve query performance. To learn more, see
 [Caching function results](../../develop/how-to/functions/cache-function-results.md).
@@ -603,10 +603,11 @@ To save the query output as a dynamic dashboard, do the following:
 1. In the **Save project** dialog, enter a name and description (optional) in
    the fields provided.
 1. Select how to store data:
-    * Save the data as a static snapshot.
-    * Store the data as a creation script by toggling the **Data sync**
-      control. The query re-executes each time the project is opened. To learn
-      more about dynamic data updates in projects, see [Dynamic data](../../datagrok/navigation/basic-tasks/basic-tasks.md#dynamic-data).
+    * **Live**: Store the data as a creation script. The query re-executes
+      each time the project is opened.
+    * **Snapshot**: Save the data as a static snapshot.
+
+   To learn more, see [Dynamic data](../../datagrok/navigation/basic-tasks/basic-tasks.md#dynamic-data).
 1. Click **OK** to save the project.
 1. [Share](#sharing-query-results) the project with others.
 
