@@ -81,6 +81,23 @@ When **Show Range Sliders** is enabled, interactive sliders appear on the inner 
 
 ![](img/trellis-inner-axes.gif)
 
+## Many cells
+
+A trellis builds an inner viewer for each cell only while they fit. Past 250 cells, the trellis paints its cells
+itself, up to 250,000 of them:
+
+* A scatter plot, histogram, pie chart, bar chart, box plot, line chart, or density plot inside draws itself in each
+  cell, without its axes, selectors, or legend. It follows the inner viewer's settings, such as its colors, marker
+  shapes, split, and aggregation. Bar charts, box plots, line charts, and density plots share one scale across the
+  cells with **Global Scale** on; with it off, each cell has its own.
+* Any other inner viewer, and any cell smaller than 8 pixels, becomes a heat map cell: its color shows the cell's row
+  count, and a strip at the foot shows the share of selected rows. So do the cells of a viewer whose settings can't be
+  drawn this way, such as a stacked bar chart or a box plot with two category columns.
+
+Painted cells work like inner viewers. Hover over a cell to see what's under the pointer, such as a marker's values, a
+bin's range, or a slice's category with its row count. Click it to select those rows. Hover over or click a heat map
+cell to see or select all its rows. The arrow keys, filters, and selection work the same way.
+
 ## Videos
 
 [![Trellis Plot](../../uploads/youtube/visualizations2.png "Open on Youtube")](https://www.youtube.com/watch?v=7MBXWzdC0-I&t=1560s)
