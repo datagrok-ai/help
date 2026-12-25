@@ -146,3 +146,24 @@ project in *d42* format or in ZIP-archive that will contain *csv* files of all p
 1. Rename table and its columns
 
 1. Check correctness of export with changing names by repeating steps **2-35**.
+
+## Large tables
+
+*CSV* is written piece by piece to the browser's private storage on disk and then downloaded, so the size of the file is
+limited by the disk space and not by the memory. On pages served over plain HTTP the pieces are kept in memory.
+
+1. Open a table that makes a *CSV* file larger than 1 GB (for example, 1M rows with 12 text columns of 50 characters)
+
+1. Export it as *csv* file. ( **File** | **Save** | **As CSV**)
+
+* The task bar shows the progress, and the platform responds while the file is written
+* There is no *"Save"* dialog, the file is downloaded when it is complete
+* Downloaded file contains all rows
+
+1. Start the export again and cancel it in the task bar
+
+* Nothing is downloaded
+
+1. Start the export again and, before it ends, delete a row of the table
+
+* A message says that the table was changed, nothing is downloaded
