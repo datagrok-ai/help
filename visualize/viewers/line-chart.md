@@ -184,6 +184,9 @@ Toggle each component on/off independently in the **Context Panel** to focus on 
 | Marker Size | number |  |
 | Show Markers | visibilitymode | A boolean column that determines whether to show markers. |
 | Markers Visibility | string |  |
+| Marker Viewer | string | A viewer to draw instead of the marker of each point, over the rows the point stands for. Applies while the chart aggregates: several rows share an X value, and a split category. Sized as a marker: by the *Size* column, else by *Marker Size* when it is set. |
+| Marker Viewer Column | string | The column *Marker Viewer* shows: categories of a pie or a bar chart, values of a histogram or a box plot, Y of a line chart. Empty: the first Y column if it fits the viewer. Choosing a viewer fills in the column it picks otherwise. |
+| Marker Viewer X Column | string | The X column of the line charts *Marker Viewer* shows; their Y is *Marker Viewer Column*. |
 | **Lines** | | |
 | Line Width | number |  |
 | Line Coloring Type | string |  |

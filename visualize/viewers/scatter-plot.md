@@ -367,6 +367,9 @@ Youtube")](https://www.youtube.com/watch?v=7MBXWzdC0-I&t=214s)
 | Markers | string | A categorical column that determines the shape of the markers. |
 | Markers Map | string | Marker category time unit map function (applicable to dates only). |
 | Marker Type | string |  |
+| Marker Viewer | string | A viewer to draw instead of the markers at each crossing of the X and Y categories, over the rows there. Applies when both the *X* and *Y* axes show categories: a datetime column does once *X Map* or *Y Map* splits it by a time unit. Past 10,000 possible crossings the plot keeps its markers. A categorical *Color* column splits histograms, box plots and line charts. Sized as a marker: by the *Size* column, by *Marker Default Size*, or *Marker Max Size* when both are empty. |
+| Marker Viewer Column | string | The column *Marker Viewer* shows: categories of a pie or a bar chart, values of a histogram or a box plot, Y of a line chart. Empty: the *Color* column if it fits the viewer. Choosing a viewer fills in the column it picks otherwise. |
+| Marker Viewer X Column | string | The X column of the line charts *Marker Viewer* shows; their Y is *Marker Viewer Column*. |
 | Marker Default Size | number | By default - automatic sizing based on current dataframe |
 | Jitter Size | number | Randomly shift (x, y) marker position up to the *Jitter Size* pixels. Useful when multiple points fall on the same exact position. If *Jitter Size Y* is defined, then *Jitter Size* shifts x only. |
 | Jitter Size Y | number | Randomly shift y marker position up to the *Jitter Size Y* pixels. |
