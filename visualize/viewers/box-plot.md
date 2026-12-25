@@ -117,6 +117,9 @@ For instance, you would get the upper whisker inverted on the following data: [0
 | Marker Type | string |  |
 | Marker Size | number |  |
 | Marker Opacity | number |  |
+| Marker Viewer | string | A viewer to draw at the median of each box instead of the markers of its rows, over those rows. A categorical marker *Color* column splits histograms, box plots and line charts. Sized by *Marker Size*, or *Marker Max Size* when it is empty, and no wider than its box. |
+| Marker Viewer Column | string | The column *Marker Viewer* shows: categories of a pie or a bar chart, values of a histogram or a box plot, Y of a line chart. Empty: the marker *Color* column if it fits the viewer, else the *Value* column. Choosing a viewer fills in the column it picks otherwise. |
+| Marker Viewer X Column | string | The X column of the line charts *Marker Viewer* shows; their Y is *Marker Viewer Column*. |
 | **General** | | |
 | Show Mean Cross | boolean |  |
 | Show Lower Dash | boolean |  |
