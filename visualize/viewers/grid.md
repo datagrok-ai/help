@@ -681,8 +681,8 @@ To unpin rows, select the **Unpin** option from the **Pin** context menu.
 
 You can color code columns with these schemes: 
    
-* For categorical columns (`string` and `bool` data types), "categorical" or "linked"
-* For numeric columns, "conditional" or "linear" or "linked"
+* For categorical columns (`string` and `bool` data types), "categorical", "conditional", or "linked"
+* For numeric columns, "conditional", "linear", or "linked"
 * For `datetime` columns, "linear" or "linked"
 
 To color code a column, right-click its header and select the desired scheme
@@ -696,9 +696,27 @@ To apply the same color-coding settings to other columns, use Pick Up / Apply Co
 
 #### Conditional color coding
 
-Conditional color coding is a list of rules. Each rule is a condition with a color. Datagrok checks
-the rules from top to bottom, and a value gets the color of the **first** rule it matches. Values that
-match no rule stay uncolored.
+Conditional color coding is a list of rules. Each rule is a condition with a color. A condition is
+either a pattern for the column's own values, such as `> 40`, or a [formula](#formula-rules), such as
+`${AGE} > 60 && ${SEX} == "F"`. Datagrok checks the rules from top to bottom, and a cell gets the color
+of the **first** rule it matches. Cells that match no rule stay uncolored. Viewers that color rows by the
+column use the same rules.
+
+To edit the rules, right-click the column's header and select **Color Coding** > **Edit...**, or click the
+header and expand **Colors** on the **Context Panel**. Set the type to **Conditional**, then:
+
+* To add a rule, click **Add rule** and type a condition. Type `$` to pick a column. In a formula, type
+  a function's name to complete it. In a text column, type the beginning of a value to complete it.
+* To change a color, click the swatch next to the rule.
+* To change the order, drag a rule by its handle or press Alt+Up or Alt+Down.
+* To remove a rule, click the **minus (-)** icon.
+* To edit a formula in a dialog with a preview, click the **ellipsis (...)** icon.
+
+An invalid rule shows an error message and colors nothing.
+
+![Conditional color coding with formulas](img/grid-conditional-formulas.png)
+
+##### Patterns for numbers
 
 | Rule          | Matches                                 |
 |---------------|-----------------------------------------|
@@ -722,6 +740,47 @@ To put boundary values in the upper bin (`[A, B)` intervals), do one of the foll
   `>= 0`.
 
 ![Color coding](img/grid-color-coding.gif)
+
+##### Patterns for text
+
+Text patterns ignore case.
+
+| Rule                          | Matches                              |
+|-------------------------------|--------------------------------------|
+| `Asian`                       | Exactly this value                   |
+| `!= Asian`                    | Anything but this value              |
+| `starts with As`              | Values that start with the text      |
+| `ends with an`                | Values that end with the text        |
+| `contains sia`                | Values that contain the text         |
+| `in (Asian, Black)`           | Any of the listed values             |
+| `not in (Asian, Black)`       | Any value except the listed ones     |
+| `regex ^[AB]`                 | Values that match the [regular expression](https://en.wikipedia.org/wiki/Regular_expression) |
+| `is null`, `is not null`      | Empty cells, non-empty cells         |
+
+##### Formula rules
+
+A rule that references a column is a formula. It uses the same syntax as
+[calculated columns](../../transform/add-new-column.md), must return true or false, and can read any column
+of the table.
+
+| Rule                                 | Colors                                         |
+|--------------------------------------|------------------------------------------------|
+| `${AGE} > 60`                        | Rows where the age is above 60                 |
+| `${SEX} == "F" && ${AGE} > 60`       | Rows that meet both conditions                 |
+| `${WEIGHT} > Avg($[WEIGHT])`         | Weights above the average of the whole column  |
+| `Contains(${SITE}, "York")`          | Rows where the site contains "York"            |
+
+Colors update when you edit a column that the formula reads. Renaming a column updates the formulas that
+use it.
+
+:::note
+
+* To compare values in a formula, use `==`. A rule such as `${AGE} = 40` colors nothing. Use
+  `${AGE} == 40` or the pattern `= 40`.
+* When you reopen a layout, rules that are whole numbers, such as `40`, move to the top of the list. To
+  keep the order, use `= 40`.
+
+:::
 
 ### Show, hide, or reorder columns
 

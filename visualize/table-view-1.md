@@ -107,7 +107,8 @@ but can point to any table available in the current context.
 Options include `Filtered` (default), `All`, `Selected`, `SelectedOrCurrent`, 
 `FilteredSelected`, `MouseOverGroup`, `CurrentRow`, and `MouseOverRow`. 
 
-* **Filter** allows additional filtering of rows shown in the viewer using [formula syntax](../transform/formula-syntax.md).
+* **Filter** allows additional filtering of rows shown in the viewer using [formula syntax](../transform/formula-syntax.md). Type `$` to pick a column, or start typing a function's
+  name to complete it, and press **Enter** to apply the filter. An invalid formula shows an error and filters nothing.
 Examples include:
   * `${AGE} > 18 && ${SEVERITY} == 'Medium'`
   * `Contains(${RACE},'sian')` or `In(${RACE}, ['Black', 'Asian', 'Other'])` 
@@ -118,9 +119,9 @@ Examples include:
 
 Core viewers like [scatterplot](viewers/scatter-plot.md), [box plot](viewers/box-plot.md), and [PC plot](viewers/pc-plot.md) support color-coding data based on a column. The coloring behavior depends on the data type of the color column:
 
-**Categorical columns:** When the color column is categorical, the viewer displays a legend showing each category with its assigned color. You can change the color of any category by clicking on the color swatch in the legend or through the grid context menu. If the column has more categories than the supported limit (100), the viewer uses the categorical color scheme defined in the viewer's properties or context menu instead of showing individual legend items.
+**Categorical columns:** When the color column is categorical, the viewer displays a legend showing each category with its assigned color. You can change the color of any category by clicking on the color swatch in the legend or through the grid context menu. If the column has more categories than the supported limit (100), the viewer uses the categorical color scheme defined in the viewer's properties or context menu instead of showing individual legend items. When [conditional coloring](viewers/grid.md#conditional-color-coding) is applied to a categorical column, the legend shows the categories in the colors of their rules, and you change the colors in the column's color-coding settings. A category whose rows have different colors has no color in the legend.
 
-**Numerical columns:** For numerical color columns, the viewer uses a linear color scheme by default to represent the value range. If a custom linear color scheme is defined for the column in the grid, the viewer uses that instead. When conditional coloring is applied to a numerical column, the viewer displays range bins as categorical legend items, allowing you to customize individual bin colors via the legend color picker.
+**Numerical columns:** For numerical color columns, the viewer uses a linear color scheme by default to represent the value range. If a custom linear color scheme is defined for the column in the grid, the viewer uses that instead. When conditional coloring is applied to a numerical column, the viewer displays the rules as categorical legend items, allowing you to customize individual rule colors via the legend color picker.
 
 #### Viewer controls font
 

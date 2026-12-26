@@ -110,12 +110,13 @@ the valid specifiers:
 ## .color-coding-type
 
 Indicates on what basis the columns are colored. Numerical columns have the options `Off`,
-`Linear`, and `Conditional`, while categorical columns are limited to `Off` and `Categorical`.
+`Linear`, and `Conditional`, while categorical columns have `Off`, `Categorical`, and `Conditional`.
 
 ## .color-coding-conditional
 
-Applies conditional formatting to numeric and categorical columns. See
-an [example](https://public.datagrok.ai/js/samples/grid/color-coding-conditional).
+Applies conditional formatting to numeric and categorical columns. The value is a JSON object that maps
+[rules](../../visualize/viewers/grid.md#conditional-color-coding) to colors, such as
+`{"${age} > 60": "#d62728", "20-30": "#2ca02c"}`. See an [example](https://public.datagrok.ai/js/samples/grid/color-coding-conditional).
 
 ## Formula
 

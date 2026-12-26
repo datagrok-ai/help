@@ -171,7 +171,8 @@ To add one, right-click the scatterplot and select **Tools** > **Formula Lines..
 Enter your formula and configure the line settings. The syntax for the formula is similar to
 that used to [Add New Column](../../transform/add-new-column.md). A formula can refer to the
 columns by name, such as `${HEIGHT} = 2 * ${WEIGHT}`, or use `X` and `Y` for whatever column is
-on the axis. For example, `Y = X + 25` follows the axes as you change them.
+on the axis. For example, `Y = X + 25` follows the axes as you change them. Type `$` to pick a column, or
+start typing a function's name to complete it. An invalid formula shows an error under it.
 
 By default, lines are drawn above the markers. To draw a line or a band under the markers, set
 **Arrange** to `below markers`.
