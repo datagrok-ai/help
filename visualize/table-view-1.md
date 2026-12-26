@@ -107,7 +107,8 @@ but can point to any table available in the current context.
 Options include `Filtered` (default), `All`, `Selected`, `SelectedOrCurrent`, 
 `FilteredSelected`, `MouseOverGroup`, `CurrentRow`, and `MouseOverRow`. 
 
-* **Filter** allows additional filtering of rows shown in the viewer using [formula syntax](../transform/formula-syntax.md).
+* **Filter** allows additional filtering of rows shown in the viewer using [formula syntax](../transform/formula-syntax.md). Type `$` to pick a column, or start typing a function's
+  name to complete it, and press **Enter** to apply the filter. An invalid formula shows an error and filters nothing.
 Examples include:
   * `${AGE} > 18 && ${SEVERITY} == 'Medium'`
   * `Contains(${RACE},'sian')` or `In(${RACE}, ['Black', 'Asian', 'Other'])` 
