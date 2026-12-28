@@ -755,7 +755,12 @@ Text patterns ignore case.
 | `in (Asian, Black)`           | Any of the listed values             |
 | `not in (Asian, Black)`       | Any value except the listed ones     |
 | `regex ^[AB]`                 | Values that match the [regular expression](https://en.wikipedia.org/wiki/Regular_expression) |
+| `> 0`, `>= 0`, `< 0`, `<= 0`  | Numbers among the values             |
 | `is null`, `is not null`      | Empty cells, non-empty cells         |
+
+In a column that mixes numbers and text, `> 0` matches `0.53`, but not `-3` or `in progress`.
+
+A rule that is exactly a value of the column, such as `in vitro (CHO)`, matches that value.
 
 ##### Formula rules
 
@@ -777,8 +782,8 @@ use it.
 
 * To compare values in a formula, use `==`. A rule such as `${AGE} = 40` colors nothing. Use
   `${AGE} == 40` or the pattern `= 40`.
-* When you reopen a layout, rules that are whole numbers, such as `40`, move to the top of the list. To
-  keep the order, use `= 40`.
+* When you reopen a layout, a rule that is a whole number, such as `40`, may show as `=40`. It matches the
+  same values, and the order of the rules stays the same.
 
 :::
 
