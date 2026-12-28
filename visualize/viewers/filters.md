@@ -58,6 +58,12 @@ without selecting them.
 
 ![Filter](../../uploads/gifs/filter-checkbox.gif "Filter")
 
+### Distributions
+
+To see how a numerical column is distributed within each category, set the **Distribution** property of the filter panel to
+that column. Each category then shows a histogram of its filtered rows. All histograms share one value scale, and the height of
+each is scaled to its own largest bin.
+
 ### Radio mode
 
 By default, categorical filter uses **Multi-Select** mode — multiple categories can be checked simultaneously. To filter by a single category without switching modes, click its label directly (rather than the checkbox).
@@ -77,6 +83,14 @@ The filter menu provides the following options:
     range entry.
 * **Missing values**: controls how missing values are handled 
   (keep, exclude, or show only missing values).
+
+### Compact layout
+
+When the filter panel is wide enough for the column names, a numerical filter takes one row: the name, the min and max inputs
+(when **Show Min Max** is on), and the histogram with a vertical line at each end of the range. Drag a line to change the range.
+The filter icons are in one menu: hover over the row and click the **⋮** icon.
+
+To always or never use this layout, set the **Compact Layout** property of the filter panel to **Always** or **Never**.
 
 ### Switch to categorical filter
 
@@ -362,16 +376,18 @@ Drag-and-drop columns right from the grid to add the corresponding filters:
 | Property | Type | Description |
 |----------|------|-------------|
 | **General** | | |
-| Show Filter Counts Indication | boolean |  |
-| Show Filter Indication | boolean |  |
+| Show Filter Counts Indication | boolean | Show the number of the filtered rows next to each category. |
+| Show Filter Indication | boolean | Show the share of the filtered rows in each category as a bar behind its name. |
+| Distribution | string | Numerical column whose distribution over the filtered rows is shown next to each category, on one scale. |
 | Show Selection Indication | boolean | Indicate the proportion of the selected rows inside each category. |
 | Show Header | boolean |  |
 | Show Histogram | boolean |  |
 | Show Min Max | boolean |  |
 | Show Search Box | boolean |  |
+| Compact Layout | visibilitymode | Put the name, the min / max inputs and the histogram of a numerical filter in one row. Auto does it when the panel is wide enough for the column names and the histograms. |
 | Show Mouse Over Row | boolean | shows the current mouse over row in the table using grey vertical bar in corresponding row |
 | Show Current Row | boolean | shows the current row in the table using green vertical bar in corresponding row |
-| Show Mouse Over Group Row | boolean | shouws the mouse over group porportion in the filter (similar to how selection proportion is shown). |
+| Show Mouse Over Group Row | boolean | Show the share of the rows the mouse is over in another viewer as a bar in each category. |
 | Show Bool Combined Filter | boolean | Show a filter that represents all boolean columns in the table. |
 | Column Names | list |  |
 | Allow Dynamic Menus | boolean |  |
