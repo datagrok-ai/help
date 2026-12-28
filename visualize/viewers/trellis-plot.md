@@ -42,6 +42,16 @@ chemical structures after performing [R-Group Analysis](../../datagrok/solutions
 
 ![R-Group Analysis](../../uploads/chem/r-group-analysis.png "R-Group Analysis")
 
+## Aggregated values
+
+Each cell can show the number of its rows and the aggregated values of columns, such as `avg(AGE)`. Right-click the plot
+and use the **Aggregates** menu, or set **Show Count** and **Aggregate** in the **Context Panel**. The values follow the
+filter.
+
+**Aggregates Position** tells where they go: **Corners** puts them over the viewer, **Header** in a strip above it, and
+**Auto** uses the corners for one or two values of a viewer that leaves them empty, such as a pie chart. In small cells
+the names get shorter, then the last values are left out. The number of rows stays the longest.
+
 ## Category labels
 
 The trellis decides for each level of labels whether it reads across or along the axis, and how much room it gets:
@@ -141,6 +151,10 @@ cell to see or select all its rows. The arrow keys, filters, and selection work 
 | **Axes** | | |
 | Global Scale | boolean | If checked, all inner viewers use the same axis scales. |
 | Show Range Sliders | boolean | Shows range sliders for inner viewer axis. Available only if corresponding axes (X or Y) are shown. |
+| **Aggregates** | | |
+| Show Count | boolean | Shows the number of rows in every cell. |
+| Aggregate | list | Columns whose aggregated values every cell shows, each with its type from *Aggregate Agg Types*. |
+| Aggregates Position | string | Where the cells show the aggregated values: in the top corners over the viewer, or in a header above it. Auto puts one or two values in the corners of a viewer that leaves them empty, such as a pie chart. |
 | **Style** | | |
 | Auto Layout | boolean |  |
 | Controls Font | string | Viewer controls elements font. |
