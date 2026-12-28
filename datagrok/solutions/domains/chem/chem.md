@@ -495,6 +495,8 @@ To clear the filter, use the checkbox provided. To remove the filter altogether,
 
 To learn more about filtering, watch this [video](https://www.youtube.com/watch?v=GM3XixUFFUs&t=2688s) or read [this article](../../../../visualize/table-view-1.md#select-and-filter).
 
+To keep the matches as a column, for example to color rows by them or to combine them with other conditions in a formula, use [Add New Column](../../../../transform/add-new-column.md) with the `Chem:hasSubstructure` function. The formula `Chem:hasSubstructure(${smiles}, 'c1ccccc1')` adds a column that is `true` for each molecule that contains the substructure, given as SMARTS or SMILES. The whole column is searched at once.
+
 ### Similarity and diversity search
 
 Datagrok offers two analytical tools to help you analyze a collection of molecules based on molecular similarity: _similarity search_ and _diversity search_. Similarity search finds structures similar to the reference molecule, while diversity search shows N molecules of different chemical classes presented in the dataset. Both tools are based on fingerprints, with the customizable distance metric.
@@ -1410,6 +1412,7 @@ Datagrok supports the calculation of different sets of descriptors and fingerpri
 * RDKFingerprint, MACCSKeys, AtomPair, TopologicalTorsion, Morgan/Circular. See [this reference article](fingerprints.md) for additional details.
 
 For individual molecules, descriptors are calculated in real-time and presented in the **Descriptors** info pane (**Context Panel** > **Chemistry** > **Descriptors**), which dynamically updates as you interact with a chemical structure (e.g., upon clicking, modifying, or sketching a molecule.) You can also calculate descriptors or fingerprints for the entire column by choosing the corresponding option from the **Chem** > **Calculate** menu.
+To calculate descriptors together with other properties (chemical properties, logP, logD, pKa, and pI), use **Chem** > **Calculate** > **Chemical Properties...**: tick each calculator to run and set its options, picking the descriptors in their tree.
 
 #### Toxicity alerts
 
