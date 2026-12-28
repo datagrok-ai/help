@@ -396,6 +396,27 @@ Some combinations of monomer libraries can contain conflicting monomer definitio
 
 ![Duplicate monomer management](./img/manage-duplicate-monomers.gif "Duplicate monomer management")
 
+### Admin controls
+
+By default, every user can add, edit, and delete monomer libraries and monomers. Administrators can change this without code:
+
+* **Limit who edits libraries.** Create a [group](../../../../govern/access-control/users-and-groups.md#groups) named `Monomer Library Editors` and add the people or groups who curate the libraries. While the group exists, only its members and administrators can add, merge, edit, or delete libraries and monomers. Other users still view libraries and monomers, choose which libraries they use, and resolve duplicate symbols.
+* **Hide libraries from everyone.** Add a file named `monomer-library-policy.json` to the `AppData/Bio` folder of the [file shares](../../../../access/files/files.md#connecting-to-file-storage) and list the libraries to hide:
+
+  ```json
+  {"hiddenLibraries": ["HELMCoreLibrary.json"]}
+  ```
+
+  Hidden libraries aren't listed or loaded for anyone, so users can't turn them on. For example, hide the HELM core library when your teams must use only your internal library.
+
+Datagrok reads both when the Bio package starts, so users see a change after they reload the page. To go back to the default behavior, delete the group or the file.
+
+:::note
+
+These settings control what the Bio package lets users do. They don't change the permissions of the file share, so a user who edits files in `AppData/Bio` directly can still change the library files.
+
+:::
+
 ### Manage monomers
 
 Apart from being able to manage which monomer libraries are used, you can also manage and edit individual monomers within them. To do so, click on the **Edit** icon next to the monomer library name. You can also access monomer management through **Top Menu** > **Bio** > **Manage** > **Monomers**. Monomer manager allows you to view, add, edit and delete monomers within the selected library.

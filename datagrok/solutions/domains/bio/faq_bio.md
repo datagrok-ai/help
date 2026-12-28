@@ -82,8 +82,9 @@ library providers that work with file-based, database, or API-based sources.
 Libraries can be accessed directly for immediate read/write access or
 synchronized via ETL workflows.
 
-Admin-controlled editing is supported through Datagrok's 
-[permissions management system](../../../../govern/access-control/access-control.md#permissions).
+Administrators can limit library editing to a group of curators and hide
+libraries, such as the default HELM library, from all users. See
+[Admin controls](bio.md#admin-controls).
 
 ## Visualization and UI
 

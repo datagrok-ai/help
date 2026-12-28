@@ -88,6 +88,7 @@ Datagrok supports over 50 file formats, including domain-specific formats like S
 | `.mol`              | MDL Molfile                                  | [Chem]           |
 | `.mol2`             | SYBYL molecule representation                | [Chem]           |
 | `.smi`              | SMILES file format                           | [Chem]           |
+| `.cdxml`, `.cdx`    | ChemDraw file                                | [Chem]           |
 | `SMILES`            | Linear representation of molecular structure | [Chem]           |
 | `SMARTS`            | Substructure search patterns                 | [Chem]           |
 | `InChI`, `InChIKey` | IUPAC identifiers                            | [Chem]           |
