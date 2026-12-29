@@ -185,8 +185,8 @@ categories will be filled with default colors. This might help in cases when you
 default colors, to do that, simply leave the object empty.
 
 Colors can also be derived from column tags. Numerical columns have the options
-`Off`, `Linear`, and `Conditional`, while categorical columns are limited to
-`Off` and `Categorical`. Datetime columns support `Linear` encoding. Here is an
+`Off`, `Linear`, and `Conditional`, while categorical columns have `Off`,
+`Categorical`, and `Conditional`. Datetime columns support `Linear` encoding. Here is an
 [example](https://public.datagrok.ai/js/samples/grid/color-coding-conditional)
 of constructing a grid for a dataframe with these tags:
 
@@ -206,13 +206,14 @@ grok.shell.addTableView(t);
 
 You should specify the `COLOR_CODING_TYPE` tag in all cases. The
 `COLOR_CODING_CONDITIONAL` and `COLOR_CODING_LINEAR` tags take effect only when the corresponding coloring type is set.
-For the conditional type, the value contains the rules for determining which color matches a number in the column. The
+For the conditional type, the value contains the rules for determining which color a cell gets. The
 slight difference from the first example is that values that do not fall within the range, or otherwise are beyond the
 scope of the given rules, are not colored at all. Note that the `COLOR_CODING_CONDITIONAL` tag is optional, when it is
 not given and the type is set to conditional, the default coloring scheme will be applied to the column. The binning
 rules in this case rely on the column's statistics, and are generated automatically. See
 the [patterns](../../../access/databases/databases.md#parameterized-queries)
-section to learn the syntax for rules. The principle is mostly the same for the linear option:
+section to learn the syntax for rules. A rule can also be a
+[formula](../../../visualize/viewers/grid.md#formula-rules), such as `${age} > 60`. The principle is mostly the same for the linear option:
 when the desired color range is not specified, the cells are colored with standard shades. The missing values don't take
 on any special coloring.
 
@@ -229,7 +230,11 @@ grok.shell.info(`Column 'age' color coding: ${t.col('age').meta.colors.getType()
 t.col('site').meta.colors.setCategorical({'New York': DG.Color.orange});
 t.col('started').meta.colors.setLinear([DG.Color.white, DG.Color.red]);
 t.col('weight').meta.colors.setConditional({'<100': DG.Color.green, '100-200': '#ff0000'});
+t.col('race').meta.colors.setConditional({'${age} > 60': '#ff0000', 'starts with As': '#00ff00'});
 ```
+
+Formulas are calculated asynchronously. If you call `column.meta.colors.getColors()` right after you set a
+formula, it doesn't reflect the formula yet. The grid and viewers update when the calculation finishes.
 
 See also:
 
