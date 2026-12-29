@@ -13,12 +13,14 @@ A trellis plot is useful for finding structure and patterns in complex data. It 
 charts in a grid with consistent scales. Each smaller chart represents rows that belong to a corresponding category. The
 grid layout looks similar to a garden trellis, hence the name trellis plot.
 
-There are two ways to add a trellis plot, visualized below:
+There are three ways to add a trellis plot:
 
 * click on the **Trellis plot** icon in the toolbox, and then pick the inner chart with the viewer icon in the top left
   corner
 * create a viewer that you want to eventually become an inner chart, customize it the way you like, and then click
-  on `Viewer | Use in Trellis`
+  on `Viewer | Use in Trellis`. The original viewer stays
+* right-click a viewer and select **General** > **Split into a trellis plot** to
+  [turn it into a trellis](#viewer-to-trellis)
 
 :::note developers
 
@@ -41,6 +43,30 @@ Trellis Plot automatically picks up element renderers for rendering categories. 
 chemical structures after performing [R-Group Analysis](../../datagrok/solutions/domains/chem/chem.md#r-groups-analysis):
 
 ![R-Group Analysis](../../uploads/chem/r-group-analysis.png "R-Group Analysis")
+
+## Viewer to trellis
+
+Any viewer that works inside a trellis turns into one, and back, in its place:
+
+* **Split into a trellis plot** splits the viewer by a categorical column it doesn't use yet. Pick other columns with
+  the column selectors.
+* **Back to a single viewer** shows the inner viewer on its own again. The settings that were simplified for small cells
+  return to what they were, and the ones you changed in the trellis stay. Turn it into a trellis again to get the same
+  split. This works until the view is closed: a viewer from a saved layout starts from the default settings.
+* **Show as a pivot table** shows the same groups as a [pivot table](pivot-table.md#viewer-or-trellis-plot), with the
+  inner viewer and the aggregated values in its columns.
+
+The commands are under **General** in the context menu of the viewer.
+
+## Aggregated values
+
+Each cell can show the number of its rows and the aggregated values of columns, such as `avg(AGE)`. Right-click the plot
+and use the **Aggregates** menu, or set **Show Count** and **Aggregate** in the **Context Panel**. The values follow the
+filter.
+
+**Aggregates Position** tells where they go: **Corners** puts them over the viewer, **Header** in a strip above it, and
+**Auto** uses the corners for one or two values of a viewer that leaves them empty, such as a pie chart. In small cells
+the names get shorter, then the last values are left out. The number of rows stays the longest.
 
 ## Category labels
 
@@ -141,6 +167,10 @@ cell to see or select all its rows. The arrow keys, filters, and selection work 
 | **Axes** | | |
 | Global Scale | boolean | If checked, all inner viewers use the same axis scales. |
 | Show Range Sliders | boolean | Shows range sliders for inner viewer axis. Available only if corresponding axes (X or Y) are shown. |
+| **Aggregates** | | |
+| Show Count | boolean | Shows the number of rows in every cell. |
+| Aggregate | list | Columns whose aggregated values every cell shows, each with its type from *Aggregate Agg Types*. |
+| Aggregates Position | string | Where the cells show the aggregated values: in the top corners over the viewer, or in a header above it. Auto puts one or two values in the corners of a viewer that leaves them empty, such as a pie chart. |
 | **Style** | | |
 | Auto Layout | boolean |  |
 | Controls Font | string | Viewer controls elements font. |

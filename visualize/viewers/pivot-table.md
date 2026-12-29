@@ -25,6 +25,20 @@ To configure your pivot table, use these fields:
   * A column to aggregate (e.g., `avg(AGE)`) 
 * **Pivot**: Select one or more columns whose unique values will become columns in the pivot table
 
+## Viewer or trellis plot
+
+A pivot table with viewers in its cells shows each of them on its own or as a [trellis plot](trellis-plot.md), in the
+place of the table. Right-click the table and select, under **General**:
+
+* **Show the histogram as a single viewer** (or another viewer of the cells): the viewer over all rows.
+* **Show the histogram as a trellis plot**: the same groups with this viewer in the cells and the aggregated values next
+  to it. The **Pivot** columns split the trellis horizontally and the **Group by** columns vertically. Without **Pivot**
+  columns, the **Group by** columns go to the X and Y axes in turn: one column splits by X, two by X and Y.
+  **Show as a pivot table** in the context menu of the trellis plot brings the table back.
+
+A table without viewers in its cells has no such commands. Only categorical columns can split a trellis: others are left
+out. A pivot table shows viewers in its cells with up to one **Pivot** column.
+
 For general viewer controls and interactions, see the [Table View](../table-view-1.md) page.
 
 ## Properties
