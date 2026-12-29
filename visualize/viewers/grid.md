@@ -755,12 +755,13 @@ Text patterns ignore case.
 | `in (Asian, Black)`           | Any of the listed values             |
 | `not in (Asian, Black)`       | Any value except the listed ones     |
 | `regex ^[AB]`                 | Values that match the [regular expression](https://en.wikipedia.org/wiki/Regular_expression) |
-| `> 0`, `>= 0`, `< 0`, `<= 0`  | Numbers among the values             |
+| `> 0`, `>= 0`, `< 0`, `<= 0`, `10 - 20` | Numbers among the values   |
 | `is null`, `is not null`      | Empty cells, non-empty cells         |
 
 In a column that mixes numbers and text, `> 0` matches `0.53`, but not `-3` or `in progress`.
 
-A rule that is exactly a value of the column, such as `in vitro (CHO)`, matches that value.
+A value may look like a rule. `in` and `not in` need a list right after them, so `in vitro (CHO)` matches
+exactly this value. A comparison or a range, such as `>10` or `5-10`, also matches the cells with the same text.
 
 ##### Formula rules
 
