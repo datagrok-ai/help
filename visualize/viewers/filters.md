@@ -62,7 +62,7 @@ without selecting them.
 
 To see how a numerical column is distributed within each category, set the **Distribution** property of the filter panel to
 that column. Each category then shows a histogram of its filtered rows. All histograms share one value scale, and the height of
-each is scaled to its own largest bin.
+each is scaled to its own largest bin. Hover over a bar to see its range and rows, and click it to select them.
 
 ### Radio mode
 
