@@ -13,12 +13,13 @@ A trellis plot is useful for finding structure and patterns in complex data. It 
 charts in a grid with consistent scales. Each smaller chart represents rows that belong to a corresponding category. The
 grid layout looks similar to a garden trellis, hence the name trellis plot.
 
-There are two ways to add a trellis plot, visualized below:
+There are three ways to add a trellis plot:
 
 * click on the **Trellis plot** icon in the toolbox, and then pick the inner chart with the viewer icon in the top left
   corner
 * create a viewer that you want to eventually become an inner chart, customize it the way you like, and then click
-  on `Viewer | Use in Trellis`
+  on `Viewer | Use in Trellis`. The original viewer stays
+* drag a categorical column onto a viewer to [split it](#split-a-viewer) in its place
 
 :::note developers
 
@@ -41,6 +42,25 @@ Trellis Plot automatically picks up element renderers for rendering categories. 
 chemical structures after performing [R-Group Analysis](../../datagrok/solutions/domains/chem/chem.md#r-groups-analysis):
 
 ![R-Group Analysis](../../uploads/chem/r-group-analysis.png "R-Group Analysis")
+
+## Split a viewer
+
+To see a chart by category, split its viewer into a trellis plot in place. Drag a categorical column, for example by
+its header in the grid, over the viewer and drop it on one of the two areas that appear:
+
+* **Split by X**, at the right end of the bottom edge, puts the charts of the categories side by side
+* **Split by Y**, at the bottom of the left edge, puts them one under another
+
+The areas appear on every viewer that works inside a trellis plot. To split by more columns, drop them on the
+**+** selectors of the trellis plot, or pick them there.
+
+To get the viewer back, remove the split columns with their selectors. Click each column selector and pick the empty
+item at the top of the list, or right-click it and select **Reset X columns** or **Reset Y columns**. When the last one
+is gone, the viewer returns as it was. Settings that the trellis plot simplified for small cells, such as the number
+of bins, return to their values, and the ones you changed in the trellis plot stay.
+
+A trellis plot that you added as one, or loaded with a layout, stays a trellis plot without split columns. So does one
+whose split columns you clear in the **Context Panel**.
 
 ## Category labels
 
