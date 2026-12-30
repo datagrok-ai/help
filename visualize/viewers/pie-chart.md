@@ -36,6 +36,11 @@ To order the slices, set **Pie Sort Type** and **Pie Sort Order** in the **Data*
 **Context Panel**. With the *custom* sort type, **Category Order** sets the order. For details, see
 [Category order](../table-view-1.md#category-order).
 
+## Summaries
+
+To show numbers and small charts under each slice label, right-click the viewer and select
+**Summaries**. For details, see [Summaries](../table-view-1.md#summaries).
+
 ## Videos
 
 [![Pie Chart](../../uploads/youtube/visualizations2.png "Open on Youtube")](https://www.youtube.com/watch?v=7MBXWzdC0-I&t=1486s)
@@ -96,6 +101,8 @@ To order the slices, set **Pie Sort Type** and **Pie Sort Order** in the **Data*
 | Controls Font | string | Viewer controls elements font. |
 | **Selection** | | |
 | Show Selected Rows | boolean | Highlight selected rows |
+| **Summaries** | | |
+| Label Summary | list | Numbers and small charts of the rows of a slice, shown under its outside label. Each item is an aggregation or a chart of a column, such as *avg(AGE)*, *pie(SEX)*, *hist(AGE)* or *sparkline(STARTED)*. |
 | **Legend** | | |
 | Legend Visibility | visibilitymode |  |
 | Legend Position | flexautoposition |  |

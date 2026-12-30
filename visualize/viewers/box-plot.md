@@ -62,6 +62,11 @@ lower adjacent value can also be greater than Q1, which forces the whisker to be
 
 For instance, you would get the upper whisker inverted on the following data: [0, 41, 42, 70]
 
+## Summaries
+
+To show numbers and small charts under each box, right-click the viewer and select
+**Summaries**. For details, see [Summaries](../table-view-1.md#summaries).
+
 ## Videos
 
 [![Box Plot](../../uploads/youtube/visualizations2.png "Open on Youtube")](https://www.youtube.com/watch?v=7MBXWzdC0-I&t=2332s)
@@ -188,6 +193,8 @@ For instance, you would get the upper whisker inverted on the following data: [0
 | Show Tooltip | string | Controls box plot tooltip visibility |
 | Show Column Names | visibilitymode |  |
 | Row Tooltip | string | Newline-separated list of column names to be used in a tooltip. Requires *showTooltip* to be enabled. |
+| **Summaries** | | |
+| X Label Summary | list | Numbers and small charts of the rows of a category, shown under its label below the statistics. Each item is an aggregation or a chart of a column, such as *avg(AGE)*, *pie(SEX)*, *hist(AGE)* or *sparkline(STARTED)*. |
 | **Legend** | | |
 | Legend Visibility | visibilitymode |  |
 | Legend Position | flexautoposition |  |
