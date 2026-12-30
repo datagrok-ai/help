@@ -13,8 +13,7 @@ A trellis plot is useful for finding structure and patterns in complex data. It 
 charts in a grid with consistent scales. Each smaller chart represents rows that belong to a corresponding category. The
 grid layout looks similar to a garden trellis, hence the name trellis plot.
 
-There are two ways to add a trellis plot, visualized below. To see an existing chart by category without adding
-another viewer, [split it](#split-a-viewer) instead.
+There are two ways to add a trellis plot, visualized below:
 
 * click on the **Trellis plot** icon in the toolbox, and then pick the inner chart with the viewer icon in the top left
   corner
@@ -42,27 +41,6 @@ Trellis Plot automatically picks up element renderers for rendering categories. 
 chemical structures after performing [R-Group Analysis](../../datagrok/solutions/domains/chem/chem.md#r-groups-analysis):
 
 ![R-Group Analysis](../../uploads/chem/r-group-analysis.png "R-Group Analysis")
-
-## Split a viewer
-
-Any built-in viewer that works inside a trellis plot can show its chart once per category. Drag a categorical column, for
-example by its header in the grid, over the viewer and drop it on one of the two areas that appear:
-
-* **Split by X**, at the right end of the bottom edge, puts the charts of the categories side by side
-* **Split by Y**, at the bottom of the left edge, puts them one under another
-
-The viewer stays the same viewer. It keeps its place, its title and its settings in the **Context Panel**, and a
-setting that you change there, or in the cells, applies to every cell. A layout saves it as that viewer together with
-its split.
-
-To split by more columns, drop them on the same areas, or pick them with the **+** selectors next to the split columns.
-
-To remove a split, click its column selector and pick the empty item at the top of the list, or right-click it and
-select **Reset X columns** or **Reset Y columns**. When the last split column is gone, the viewer shows its own chart
-again, with the settings changed meanwhile.
-
-The cells show the chart the way a trellis plot shows it: a histogram as a line with fewer bins, a line chart with its
-first Y column.
 
 ## Aggregated values
 
