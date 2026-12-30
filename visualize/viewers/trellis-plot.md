@@ -42,6 +42,14 @@ chemical structures after performing [R-Group Analysis](../../datagrok/solutions
 
 ![R-Group Analysis](../../uploads/chem/r-group-analysis.png "R-Group Analysis")
 
+## Aggregated values
+
+Each cell can show the number of its rows and the aggregated values of columns, such as `avg(AGE)`. Right-click the plot
+and use the **Aggregates** menu. The values follow the filter.
+
+One or two values of a pie chart go to the top corners of its cell; otherwise they are in a line above the viewer. The
+names get shorter when they do not fit, then the last values are left out. The number of rows stays the longest.
+
 ## Category labels
 
 The trellis decides for each level of labels whether it reads across or along the axis, and how much room it gets:
@@ -141,6 +149,8 @@ cell to see or select all its rows. The arrow keys, filters, and selection work 
 | **Axes** | | |
 | Global Scale | boolean | If checked, all inner viewers use the same axis scales. |
 | Show Range Sliders | boolean | Shows range sliders for inner viewer axis. Available only if corresponding axes (X or Y) are shown. |
+| **Aggregates** | | |
+| Show Count | boolean | Shows the number of rows in every cell. |
 | **Style** | | |
 | Auto Layout | boolean |  |
 | Controls Font | string | Viewer controls elements font. |
