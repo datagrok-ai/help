@@ -13,7 +13,8 @@ A trellis plot is useful for finding structure and patterns in complex data. It 
 charts in a grid with consistent scales. Each smaller chart represents rows that belong to a corresponding category. The
 grid layout looks similar to a garden trellis, hence the name trellis plot.
 
-There are two ways to add a trellis plot, visualized below:
+There are two ways to add a trellis plot, visualized below. To see an existing chart by category without adding
+another viewer, [split it](#split-a-viewer) instead.
 
 * click on the **Trellis plot** icon in the toolbox, and then pick the inner chart with the viewer icon in the top left
   corner
@@ -41,6 +42,23 @@ Trellis Plot automatically picks up element renderers for rendering categories. 
 chemical structures after performing [R-Group Analysis](../../datagrok/solutions/domains/chem/chem.md#r-groups-analysis):
 
 ![R-Group Analysis](../../uploads/chem/r-group-analysis.png "R-Group Analysis")
+
+## Split a viewer
+
+Any built-in viewer that works inside a trellis plot can turn into one, and back, in its place. Drag a categorical column,
+for example by its header in the grid, over the viewer and drop it on one of the two areas that appear:
+
+* **Split by X**, at the right end of the bottom edge, puts the charts of the categories side by side
+* **Split by Y**, at the bottom of the left edge, puts them one under another
+
+Or right-click the viewer, select **Trellis** > **Split by X** or **Split by Y**, and pick a column.
+
+To split by more columns, use the **+** selectors next to the split columns.
+
+To go back, right-click the trellis plot and select **Show as Histogram** (or another viewer in its cells). Removing the
+last split column with its selector does the same. The viewer returns with the settings it had, plus the ones you changed
+in the cells. A trellis plot that you added as one, or opened with a layout, also has the command: its viewer starts from
+the default settings.
 
 ## Category labels
 
