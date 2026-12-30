@@ -61,6 +61,11 @@ Distribution lines help visualize and compare the distribution patterns across d
 
 ![](img/histogram-distribution-lines.gif)
 
+## Summaries
+
+To show numbers and small charts above each bar, right-click the viewer and select
+**Summaries**. For details, see [Summaries](../table-view-1.md#summaries).
+
 ## Videos
 
 [![Histogram](../../uploads/youtube/visualizations2.png "Open on Youtube")](https://www.youtube.com/watch?v=7MBXWzdC0-I&t=485s)
@@ -149,6 +154,8 @@ Distribution lines help visualize and compare the distribution patterns across d
 | Controls Font | string | Viewer controls elements font. |
 | Annotation Font | string |  |
 | Formula Font | string |  |
+| **Summaries** | | |
+| After Bar Summary | list | Numbers and small charts of the rows of a bin, shown above its bar. Each item is an aggregation or a chart of a column, such as *avg(AGE)*, *pie(SEX)*, *hist(AGE)* or *sparkline(STARTED)*. |
 | **Legend** | | |
 | Legend Visibility | visibilitymode |  |
 | Legend Position | flexautoposition |  |

@@ -131,6 +131,30 @@ To customize fonts, access the viewer's **Context Panel** and look for font prop
 
 ![](viewers/img/viewers-font.gif)
 
+#### Summaries
+
+Show numbers and small charts of the rows behind a bar, a label, or a marker right where that
+element is. For example, a histogram of ages under each category label, or a pie of sexes past the
+end of each bar.
+
+To add one, right-click the viewer, select **Summaries**, and choose the place and what to show there:
+**Pie Chart**, **Histogram**, **Sparkline**, or a **Number** (such as *avg* or *max*). Then pick a
+column. A place can hold several summaries. To reorder, change, or remove them, choose **Edit...** or use
+the **Summaries** section of the **Context Panel**.
+
+| Viewer | Places |
+|---|---|
+| [Bar chart](viewers/bar-chart.md) | Category label, after the bar |
+| [Box plot](viewers/box-plot.md) | X label |
+| [Histogram](viewers/histogram.md) | After the bar |
+| [Line chart](viewers/line-chart.md) | X label, marker |
+| [Pie chart](viewers/pie-chart.md) | Label |
+| [Scatterplot](viewers/scatter-plot.md) | X label, Y label |
+
+Summaries reflect the rows that the viewer shows. Hover over a part of a summary to see its rows, and
+click it to select them. Axis labels have summaries only when the axis is categorical. Line chart markers have
+them only when each point aggregates several rows. When there isn't enough room, the summaries shrink and then hide.
+
 #### Category order
 
 By default, viewers display categories in the column's own order, which is alphabetical unless a custom order is set.

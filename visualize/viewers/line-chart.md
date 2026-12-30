@@ -99,6 +99,11 @@ Line chart includes comprehensive Statistical Process Control (SPC) capabilities
 Toggle each component on/off independently in the **Context Panel** to focus on relevant process signals.
 ![](img/line-chart-spc.gif)
 
+## Summaries
+
+To show numbers and small charts under the X axis labels or in place of the markers, right-click the viewer and select
+**Summaries**. For details, see [Summaries](../table-view-1.md#summaries).
+
 ## Videos
 
 [![Line Chart](../../uploads/youtube/visualizations2.png "Open on Youtube")](https://www.youtube.com/watch?v=7MBXWzdC0-I&t=934s)
@@ -246,6 +251,9 @@ Toggle each component on/off independently in the **Context Panel** to focus on 
 | Show Dataframe Annotation Regions | boolean |  |
 | Show Viewer Formula Lines | boolean | Control the visibility of viewer-level formula lines. Edit formula lines by right-clicking and selecting "Tools \| Formula Lines" from the popup menu. Requires the PowerPack plugin. |
 | Show Dataframe Formula Lines | boolean | Control the visibility of dataframe-originated formula lines. Edit formula lines by right-clicking and selecting "Tools \| Formula Lines" from the popup menu. Requires the PowerPack plugin. |
+| **Summaries** | | |
+| X Label Summary | list | Numbers and small charts of the rows of an X category, shown under its label. Each item is an aggregation or a chart of a column, such as *avg(AGE)*, *pie(SEX)*, *hist(AGE)* or *sparkline(STARTED)*. |
+| Marker Summary | list | Numbers and small charts of the rows behind a point, shown in place of its marker. Each item is an aggregation or a chart of a column, such as *avg(AGE)*, *pie(SEX)*, *hist(AGE)* or *sparkline(STARTED)*. |
 | **Description** | | |
 | Show Title | boolean |  |
 | **Statistics** | | |
