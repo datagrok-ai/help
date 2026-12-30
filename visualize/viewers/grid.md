@@ -451,6 +451,20 @@ Here's how:
 
 ![Linked table data in cell](../../deploy/releases/img/grid-nested-linked-tables.gif) 
 
+:::note developers
+
+To show a viewer over the rows of another table in each cell, such as a histogram of the compounds of a cluster, add a
+column with the table and the key columns that match its rows to the rows of the grid. The tables don't have to be
+linked:
+
+```js
+grid.columns.addViewer(DG.VIEWER.HISTOGRAM, compounds, ['id'], ['cluster_id'], {valueColumnName: 'pIC50'});
+```
+
+See the [Linked viewers](https://public.datagrok.ai/js/samples/grid/advanced/linked-viewers) sample.
+
+:::
+
 ### Hyperlinks
 
 String columns render hyperlinks automatically. Two formats are supported: plain URLs (`https://datagrok.ai/`) and markdown links (`[Datagrok](https://datagrok.ai/)`) when you want a short visible label over a longer URL. To build per-row links from other columns, use a [calculated column](../../transform/add-new-column.md), e.g. `'[' + ${name} + '](http://something/' + ${id} + ')'`, and hide the `id` column.
