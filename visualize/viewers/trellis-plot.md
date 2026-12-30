@@ -45,12 +45,10 @@ chemical structures after performing [R-Group Analysis](../../datagrok/solutions
 ## Aggregated values
 
 Each cell can show the number of its rows and the aggregated values of columns, such as `avg(AGE)`. Right-click the plot
-and use the **Aggregates** menu, or set **Show Count** and **Aggregate** in the **Context Panel**. The values follow the
-filter.
+and use the **Aggregates** menu. The values follow the filter.
 
-**Aggregates Position** tells where they go: **Corners** puts them over the viewer, **Header** in a strip above it, and
-**Auto** uses the corners for one or two values of a viewer that leaves them empty, such as a pie chart. In small cells
-the names get shorter, then the last values are left out. The number of rows stays the longest.
+One or two values of a pie chart go to the top corners of its cell; otherwise they are in a line above the viewer. The
+names get shorter when they do not fit, then the last values are left out. The number of rows stays the longest.
 
 ## Category labels
 
@@ -153,8 +151,6 @@ cell to see or select all its rows. The arrow keys, filters, and selection work 
 | Show Range Sliders | boolean | Shows range sliders for inner viewer axis. Available only if corresponding axes (X or Y) are shown. |
 | **Aggregates** | | |
 | Show Count | boolean | Shows the number of rows in every cell. |
-| Aggregate | list | Columns whose aggregated values every cell shows, each with its type from *Aggregate Agg Types*. |
-| Aggregates Position | string | Where the cells show the aggregated values: in the top corners over the viewer, or in a header above it. Auto puts one or two values in the corners of a viewer that leaves them empty, such as a pie chart. |
 | **Style** | | |
 | Auto Layout | boolean |  |
 | Controls Font | string | Viewer controls elements font. |
