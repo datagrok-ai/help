@@ -117,6 +117,8 @@ Indicates on what basis the columns are colored. Numerical columns have the opti
 Applies conditional formatting to numeric and categorical columns. The value is a JSON object that maps
 [rules](../../visualize/viewers/grid.md#conditional-color-coding) to colors, such as
 `{"${age} > 60": "#d62728", "20-30": "#2ca02c"}`. See an [example](https://public.datagrok.ai/js/samples/grid/color-coding-conditional).
+A [query rule](../../visualize/viewers/grid.md#query-rules) is `query:` followed by the conditions as JSON:
+`query:{"op":"and","nodes":[{"property":"age","operator":">","value":60}]}`.
 
 ## Formula
 

@@ -711,6 +711,7 @@ header and expand **Colors** on the **Context Panel**. Set the type to **Conditi
 * To change the order, drag a rule by its handle or press Alt+Up or Alt+Down.
 * To remove a rule, click the **minus (-)** icon.
 * To edit a formula in a dialog with a preview, click the **ellipsis (...)** icon.
+* To build a condition without typing it, click the **sliders** icon of an empty rule. See [Query rules](#query-rules).
 
 An invalid rule shows an error message and colors nothing.
 
@@ -785,6 +786,35 @@ use it.
   `${AGE} == 40` or the pattern `= 40`.
 * When you reopen a layout, a rule that is a whole number, such as `40`, may show as `=40`. It matches the
   same values, and the order of the rules stays the same.
+
+:::
+
+##### Query rules
+
+A query rule is a list of conditions that you pick instead of typing: a column, an operator, and a value.
+Query rules use the same conditions as the **Filter builder** filter. Use them for conditions that a formula can't express:
+
+* **Substructure**: color the rows whose structure contains a fragment you sketch, is similar to it, or matches it
+  exactly. Molecule cells don't show a background color, so add the rule to another column, such as the compound ID,
+  or color a viewer by the column. Requires the
+  [Chem](https://github.com/datagrok-ai/public/blob/master/packages/Chem/README.md) package.
+* **Relative dates**: `created` after `-1w` colors the rows of the last week. The dates are compared with the time
+  when the rule was last calculated: when you open the table, or edit the rule or a column it uses.
+
+To add a query rule:
+
+1. Click **Add rule**, then the **sliders** icon of the new empty rule. A dialog opens.
+1. Pick a column, an operator, and a value. To add a condition, click **+**. To group or negate
+   conditions, switch to the advanced mode.
+1. Click **OK**. To edit the query later, click the rule.
+
+In a query, text is compared without regard to case by **contains**, **starts with**, and **ends with**, and an empty
+cell matches only **is empty** or a negated group. Columns with a dot in the name aren't available in the dialog.
+
+:::note
+
+Query rules need the PowerPack package. Without it, or in a Datagrok version that doesn't support query rules, they
+color nothing.
 
 :::
 
