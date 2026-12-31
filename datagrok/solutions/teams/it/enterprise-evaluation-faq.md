@@ -47,7 +47,7 @@ keywords:
 
 * Scalability and performance
   * [Maximum dataset sizes and in-memory performance](../../../../develop/under-the-hood/performance.md)
-  * [Stability under concurrent user load](stress-testing-results.md)
+  * [Performance under load: users supported, stability, and data volumes](stress-testing-results.md)
   * [Scaling and stability under load](../../../../develop/under-the-hood/infrastructure.md#scalability)
 
 * Extensibility

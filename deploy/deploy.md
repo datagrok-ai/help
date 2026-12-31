@@ -35,6 +35,9 @@ configuration, and [Images and versions](images.md) tracks the latest pinned tag
 Scripts run in per-language `scripting-<lang>` containers that the Scripting package starts on
 demand, so the deployment itself includes no script execution gateway.
 
+To plan the server's size, see [Performance under load](../datagrok/solutions/teams/it/stress-testing-results.md):
+how many users a server supports, and the data volumes it handles.
+
 For object storage, use AWS S3, Google Cloud Storage, Azure Blob, or a local volume — see the
 chart's `storage.type` value or [File storage](../develop/under-the-hood/architecture.md).
 

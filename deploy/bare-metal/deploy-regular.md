@@ -29,7 +29,8 @@ hosts without an orchestrator.
 ## Prerequisites
 
 * A Linux host (or a Linux VM on Windows / macOS) with at least 4 CPUs, 8 GB RAM, and
-  60 GB free disk for the full stack including server-side scripting.
+  60 GB free disk for the full stack including server-side scripting. For more users, see
+  [Performance under load](../../datagrok/solutions/teams/it/stress-testing-results.md).
 * [Docker Engine](https://docs.docker.com/engine/install/) and
   [Docker Compose v2](https://docs.docker.com/compose/install/) installed; the user that
   will run the stack added to the `docker` group.

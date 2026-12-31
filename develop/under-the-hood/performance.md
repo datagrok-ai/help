@@ -188,5 +188,6 @@ certain tasks.
 
 See also:
 
+* [Performance under load](../../datagrok/solutions/teams/it/stress-testing-results.md): measured users, stability, and data volumes
 * [Exploratory data analysis](../../datagrok/solutions/workflows/eda.md)
 * [Viewers](../../visualize/viewers/viewers.md)
