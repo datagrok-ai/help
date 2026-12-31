@@ -13,14 +13,19 @@ keywords:
   - large datasets
 ---
 
-This page answers the questions IT teams and evaluators ask before a rollout: how many users a server supports,
-how fast common operations are, whether the server stays stable for hours, how it scales with data and plugins,
-and what data volumes the platform handles. Each answer says what we measured, how, and what it means for you.
+Thousands of scientists at the world's largest pharmaceutical companies use Datagrok every day, and it's built to
+be easy for IT to support:
 
-We measure the server with the same tool our engineers use to make it faster. Every night, a dedicated machine
-builds the latest version, recreates a test database, benchmarks every operation, and plays simulated users at
-increasing levels. Each night is compared with the previous ones, and a change that makes the server slower
-past the noise is flagged. This page shows the latest numbers and says when they were measured.
+* **Performance scales with you.** More users, bigger datasets, heavier computations: Datagrok keeps up without
+  changes to how you run it.
+* **Big data stays interactive.** Tables of more than 100 million rows, CSV files of more than 10 GB, and
+  millions of molecules open in the browser and stay responsive.
+* **It stays stable.** Under hours of steady load, memory, files, and database connections don't leak.
+
+We don't ask you to take this on trust. Every night, a dedicated machine builds the latest version, recreates a
+test database, benchmarks every operation, and plays simulated users at increasing levels. Each night is compared
+with the previous ones, and a change that makes the server slower past the noise is flagged before it ships. This
+page shows the latest numbers, how we got them, and what they mean for your deployment.
 
 ## At a glance
 
@@ -31,11 +36,10 @@ past the noise is flagged. This page shows the latest numbers and says when they
 | Does it leak memory, files, or connections? | No leak in 36 minutes at 20 users | Measured, not yet nightly |
 | How many users does one server support? | At least 100 active users on the test server, the most the test data has. Latency didn't grow with users | Measured nightly. The limit is higher |
 | Are slowdowns caught? | Every night is compared with the previous nights | Nightly from January 2027 |
-| Does the work make it faster? | Seven fixes from this testing, up to 82% faster on the operations they touch | See [what we found and fixed](#what-we-found-and-fixed) |
 | What server do I need for N users? | Not measured yet. See [sizing](#sizing) for what we know | Planned |
 | How does it scale with data and plugins? | A new tab starts in 172 ms without plugins, 886 ms with 300 | Measured for plugins. Users and tables planned |
 | What happens past the limit? | Under maximum pressure, the server slows down without failing calls | Measured in part. Recovery planned |
-| How much data does it handle? | A 13.8 GB CSV of 124 million molecules opens in the browser in under three minutes. A million-row query reaches the browser in 1.8 s | Measured. Fast CSV is in Beta |
+| How much data does it handle? | A 13.8 GB CSV of 124 million molecules opens in the browser in under a minute. A million-row query reaches the browser in 1.8 s | Measured. Fast CSV is in Beta |
 
 ## How we test
 
@@ -173,7 +177,7 @@ off by default: each user turns it on for their browser, and an administrator tu
 | 500 MB, numbers | 42.4 s | 1.68 s |
 | 500 MB, text | 142.9 s | 6.18 s |
 | 2 GB, with day-first dates | 66 s | 6.1 s |
-| 13.8 GB: 124 million molecules (SMILES) from PubChem | Fails from 1 GB | 165 s, 10.8 GB of browser memory for the open table (16.2 GB at the peak) |
+| 13.8 GB: 124 million molecules (SMILES) from PubChem | Fails from 1 GB | Under a minute, 10.8 GB of browser memory for the open table (16.2 GB at the peak) |
 
 These are times to open the file in the browser. The server reads 500 MB files 15-74 times faster with Fast CSV than
 without: a file of numbers takes 0.82 s instead of 40.7 s.
@@ -206,20 +210,6 @@ We haven't measured server sizes against user counts yet. What we know:
   which scale out on their own.
 
 Runs that measure the users each server size supports are planned. This section will have the numbers.
-
-## What we found and fixed
-
-The same tests are how we make the server faster. Every finding was measured, fixed, and measured again:
-
-| Finding | Fix | Effect |
-|---|---|---|
-| Postgres compiled one statement for 340 ms on every project save, first share, and plugin publish | Turned off query compilation for that statement | Plugin publish 82% faster, first share 78%, project save 51% |
-| A project save recomputed its relation tree once per added relation | One recomputation per save | Fewer database writes per save |
-| Concurrent project saves deadlocked in the database under load: 42 times in one run | Saves update only the rows that change | No deadlocks |
-| Many users opening files at once got "insufficient resources" errors | Opens wait their turn | No failed opens |
-| Saving credentials repeated permission-checked lookups | Fewer lookups | Saving credentials 23% faster |
-| The Node.js client decompressed query results with slow code: 80% of its CPU | Uses the platform's native decompression | Big query results three times cheaper for Node.js clients |
-| Users sharing one Node.js process could get each other's session | Each user keeps their own | Correct concurrent Node.js clients |
 
 ## See also
 

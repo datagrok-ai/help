@@ -105,13 +105,12 @@ concept of
 * **Performance benchmarks**. We run performance benchmarks as part of the build
 and keep track of the results to ensure that the platform only gets better
 with time.
-* **Stress tests**. To ensure that the platform is stable under heavy load, we
-perform automated stress testing regularly. The real workflow is emulated by
-spawning many virtual machines that have Selenium installed on them and
-executing selected UI tests on them. This helps us identify steps responsible
-for the performance degradation.  For more details on different environments,
-tests, and interpretation of results, see
-[stress testing results](../../datagrok/solutions/teams/it/stress-testing-results.md).
+* **Stress tests**. To ensure that the platform is fast and stable under heavy
+load, we test it every night. A dedicated machine benchmarks every server
+operation and plays simulated users at increasing levels, and each night is
+compared with the previous ones to catch slowdowns. For the setup, the latest
+results, and what they mean, see
+[performance under load](../../datagrok/solutions/teams/it/stress-testing-results.md).
 
 ## Manual testing
 
