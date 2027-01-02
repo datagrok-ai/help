@@ -736,10 +736,10 @@ Viewers | New Scripting Viewer`.
    To make this, you will first need to write a test for the function ([Test packages](https://datagrok.ai/help/develop/how-to/tests/test-packages)). 
    Create a new file `fuzzy-join-test.ts` in the `tests` folder of your package and add import to package-test file. 
 
-   To create test in `fuzzy-join-test.ts` import `test` and `category` functions from `library/utils` to the file. You can use these functions to implement basic test:
+   To create test in `fuzzy-join-test.ts` import `test` and `category` functions from `@datagrok-libraries/test` to the file. You can use these functions to implement basic test:
 
    ```javascript
-   import {category, test} from '@datagrok-libraries/utils/src/test';
+   import {category, test} from '@datagrok-libraries/test/src/test';
    import * as grok from 'datagrok-api/grok';
    import * as ui from 'datagrok-api/ui';
    import * as DG from 'datagrok-api/dg';
